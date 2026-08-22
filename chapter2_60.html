@@ -2018,6 +2018,29 @@ function removeItem(id,n=1){
     inv[i].count-=n; if(inv[i].count<=0) inv[i]=null; renderSlots(); return true; }
   return false;
 }
+// Забрати річ звідусіль, де вона лежить: спершу з хотбару, потім із торби.
+// removeItem() дивиться лише в хотбар — це правильно там, де річ беруть із
+// вибраної клітинки, але миска пета показує і вміст торби, і без цього
+// їжа звідти згодовувалась нескінченно, не зникаючи.
+function takeItem(id, n=1){
+  let left=n;
+  for(let i=0;i<INV_SIZE && left>0;i++){
+    const s=inv[i];
+    if(!s || s.id!==id) continue;
+    const t=Math.min(left, s.count);
+    s.count-=t; left-=t;
+    if(s.count<=0) inv[i]=null;
+  }
+  for(let i=backpack.length-1; i>=0 && left>0; i--){
+    const s=backpack[i];
+    if(s.id!==id) continue;
+    const t=Math.min(left, s.count);
+    s.count-=t; left-=t;
+    if(s.count<=0) backpack.splice(i,1);
+  }
+  if(left<n){ renderSlots(); renderBackpack(); }
+  return left===0;
+}
 function heldItem(){ return inv[invSel] ? inv[invSel].id : null; }
 
 // ---------------- сагайдак: стріли живуть окремо від рюкзака ----------------
@@ -7415,8 +7438,11 @@ const PET_KINDS = {
 // Очки копляться темами розмови й улюбленою їжею. Рівень — це поріг, а не
 // саме число; за ним іде все інше: сила кота, скільки він бачить попереду
 // і скільки їсть. Що дужчий — то ненажерливіший, це й є ціна.
-const PET_FRIEND_MAX = 12;
-const PET_LEVEL_AT = [4, 8, 12];          // з яких очок починається рівень
+// Пороги ростуть: перше серце дається легко, друге коштує вдвічі більше,
+// третє — ще майже вдвічі. Смуга під серцями рахує шлях між сусідніми
+// порогами, тож із кожним серцем вона наповнюється помітно повільніше.
+const PET_LEVEL_AT = [4, 12, 26];         // з яких очок починається рівень
+const PET_FRIEND_MAX = PET_LEVEL_AT[PET_LEVEL_AT.length-1];
 const PET_LEVELS = [
   { mood:"wary",         dmg:0,  hpMax:10, scout:1000, drain:1.00 },
   { mood:"friend",       dmg:3,  hpMax:13, scout:1000, drain:1.00 },
@@ -7692,8 +7718,7 @@ function petFeed(){
 function petFeedWith(id){
   const d=ITEMS[id];
   petPickClose();
-  if(!pet || !d || !(d.food>0) || countItem(id)<=0) return;
-  removeItem(id,1);
+  if(!pet || !d || !(d.food>0) || !takeItem(id,1)) return;
   const loved=petLovesId(id);
   // Кіт малий: та сама страва насичує його вчетверо краще, ніж людину, а
   // улюблена — ще вдвічі. Раніше поділ на 7 означав по три-чотири рибини

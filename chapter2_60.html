@@ -485,6 +485,11 @@
   #petPanel .pbar span { flex:1; font-size:var(--fs-lbl); letter-spacing:2px;
                          color:var(--ink-soft); }
   #petPanel .pbar .statbar { width:150px; height:16px; flex:none; }
+  /* три серця замість смуги: рівень читається з одного погляду */
+  .hearts { display:block; image-rendering:pixelated; width:58px; height:18px; }
+  .hearts.big { width:87px; height:27px; }
+  /* серця стоять у тій самій колонці, що й смуги під ними */
+  #petPanel .pbar .hwrap { width:150px; flex:none; }
   #petHead { display:flex; align-items:center; gap:12px; margin-bottom:8px; }
   #petHead .ph { flex:1; }
   #petHead .uip-h { margin:0; text-align:left; }
@@ -542,6 +547,12 @@
   /* миска: та сама сітка клітинок, що в торбі */
   #petFoodGrid { display:grid; grid-template-columns:repeat(5,54px);
                  gap:var(--gap); justify-content:center; padding:2px 0 4px; }
+  /* улюблена страва: клітинка світиться, у кутку серце */
+  #petFoodGrid .slot.fav { filter:drop-shadow(0 0 6px rgba(255,120,140,.75)); }
+  #petFoodGrid .slot .favMark { position:absolute; right:2px; top:2px;
+    width:14px; height:14px; image-rendering:pixelated; pointer-events:none; }
+  #petFavLine { text-align:center; font-size:var(--fs-lbl); letter-spacing:2px;
+    color:#d2748a; margin-top:8px; }
   #petPickEmpty { text-align:center; font-size:var(--fs-lbl); color:var(--ink-soft);
                   padding:14px 0; }
   #petPickClose {
@@ -572,7 +583,7 @@
 <div id="petHud" title="Pet (P)">
   <div id="petPortrait"><canvas id="petPortraitCv" width="45" height="45"></canvas></div>
   <div id="petCol">
-    <canvas class="statbar" id="petFriendHud" width="48" height="5"></canvas>
+    <canvas class="hearts" id="petHeartsHud" width="29" height="9"></canvas>
     <canvas class="statbar" id="petHpHud"     width="48" height="5"></canvas>
     <canvas class="statbar" id="petFoodHud"   width="48" height="5"></canvas>
   </div>
@@ -660,7 +671,8 @@
     <div class="ph"><div class="uip-h">MURKO</div><div id="petMood">purring</div></div></div>
   <div id="petRows">
     <div class="pbar"><span>FRIENDSHIP</span>
-      <canvas class="statbar" id="petFriendBar" width="48" height="5"></canvas></div>
+      <div class="hwrap"><canvas class="hearts big" id="petHeartsBar"
+                                 width="29" height="9"></canvas></div></div>
     <div class="pbar"><span>HEALTH</span>
       <canvas class="statbar" id="petHpBar" width="48" height="5"></canvas></div>
     <div class="pbar"><span>HUNGER</span>
@@ -724,6 +736,7 @@
 
 <script>
 const SHEETS_B64 = {
+  pet_hearts:  "iVBORw0KGgoAAAANSUhEUgAAABsAAAAJCAYAAADDylfFAAAA/UlEQVR4nK2STWrCQBiGn0nqsh6gBVceQDfpXjxAeokGPJAwvUR7AMm+rnQpuBAhFVymyzT5umgmmWYmDZS+MPDx8sAzf9BG6tWd+S9GmbIiACCgwp5tRmcxAMn9K/ZsM0UeATAab7FnQCkjUlIiKnS2WQvRWczT3QvP748OUwsp8oib2zc+Px4cZjTe1kcAr6gbn6gbn6jdOJCGvqv/2e8PJy9j95fr3MuYPgDUshRHmIbCshT4fg+1Xuwc4f5wYr3YNcxkqh3h5TpnMtWGaSKbUElFIJtQ9f60VToTncWySme9zPmYSJFHcj4mfUwr/A0wwiFmSNSAQ8BfmS94B4U/bMOFiQAAAABJRU5ErkJggg==",
   pet_cat:     "iVBORw0KGgoAAAANSUhEUgAAAFAAAAAVCAYAAADRhGlyAAACD0lEQVR4nO2YMWgTURzGf3cthdJRMujwKAfp1C1gJFg6JQVdOtjFpUgnHYJDCwEpOSiFFjpVcCtSEAfboUulph26KI1QHEqtkJJqNom7IMpzqHe+e/cu16KL9/zghvfe9/3uuP+fd3mBqCS9lbZ+Wf8/z3NVsxCiVyhpXSZkbOMhT1aXpBBCKqbwEkLIk9UlPSy7rbbsttomqBW8fv0tvpp9wKfrt8Pxy61NAO5fG9StAHwd6GPw2w/jmm08Wa3V5c7BkdRVrdVltVZXqxVmjpubiRW2gecqMG5N3mGiOGp8uwCTd++Rsm+oD2cTD7lzcGSshl4ZU1UWfV/dP6zi9QfVAJgojuI4zrlL/s7oc1vPn9LpdCTgBJ5KpUKj0cA2ngswPzNN4cpQGAqCHx4vx+bgvLV7ySZe5Cv85fQsZtDn5memWVhbj/nGS6WgwlbxgpaU3VY7ZkpSLu9Fxou+zyPfB+zjOcq8bO5uhANvuBADtT8eRsbecEGFO5rdCl4MCqCCk6Tf8BfYOp6r+fQb/Kkyz4sd5QKZWjpJeqvbxNM78L8uqcQONOn79goAbr6EO1ICLlbdLPNMHegUy1MsrK3HzFcfPuHZm/c03r4jl/fC9WJ5CpL3k0zzUjswl/do7m6Ee8Tci33KNz4DsPf6OC1uLS9y8L45NhYcoE2e1H8qssy7yGdcDfyNnxGZ4v0EQum84viqc1YAAAAASUVORK5CYII=",       // тимчасовий кіт, tools/make_pet_art.py
   pet_cat_pop: "iVBORw0KGgoAAAANSUhEUgAAADwAAAAVCAYAAAAaX42MAAACPklEQVR4nN2YMWgTURjHf3cWoXTUDDocJRCnboFEgsUpKZqlg3VwKdJJh+CgEJCSiAgJOCXgJiKIQ9qhi21NHVyURhCHUhtoSU02aXZBlOcQ73z37l0Sk6JPPzjI+97/+92X73vv7nHgN0F/GzT/u/o/zrNlseM4/YLC5kVIjOk8xF6lJBzHEZLIuxzHEXuVkhosjvZb4mi/pYMayZtQ//XL2zdpJ7LeeH1tFYAbZyd1ReLLyRNMfv2unTOdJ3L5gtjc3hGq5fIFkcsX5Op6MbuN1dCOmMizJRiX568wl5zRVgNg/tp1BuwjOTmTeYjN7R1t9dRK6qr4oFiU95PRvAm3egBzyRksy+qpxK8Y1bf2/AmdTkcAlqvJZDLU63VM59kAy0uLxE9NeUFuYLNaDvigt3T6mY7XPTikWS3TrJaPhTdqfvJ7mO7Boe/S+ZaXFrWgi6lUwOeL3ajRTmRpJ7I0q+XxeSPmZwNWJBbVik5fuqr1V0r33J9eWe8Wi9BbQqG8MBuVN0p+lqQTja0VbxCdjgdArU/vfePodBwpGUuRB3jdjZov0XF5o+QXgALI4DBTb/gTbDzPVnTqDcY143iBo6VruiUTZupSMpmndvi/t9AO6+zbi4cA2LEU9rneY36YbpjE03XYSqYXuP/4aUB85tYjnr39SP3dByKxqDefTC9A+P4yijeww5FYlMbWirdn7tRekz7/GYBXb3YHhf8zPN/B/cLsrHsA12mG+UxjDG+Yx7wccByvmb/K+wG9TfIK4dMXoQAAAABJRU5ErkJggg==",   // три кадри «говорить»
   island:   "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",
@@ -2501,11 +2514,24 @@ const BAR_COLORS={
   stam: { main:"#0095e9", shade:"#124e89", tip:"#2ce8f5", tipShade:"#0095e9" },
   food: { main:"#63c74d", shade:"#3e8948", tip:"#fee761", tipShade:"#63c74d" },
   // пет: дружба зелена, здоров'я червоне, голод коричневий
-  friend:  { main:"#63c74d", shade:"#3e8948", tip:"#b6e86a", tipShade:"#63c74d" },
   pethp:   { main:"#e43b44", shade:"#9e2835", tip:"#fee761", tipShade:"#feae34" },
   petfood: { main:"#b9834b", shade:"#7a5230", tip:"#e0a869", tipShade:"#b9834b" }
 };
 const BAR_CAP=4, BAR_PLUG_W=4;      // ромбик ліворуч; заглушка + край праворуч
+// Три серця: скільки залито — такий рівень дружби, а колір теж від рівня,
+// щоб «два зелених» і «три жовтих» не плутались між собою.
+function drawHearts(id){
+  const cv=document.getElementById(id); if(!cv) return;
+  const sh=sheets.pet_hearts; if(!sh || !sh.width) return;
+  const c=cv.getContext("2d"); c.imageSmoothingEnabled=false;
+  c.clearRect(0,0,cv.width,cv.height);
+  const lv=petLevel(), col=Math.max(0, lv-1);
+  for(let i=0;i<3;i++){
+    c.globalAlpha = i<lv ? 1 : 0.2;
+    c.drawImage(sh, col*9,0,9,9, i*10,0,9,9);
+  }
+  c.globalAlpha=1;
+}
 function drawBar(id, frac, kind){
   const cv=document.getElementById(id); if(!cv) return;
   const c=cv.getContext("2d"); c.imageSmoothingEnabled=false;
@@ -2569,6 +2595,8 @@ function hurt(n){
   const s=document.getElementById("statHud");
   s.classList.remove("hurt"); void s.offsetWidth; s.classList.add("hurt");
   if(hp<=0) driveBack();
+  // важкий удар по тобі — кіт кидається на того, хто його завдав
+  if(typeof petAvenge==="function") petAvenge(n);
   // тому, хто поруч, теж інколи прилітає — але лише зачепом
   if(pet && pet.hideT<=0 && mode==="foot" &&
      Math.hypot(pet.x-player.x, pet.y-player.y)<26 && Math.random()<0.25) petHurtBy(1);
@@ -7366,9 +7394,135 @@ const PET_KINDS = {
     ],
     // на кожну дію своя відповідь (розмова тепер має свої відповіді в topics)
     pat:["Purrrr.", "Mrr!", "More.", "..."],
-    fed:["Mrow! Good.", "Crunch.", "Purr. Thank you."]
+    fed:["Mrow! Good.", "Crunch.", "Purr. Thank you."],
+    loved:["MROW! My favourite.", "Purrrrr. You remembered.",
+           "This one. Always this one.", "Mrow! More of that."],
+    fight:["Mrow! It hurt you.", "MRR! Mine now.", "Hsss!"],
+    flee:["Mrr... too much.", "Hsss. I am out.", "Not this one."],
+    // по одній на кожен рівень дружби
+    level:["Mrr. I trust you now.",
+           "Purr. I go where you go.",
+           "Mrow. Best friends. Nothing gets past me."]
   }
 };
+// ---- дружба: три рівні, три серця ----
+// Очки копляться темами розмови й улюбленою їжею. Рівень — це поріг, а не
+// саме число; за ним іде все інше: сила кота, скільки він бачить попереду
+// і скільки їсть. Що дужчий — то ненажерливіший, це й є ціна.
+const PET_FRIEND_MAX = 12;
+const PET_LEVEL_AT = [4, 8, 12];          // з яких очок починається рівень
+const PET_LEVELS = [
+  { mood:"wary",         dmg:0,  hpMax:10, scout:1000, drain:1.00 },
+  { mood:"friend",       dmg:3,  hpMax:13, scout:1000, drain:1.00 },
+  { mood:"companion",    dmg:6,  hpMax:17, scout:1200, drain:1.35 },
+  { mood:"best friend",  dmg:10, hpMax:22, scout:1500, drain:1.70 }
+];
+function petLevelLine(lv){
+  const l=petDef().level;
+  return (l && l[lv-1]) || "Mrow!";
+}
+function petLevel(){
+  if(!pet) return 0;
+  let lv=0;
+  for(let i=0;i<PET_LEVEL_AT.length;i++) if(pet.friend>=PET_LEVEL_AT[i]) lv=i+1;
+  return lv;
+}
+function petStats(){ return PET_LEVELS[petLevel()]; }
+// Здоров'я росте разом із рівнем: приріст одразу віддаємо коту, щоб новий
+// рівень відчувався зараз, а не після наступної годівлі.
+function petSyncLevel(){
+  if(!pet) return;
+  const m=petStats().hpMax;
+  if(pet.hpMax===m) return;
+  const up=m-pet.hpMax;
+  pet.hpMax=m;
+  pet.hp = up>0 ? Math.min(m, pet.hp+up) : Math.min(pet.hp, m);
+}
+// Єдина точка, через яку міняється дружба. Повертає новий рівень, якщо він
+// щойно піднявся, і 0 — якщо ні.
+function petFriendAdd(n){
+  if(!pet) return 0;
+  const was=petLevel();
+  pet.friend=Math.max(0, Math.min(PET_FRIEND_MAX, pet.friend+n));
+  const now=petLevel();
+  petSyncLevel();
+  return now>was ? now : 0;
+}
+
+// ---- улюблена їжа ----
+// У кожного кота свої дві страви, випадкові на початок гри: за них більше
+// ситості, більше здоров'я і плюс до дружби.
+function petPickFavourites(){
+  const pool=Object.keys(ITEMS).filter(id=>ITEMS[id].food>0);
+  const out=[];
+  while(out.length<2 && pool.length)
+    out.push(pool.splice((Math.random()*pool.length)|0, 1)[0]);
+  return out;
+}
+function petLovesId(id){ return !!(pet && pet.fav && pet.fav.includes(id)); }
+function petFavNames(){
+  if(!pet || !pet.fav) return "";
+  return pet.fav.map(id=>(ITEMS[id]&&ITEMS[id].name)||id).join(" \u00b7 ");
+}
+
+// ---- кіт б'ється за тебе ----
+// Не охоронець: він втручається лише тоді, коли тобі справді дісталось —
+// один удар більший за поріг. І першим виходить з бійки, а не гине в ній.
+const PET_AVENGE_DMG = 25;      // з якого удару по тобі кіт кидається мстити
+const PET_ATK_CD  = 0.9;        // пауза між його ударами
+const PET_REACH   = 15;         // з якої відстані дістає
+const PET_FLEE_HP = 0.5;        // нижче цієї частки здоров'я — відступає
+const PET_CALM_S  = 8;          // і стільки не лізе назад
+const PET_FOE_FAR = 260;        // задалеко від тебе — облишає
+// Кого бити: найближчого живого коло тебе, байдуже орк це чи звір.
+function petFoeNear(){
+  let best=null, hit=null, bd=1e9;
+  const scan=(arr,fn)=>{
+    for(const o of arr){
+      if(!o.alive) continue;
+      const d=Math.hypot(o.x-player.x, o.y-player.y);
+      if(d<bd){ bd=d; best=o; hit=fn; }
+    }
+  };
+  scan(orcs, orcDamage);
+  scan(critters, critterDamage);
+  return bd<180 ? { o:best, hit } : null;
+}
+function petAvenge(n){
+  if(!pet || pet.hideT>0 || mode!=="foot") return;
+  if(petLevel()<1) return;                        // до першого рівня він не боєць
+  if(n<=PET_AVENGE_DMG || pet.calmT>0) return;
+  if(pet.hp < pet.hpMax*PET_FLEE_HP) return;      // побитий сам — не лізе
+  const f=petFoeNear();
+  if(!f || f.o===pet.foe) return;
+  pet.foe=f.o; pet.foeHit=f.hit; pet.atkCd=0.35;
+  petSay(petPick(petDef().fight), 2.2);
+}
+// Бійку веде сам: підлітає, б'є з паузою, отримує здачі й відступає,
+// щойно лишилось пів здоров'я.
+function petFight(dt){
+  if(pet.calmT>0) pet.calmT-=dt;
+  if(pet.atkCd>0) pet.atkCd-=dt;
+  if(!pet.foe) return;
+  const f=pet.foe;
+  if(!f.alive || pet.hideT>0 || mode!=="foot" ||
+     Math.hypot(f.x-player.x, f.y-player.y)>PET_FOE_FAR){
+    pet.foe=null; pet.foeHit=null; return;
+  }
+  if(pet.hp < pet.hpMax*PET_FLEE_HP){
+    pet.foe=null; pet.foeHit=null; pet.calmT=PET_CALM_S;
+    petSay(petPick(petDef().flee), 2.4);
+    return;
+  }
+  if(Math.hypot(f.x-pet.x, f.y-pet.y)>PET_REACH || pet.atkCd>0) return;
+  pet.atkCd=PET_ATK_CD;
+  pet.hop=0.35;
+  pet.dir = f.x<pet.x ? -1 : 1;
+  if(pet.foeHit) pet.foeHit(f, petStats().dmg);
+  // здача: доки кіт слабкий, вона боляча, з рівнем він тримає удар краще
+  if(f.alive && Math.random()<0.6) petHurtBy(petLevel()>=2 ? 1 : 2);
+}
+
 // три стани, які пет може мати причиною поскаржитись
 const PET_HUNGRY=3, PET_HURT=3, PET_ALONE=300;   // 300 с = п'ять хвилин
 
@@ -7377,8 +7531,9 @@ function givePet(kind){
   if(!PET_KINDS[kind]) return;
   const at = mode==="boat" ? boat : player;
   pet={ kind, x:at.x-12, y:at.y+4, dir:1, hp:10, hpMax:10, food:10, friend:0,
+        fav:petPickFavourites(), foe:null, foeHit:null, atkCd:0, calmT:0,
         animT:0, state:"sit", sayT:0, sayTxt:"", popT:0,
-        talkCd:0, patCd:0, aloneT:0, hideT:0, scoutT:0, guide:null,
+        talkCd:0, patCd:0, fedCd:0, aloneT:0, hideT:0, scoutT:0, guide:null,
         called:new Set(), pending:null };
   petBtnRefresh();
 }
@@ -7455,16 +7610,16 @@ function petTopicPick(t){
   // похвала має відкат, щоб дружбу не намолотити за пів хвилини;
   // образа влучає завжди — інакше колючі теми нічого не варті
   if(d>0){ if(pet.talkCd>0) d=0; else pet.talkCd=60; }
-  pet.friend=Math.max(0, Math.min(5, pet.friend+d));
+  const up=petFriendAdd(d);
   pet.aloneT=0;
-  petSay(t.a, 3.4, d);
+  petSay(up ? petLevelLine(up) : t.a, up ? 4.2 : 3.4, d);
   petPanelRefresh();
 }
 function petPat(){
   if(!pet) return;
   petSay(petPick(petDef().pat), 2.0);
   pet.aloneT=0; pet.hop=0.45;
-  if(pet.patCd<=0){ pet.friend=Math.min(5,pet.friend+1); pet.patCd=60; }
+  if(pet.patCd<=0){ petFriendAdd(1); pet.patCd=60; }
   petPanelRefresh();
 }
 // ---- миска: спершу вибираєш, чим годувати ----
@@ -7496,10 +7651,26 @@ function petFeed(){
     const g=document.createElement("div"); g.id="petFoodGrid";
     for(const it of list){
       const el=makeSlotEl(it);
+      // улюблене видно й на клітинці: сяйво плюс серце в кутку
+      if(petLovesId(it.id)){
+        el.classList.add("fav");
+        const h=document.createElement("canvas");
+        h.className="favMark"; h.width=9; h.height=9;
+        el.appendChild(h);
+        const sh=sheets.pet_hearts;
+        if(sh && sh.width){
+          const hx=h.getContext("2d");
+          hx.imageSmoothingEnabled=false;
+          hx.drawImage(sh, 0,0,9,9, 0,0,9,9);
+        }
+      }
       el.addEventListener("click", e=>{ e.stopPropagation(); petFeedWith(it.id); });
       g.appendChild(el);
     }
     body.appendChild(g);
+    const f=document.createElement("div");
+    f.id="petFavLine"; f.textContent="LOVES  "+petFavNames();
+    body.appendChild(f);
   });
 }
 function petFeedWith(id){
@@ -7507,11 +7678,20 @@ function petFeedWith(id){
   petPickClose();
   if(!pet || !d || !(d.food>0) || countItem(id)<=0) return;
   removeItem(id,1);
-  // ситість — від поживності самої страви, а не однакові +4 за будь-що
-  pet.food=Math.min(10, pet.food + Math.max(1, Math.round(d.food/7)));
-  pet.hp=Math.min(pet.hpMax, pet.hp + Math.min(3, d.hp||1));
+  const loved=petLovesId(id);
+  // Кіт малий: та сама страва насичує його вчетверо краще, ніж людину, а
+  // улюблена — ще вдвічі. Раніше поділ на 7 означав по три-чотири рибини
+  // на одну годівлю, і миска з'їдала весь запас.
+  pet.food=Math.min(10, pet.food + Math.max(2, Math.round(d.food/4))*(loved?2:1));
+  pet.hp=Math.min(pet.hpMax, pet.hp +
+         (loved ? Math.max(3,(d.hp||1)*2) : Math.min(3, d.hp||1)));
   pet.aloneT=0;
-  petSay(petPick(petDef().fed), 2.6);
+  // Дружба за улюблене має відкат, як розмова й гладження: інакше стосом
+  // риби рівень вибивається за пів хвилини.
+  let up=0;
+  if(loved && pet.fedCd<=0){ up=petFriendAdd(1); pet.fedCd=60; }
+  petSay(up ? petLevelLine(up) : petPick(petDef()[loved?"loved":"fed"]),
+         up ? 4.2 : 2.8, up ? 1 : 0);
   petPanelRefresh();
   if(typeof invOpen!=="undefined" && invOpen) renderBackpack();
 }
@@ -7545,7 +7725,7 @@ function petScout(dt){
     const d=Math.hypot(c.x-px, c.y-py)*METERS_PER_PX;
     if(d<bd){ bd=d; best=p; }
   }
-  if(!best || bd>PET_SCOUT_M){ pet.guide=null; return; }
+  if(!best || bd>petStats().scout){ pet.guide=null; return; }
   // Зійшов на берег цього острова — таблички більше немає: вона показувала б
   // те, що й так під ногами, і затуляла б бійку. У човні лишаємо, бо near()
   // накриває всю мапу острова, а не берег, і з води ти ще підпливаєш.
@@ -7597,6 +7777,9 @@ function drawPetGuide(){
 // летить збоку, а не сидить усередині, інакше його просто не видно.
 const PET_SIDE=15;                   // на скільки тримається збоку
 function petTarget(){
+  // б'ється — тримається впритул до ворога, а не збоку від тебе
+  if(pet && pet.foe && pet.foe.alive)
+    return { x:pet.foe.x + (pet.x<pet.foe.x ? -11 : 11), y:pet.foe.y-6 };
   if(mode==="boat") return { x:boat.x-PET_SIDE-3, y:boat.y-7 };
   const d=player.dir;
   if(d==="left")  return { x:player.x+PET_SIDE, y:player.y-7 };
@@ -7608,13 +7791,14 @@ function updatePet(dt){
   if(!pet) return;
   if(pet.talkCd>0) pet.talkCd-=dt;
   if(pet.patCd>0) pet.patCd-=dt;
+  if(pet.fedCd>0) pet.fedCd-=dt;
   if(pet.flash>0) pet.flash-=dt;
   if(pet.hop>0)   pet.hop-=dt;
   if(pet.sayT>0){ pet.sayT-=dt; pet.popT+=dt; }
   pet.aloneT+=dt;
   pet.bob=(pet.bob||0)+dt;
   // голод: приблизно одна годівля на десять хвилин
-  pet.food=Math.max(0, pet.food - dt/60);
+  pet.food=Math.max(0, pet.food - dt/60*petStats().drain);
   if(pet.hideT>0){                   // ховається після того, як йому дісталось
     pet.hideT-=dt;
     if(pet.hideT<=0){ pet.hp=Math.max(3, Math.round(pet.hpMax*0.5));
@@ -7622,6 +7806,7 @@ function updatePet(dt){
     return;
   }
   if((pet.uiT=(pet.uiT||0)+dt)>0.5){ pet.uiT=0; petPanelRefresh(); }
+  petFight(dt);
   petScout(dt);
   if(pyrOn || hallOn) return;        // у залах чекає надворі
   const t=petTarget();
@@ -7718,20 +7903,18 @@ function petMood(){
   if(pet.hp<=PET_HURT)      return "hurt";
   if(pet.food<=PET_HUNGRY)  return "hungry";
   if(pet.aloneT>=PET_ALONE) return "lonely";
-  if(pet.friend>=4)         return "devoted";
-  if(pet.friend>=2)         return "purring";
-  return "wary";
+  return petStats().mood;
 }
 function petPanelRefresh(){
   if(!pet) return;
   // ті самі смуги, що біля героя: спільний drawBar, свої кольори
-  drawBar("petFriendBar", pet.friend/5,     "friend");
+  drawHearts("petHeartsBar");
   drawBar("petHpBar",     pet.hp/pet.hpMax, "pethp");
   drawBar("petFoodBar",   pet.food/10,      "petfood");
   const m=document.getElementById("petMood");
   if(m) m.textContent=petMood();
   // ті самі три смуги, тільки поверх гри
-  drawBar("petFriendHud", pet.friend/5,     "friend");
+  drawHearts("petHeartsHud");
   drawBar("petHpHud",     pet.hp/pet.hpMax, "pethp");
   drawBar("petFoodHud",   pet.food/10,      "petfood");
   const hud=document.getElementById("petHud");

@@ -7378,7 +7378,8 @@ function givePet(kind){
   const at = mode==="boat" ? boat : player;
   pet={ kind, x:at.x-12, y:at.y+4, dir:1, hp:10, hpMax:10, food:10, friend:0,
         animT:0, state:"sit", sayT:0, sayTxt:"", popT:0,
-        talkCd:0, patCd:0, aloneT:0, hideT:0, scoutT:0, guide:null, seen:new Set() };
+        talkCd:0, patCd:0, aloneT:0, hideT:0, scoutT:0, guide:null,
+        called:new Set(), pending:null };
   petBtnRefresh();
 }
 function petDef(){ return pet ? PET_KINDS[pet.kind] : null; }
@@ -7397,7 +7398,7 @@ function petImportant(){
   if(!pet) return null;
   const t=petTrouble();
   if(t) return t;
-  if(pet.guide) return pet.guide.name+". "+pet.guide.m+" m.";
+  return pet.pending || null;
   return null;
 }
 
@@ -7526,7 +7527,10 @@ function petHurtBy(n){
 }
 
 // ---- здібність кота: бачить структуру за тисячу метрів ----
-const PET_SCOUT_M=1000;
+const PET_SCOUT_M=1000;                  // ближче за це — табличка з метрами
+// Кіт озивається не щоразу, поки ти в радіусі, а рівно двічі на місце:
+// коли воно вперше поруч і коли ти вже майже прийшов.
+const PET_CALL_M=[900, 100];
 function petScout(dt){
   if(!pet || petDef().ability!=="scout") return;
   if(pet.hideT>0 || pet.food<=0 || pyrOn || hallOn){ pet.guide=null; return; }
@@ -7542,11 +7546,24 @@ function petScout(dt){
     if(d<bd){ bd=d; best=p; }
   }
   if(!best || bd>PET_SCOUT_M){ pet.guide=null; return; }
-  pet.guide={ name:best.name, m:Math.round(bd) };
-  if(!pet.seen.has(best.name)){
-    pet.seen.add(best.name);
-    petSay(best.name+". "+Math.round(bd)+" m.", 3.2);
+  // Зійшов на берег цього острова — таблички більше немає: вона показувала б
+  // те, що й так під ногами, і затуляла б бійку. У човні лишаємо, бо near()
+  // накриває всю мапу острова, а не берег, і з води ти ще підпливаєш.
+  if(mode==="foot" && best.at && best.at(Math.floor(px/TILE), Math.floor(py/TILE))){
+    pet.guide=null; return;
   }
+  pet.guide={ name:best.name, m:Math.round(bd) };
+  // Кожну межу проходимо один раз. Якщо тебе закинуло одразу близько,
+  // обидві зараховуються, а поклик іде один.
+  let call=null;
+  for(const t of PET_CALL_M){
+    if(bd>t) continue;
+    const key=best.name+"@"+t;
+    if(pet.called.has(key)) continue;
+    pet.called.add(key);
+    call=t;
+  }
+  if(call!=null) pet.pending=best.name+". "+Math.round(bd)+" m.";
 }
 
 // Поки структура ближче за тисячу метрів — угорі висить табличка з її
@@ -7554,13 +7571,19 @@ function petScout(dt){
 // зібрана готовим uiPlate — три рядки замість копіювання CSS.
 let petPlate=null;
 function drawPetGuide(){
-  const el=document.getElementById("petGuide");
-  if(!pet || !pet.guide){ if(el) el.style.display="none"; return; }
+  const hide=()=>{ const e=document.getElementById("petGuide");
+                   if(e) e.style.display="none"; };
+  if(!pet || !pet.guide){ hide(); return; }
+  // Біля чаклуна вже висить своя табличка з метрами до того самого острова.
+  // Друга поруч показувала б те саме число вдруге, тож свою ховаємо. Перевірка
+  // йде до створення таблички: інакше в перший кадр ховати ще нічого.
+  const g=document.getElementById("guide");
+  if(g && g.style.display!=="none" && pet.guide.name==="THE WIZARD'S ISLE"
+     && g.querySelector(".lbl").textContent==="WIZARD'S ISLE"){ hide(); return; }
   if(!petPlate){
     petPlate=uiPlate("petGuide", pet.guide.name, String(pet.guide.m), "m",
                      { top:"96px", left:"50%", width:"186px" });
-    const d=document.getElementById("petGuide");
-    d.style.transform="translateX(-50%)";
+    document.getElementById("petGuide").style.transform="translateX(-50%)";
   }
   const d=document.getElementById("petGuide");
   d.style.display="block";
@@ -7736,7 +7759,9 @@ function openPetPanel(){
   fitPanel(document.getElementById("petPanel"));
   // Щойно відкрив — кіт одразу каже те, заради чого горить знак оклику.
   // Немає нічого важливого — просто нявкає.
-  const t=petImportant();
+  const trouble=petTrouble();
+  const t=trouble || pet.pending;
+  if(pet.pending && !trouble) pet.pending=null;   // сказав — і більше не нагадує
   petSay(t || petPick(petDef().idle), t ? 4.2 : 2.6);
 }
 function closePetPanel(){

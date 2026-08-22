@@ -465,11 +465,14 @@
     align-items:center; justify-content:center; background:rgba(10,10,25,.5); }
   /* блок пета: стоїть під блоком героя й повторює його будову */
   #petHud {
-    position:fixed; top:78px; left:12px; z-index:6; display:none;
-    align-items:center; gap:0; cursor:pointer;
+    position:fixed; top:70px; left:12px; z-index:6; display:none;
+    flex-direction:column; align-items:flex-start; gap:2px; cursor:pointer;
     transform-origin:left top; transform:scale(.76);
   }
   #petHud.on { display:flex; }
+  /* серця окремим рядком над портретом: у стовпчику зі смугами вони
+     переростали портрет і висіли збоку ні до чого */
+  #petRow { display:flex; align-items:center; gap:0; }
   #petHud:hover { filter:drop-shadow(0 0 6px rgba(255,209,102,.45)); }
   #petPortrait { width:54px; height:57px; flex:none; position:relative;
     image-rendering:pixelated;
@@ -486,8 +489,9 @@
                          color:var(--ink-soft); }
   #petPanel .pbar .statbar { width:150px; height:16px; flex:none; }
   /* три серця замість смуги: рівень читається з одного погляду */
-  /* у HUD серця дрібні, щоб стовпчик не переріс портрет поруч */
-  .hearts { display:block; image-rendering:pixelated; width:36px; height:11px; }
+  /* полотно показуємо один в один: усе збільшення робить сам drawHearts,
+     цілим числом, інакше пікселі рвані */
+  .hearts { display:block; image-rendering:pixelated; width:58px; height:18px; }
   .hearts.big { width:87px; height:27px; }
   /* серця стоять у тій самій колонці, що й смуги під ними */
   /* серця й смуга під ними стоять у тій самій колонці */
@@ -584,12 +588,14 @@
 <!-- Смуги пета — той самий віджет, що й у героя: рамка портрета з паку і
      три смуги. Менший на чверть, щоб не сперечався з головним. -->
 <div id="petHud" title="Pet (P)">
-  <div id="petPortrait"><canvas id="petPortraitCv" width="45" height="45"></canvas></div>
-  <div id="petCol">
-    <canvas class="hearts" id="petHeartsHud" width="29" height="9"></canvas>
-    <canvas class="statbar" id="petFriendHud" width="48" height="5"></canvas>
-    <canvas class="statbar" id="petHpHud"     width="48" height="5"></canvas>
-    <canvas class="statbar" id="petFoodHud"   width="48" height="5"></canvas>
+  <canvas class="hearts" id="petHeartsHud" width="58" height="18"></canvas>
+  <div id="petRow">
+    <div id="petPortrait"><canvas id="petPortraitCv" width="45" height="45"></canvas></div>
+    <div id="petCol">
+      <canvas class="statbar" id="petFriendHud" width="48" height="5"></canvas>
+      <canvas class="statbar" id="petHpHud"     width="48" height="5"></canvas>
+      <canvas class="statbar" id="petFoodHud"   width="48" height="5"></canvas>
+    </div>
   </div>
 </div>
 <div id="itemLabel"></div>
@@ -676,7 +682,7 @@
   <div id="petRows">
     <div class="pbar"><span>FRIENDSHIP</span>
       <div class="hwrap"><canvas class="hearts big" id="petHeartsBar"
-                                 width="29" height="9"></canvas>
+                                 width="87" height="27"></canvas>
         <canvas class="statbar" id="petFriendBar" width="48" height="5"></canvas></div></div>
     <div class="pbar"><span>HEALTH</span>
       <canvas class="statbar" id="petHpBar" width="48" height="5"></canvas></div>
@@ -2555,10 +2561,13 @@ function drawHearts(id){
   const sh=sheets.pet_hearts; if(!sh || !sh.width) return;
   const c=cv.getContext("2d"); c.imageSmoothingEnabled=false;
   c.clearRect(0,0,cv.width,cv.height);
+  // Збільшуємо тільки цілим числом і рахуємо його з полотна: дробове
+  // розтягнення лишало на серцях рвані рядки.
+  const k=Math.max(1, Math.floor(cv.width/29));
   const lv=petLevel(), col=Math.max(0, lv-1);
   for(let i=0;i<3;i++){
     c.globalAlpha = i<lv ? 1 : 0.2;
-    c.drawImage(sh, col*9,0,9,9, i*10,0,9,9);
+    c.drawImage(sh, col*9,0,9,9, i*10*k,0, 9*k,9*k);
   }
   c.globalAlpha=1;
 }
@@ -7371,7 +7380,7 @@ function updatePlace(){
   for(const p of PLACES){
     if(placeSeen.has(p.name) || !p.at(tx,ty)) continue;
     placeSeen.add(p.name);
-    showPlace(p.name, num(p.m)+" m from home");
+    showPlace(p.name);
     return;
   }
 }
@@ -7754,6 +7763,11 @@ const PET_SCOUT_M=1000;                  // ближче за це — табл�
 // Кіт озивається не щоразу, поки ти в радіусі, а рівно двічі на місце:
 // коли воно вперше поруч і коли ти вже майже прийшов.
 const PET_CALL_M=[900, 100];
+// Пішки ближче за це — вважаємо, що ти вже прийшов, і таблички не показуємо.
+// Межа саме в метрах: near() у кожного острова накриває всю його мапу —
+// 260 м у чаклуна, 640 м в орків, 500 м навколо села, — тож по ній табличка
+// не вертались навіть тоді, коли ти відійшов за півкілометра.
+const PET_HERE_M=160;
 function petScout(dt){
   if(!pet || petDef().ability!=="scout") return;
   if(pet.hideT>0 || pet.food<=0 || pyrOn || hallOn){ pet.guide=null; return; }
@@ -7769,13 +7783,6 @@ function petScout(dt){
     if(d<bd){ bd=d; best=p; }
   }
   if(!best || bd>petStats().scout){ pet.guide=null; return; }
-  // Зійшов на берег цього острова — таблички більше немає: вона показувала б
-  // те, що й так під ногами, і затуляла б бійку. У човні лишаємо, бо near()
-  // накриває всю мапу острова, а не берег, і з води ти ще підпливаєш.
-  if(mode==="foot" && best.at && best.at(Math.floor(px/TILE), Math.floor(py/TILE))){
-    pet.guide=null; return;
-  }
-  pet.guide={ name:best.name, m:Math.round(bd) };
   // Кожну межу проходимо один раз. Якщо тебе закинуло одразу близько,
   // обидві зараховуються, а поклик іде один.
   let call=null;
@@ -7787,6 +7794,10 @@ function petScout(dt){
     call=t;
   }
   if(call!=null) pet.pending=best.name+". "+Math.round(bd)+" m.";
+  // Дійшов пішки — таблички немає: вона показувала б те, що й так під
+  // ногами, і затуляла б бійку. Відійшов — вертається.
+  pet.guide = (mode==="foot" && bd<=PET_HERE_M)
+            ? null : { name:best.name, m:Math.round(bd) };
 }
 
 // Поки структура ближче за тисячу метрів — угорі висить табличка з її

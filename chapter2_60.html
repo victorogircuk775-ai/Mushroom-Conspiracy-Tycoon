@@ -670,8 +670,8 @@
 
 <script>
 const SHEETS_B64 = {
-  pet_cat:     "iVBORw0KGgoAAAANSUhEUgAAAEAAAAAQCAYAAACm53kpAAAA0ElEQVR42mNgGAWoQFuK/z8p4tTWP+Ce//L+2X90x+ISp7b+AY8AmENhjoVhZDF66B+QCEB2KD6ML4SppR858IgNREr1ww2w1zDC6nCYOCEHDFX9WGPwRK0XRSlgKOkf0CxArF5cZlCqH27Izk0r8GoEyeMLAHL1k+sBZJpU/TgDgZzYp1Q/MYGHLRCRaVL1UxQA5GYDZH3kJmNkN6CbR0kWxqgvsVUjuCwnVz82D6Ana1x8YtoB5JiB1XO4xKitH1ug4OMTYz85ZoyCUTCCAAB7Kb3YjvNyPwAAAABJRU5ErkJggg==",       // тимчасовий кіт, tools/make_pet_art.py
-  pet_cat_pop: "iVBORw0KGgoAAAANSUhEUgAAADAAAAAQCAYAAABQrvyxAAAAmElEQVR42mNgGG5AW4r/Pyni1NRPSA1BM0AKvrx/9h9dIS7xwaYfrhCmGIaRxQatfmSF+DC+JDKQ+uEG2GsYYdUIEyfkgIHSjzUETtR6kR2CID5IPzZxYpMPTD9RyWhYJKGdm1bg1QySx+eAgdRPVCiQUooMhH6iDSA3GdBaP0qFgY7RDcBmyEDrZ8AliUtsMOofBaOARAAAwVRzTgxH36EAAAAASUVORK5CYII=",   // три кадри «говорить»
+  pet_cat:     "iVBORw0KGgoAAAANSUhEUgAAAFAAAAAVCAYAAADRhGlyAAACD0lEQVR4nO2YMWgTURzGf3cthdJRMujwKAfp1C1gJFg6JQVdOtjFpUgnHYJDCwEpOSiFFjpVcCtSEAfboUulph26KI1QHEqtkJJqNom7IMpzqHe+e/cu16KL9/zghvfe9/3uuP+fd3mBqCS9lbZ+Wf8/z3NVsxCiVyhpXSZkbOMhT1aXpBBCKqbwEkLIk9UlPSy7rbbsttomqBW8fv0tvpp9wKfrt8Pxy61NAO5fG9StAHwd6GPw2w/jmm08Wa3V5c7BkdRVrdVltVZXqxVmjpubiRW2gecqMG5N3mGiOGp8uwCTd++Rsm+oD2cTD7lzcGSshl4ZU1UWfV/dP6zi9QfVAJgojuI4zrlL/s7oc1vPn9LpdCTgBJ5KpUKj0cA2ngswPzNN4cpQGAqCHx4vx+bgvLV7ySZe5Cv85fQsZtDn5memWVhbj/nGS6WgwlbxgpaU3VY7ZkpSLu9Fxou+zyPfB+zjOcq8bO5uhANvuBADtT8eRsbecEGFO5rdCl4MCqCCk6Tf8BfYOp6r+fQb/Kkyz4sd5QKZWjpJeqvbxNM78L8uqcQONOn79goAbr6EO1ICLlbdLPNMHegUy1MsrK3HzFcfPuHZm/c03r4jl/fC9WJ5CpL3k0zzUjswl/do7m6Ee8Tci33KNz4DsPf6OC1uLS9y8L45NhYcoE2e1H8qssy7yGdcDfyNnxGZ4v0EQum84viqc1YAAAAASUVORK5CYII=",       // тимчасовий кіт, tools/make_pet_art.py
+  pet_cat_pop: "iVBORw0KGgoAAAANSUhEUgAAADwAAAAVCAYAAAAaX42MAAACPklEQVR4nN2YMWgTURjHf3cWoXTUDDocJRCnboFEgsUpKZqlg3VwKdJJh+CgEJCSiAgJOCXgJiKIQ9qhi21NHVyURhCHUhtoSU02aXZBlOcQ73z37l0Sk6JPPzjI+97/+92X73vv7nHgN0F/GzT/u/o/zrNlseM4/YLC5kVIjOk8xF6lJBzHEZLIuxzHEXuVkhosjvZb4mi/pYMayZtQ//XL2zdpJ7LeeH1tFYAbZyd1ReLLyRNMfv2unTOdJ3L5gtjc3hGq5fIFkcsX5Op6MbuN1dCOmMizJRiX568wl5zRVgNg/tp1BuwjOTmTeYjN7R1t9dRK6qr4oFiU95PRvAm3egBzyRksy+qpxK8Y1bf2/AmdTkcAlqvJZDLU63VM59kAy0uLxE9NeUFuYLNaDvigt3T6mY7XPTikWS3TrJaPhTdqfvJ7mO7Boe/S+ZaXFrWgi6lUwOeL3ajRTmRpJ7I0q+XxeSPmZwNWJBbVik5fuqr1V0r33J9eWe8Wi9BbQqG8MBuVN0p+lqQTja0VbxCdjgdArU/vfePodBwpGUuRB3jdjZov0XF5o+QXgALI4DBTb/gTbDzPVnTqDcY143iBo6VruiUTZupSMpmndvi/t9AO6+zbi4cA2LEU9rneY36YbpjE03XYSqYXuP/4aUB85tYjnr39SP3dByKxqDefTC9A+P4yijeww5FYlMbWirdn7tRekz7/GYBXb3YHhf8zPN/B/cLsrHsA12mG+UxjDG+Yx7wccByvmb/K+wG9TfIK4dMXoQAAAABJRU5ErkJggg==",   // три кадри «говорить»
   island:   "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",
   details:  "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",
   trees:    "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",
@@ -6051,7 +6051,7 @@ for(const [k,b] of [["camel1","iVBORw0KGgoAAAANSUhEUgAAAeAAAAEgCAYAAABsPKAhAAAAA
 }
 // [рядок, кадрів, кадрів на секунду]; foot — де в кадрі закінчується малюнок
 const CRITTERS = {
-  camel: { skins:["camel1","camel2","camel3"], fw:48, fh:32, foot:31/32, draw:30,
+  camel: { skins:["camel1","camel2","camel3"], fw:20, fh:21, foot:31/32, draw:30,
            idle:[0,2,2], walk:[1,6,7], hurt:[8,4,12],
            // ряд 6 — верблюд опускає голову до самої землі; на цьому й
            // тримається пиття: програли раз і лишили голову внизу
@@ -7284,6 +7284,10 @@ function updateCursor(dt){
 const PET_KINDS = {
   cat: {
     name:"MURKO", sheet:"pet_cat", pop:"pet_cat_pop", frames:4, popFrames:3,
+    // Кадр більший за старі 16x16, тож несу розмір тут, а не в drawPet.
+    // scale 2/3: при ZOOM=3 це рівно 2 екранні пікселі на піксель арту,
+    // тому нічого не мулиться, і кіт стає на зріст, як був попередній.
+    fw:20, fh:21, scale:2/3,
     ability:"scout",
     // що каже сам, без приводу
     idle:["Mrr.", "This place smells of mushrooms.", "Purr...",
@@ -7494,7 +7498,11 @@ function drawPet(){
   const hop = pet.hop>0 ? -Math.abs(Math.sin(pet.hop*14))*3 : 0;
   // гойдання в повітрі: у спокої глибше й повільніше, у русі — дрібніше
   const air = Math.sin(pet.bob*(pet.state==="hover"?2.1:3.4)) * (pet.state==="hover"?2.2:1.4);
-  const sx=Math.round((pet.x-8-camX)*ZOOM), sy=Math.round((pet.y-16+hop+air-camY)*ZOOM);
+  const fw=def.fw||16, fh=def.fh||16, sc=def.scale||1;
+  const dw=Math.round(fw*ZOOM*sc), dh=Math.round(fh*ZOOM*sc);
+  // ноги стоять на pet.y, а по горизонталі кадр центрується на pet.x
+  const sx=Math.round((pet.x-camX)*ZOOM)-Math.round(dw/2);
+  const sy=Math.round((pet.y+hop+air-camY)*ZOOM)-dh;
   // тінь на землі — саме вона й читається як «летить»
   {
     const tx=Math.floor(pet.x/TILE), ty=Math.floor(pet.y/TILE);
@@ -7513,10 +7521,10 @@ function drawPet(){
   ctx.imageSmoothingEnabled=false;
   if(pet.flash>0) ctx.globalAlpha=0.55;
   if(pet.dir<0){
-    ctx.translate(sx+16*ZOOM, sy); ctx.scale(-1,1);
-    ctx.drawImage(src, f*16,0,16,16, 0,0, 16*ZOOM,16*ZOOM);
+    ctx.translate(sx+dw, sy); ctx.scale(-1,1);
+    ctx.drawImage(src, f*fw,0,fw,fh, 0,0, dw,dh);
   } else {
-    ctx.drawImage(src, f*16,0,16,16, sx,sy, 16*ZOOM,16*ZOOM);
+    ctx.drawImage(src, f*fw,0,fw,fh, sx,sy, dw,dh);
   }
   ctx.restore();
 }
@@ -7586,6 +7594,14 @@ function closePetPanel(){
   petOpen=false;
   document.getElementById("petModal").style.display="none";
 }
+// Перший кадр аркуша по центру полотна. Збільшую тільки цілим числом —
+// дробове на піксель-арті лишає рвані рядки.
+function petFaceBlit(x, sh, cw, ch){
+  const d=petDef(), fw=d.fw||16, fh=d.fh||16;
+  const k=Math.max(1, Math.floor(Math.min(cw/fw, ch/fh)));
+  const w=fw*k, h=fh*k;
+  x.drawImage(sh, 0,0,fw,fh, Math.round((cw-w)/2), Math.round((ch-h)/2), w, h);
+}
 function setupPetUI(){
   const b=document.getElementById("petBtn");
   if(!b) return;
@@ -7595,7 +7611,7 @@ function setupPetUI(){
     const sh=sheets[petDef().sheet];
     if(!sh || !sh.width){ setTimeout(paint,200); return; }
     x.imageSmoothingEnabled=false; x.clearRect(0,0,c.width,c.height);
-    x.drawImage(sh, 0,0,16,16, 4,4, c.width-8, c.height-8);
+    petFaceBlit(x, sh, c.width, c.height);
   };
   paint();
   // та сама морда у віконці, тільки більша
@@ -7606,7 +7622,7 @@ function setupPetUI(){
       const sh=sheets[petDef().sheet];
       if(!sh || !sh.width){ setTimeout(paintFace,200); return; }
       fx.imageSmoothingEnabled=false; fx.clearRect(0,0,64,64);
-      fx.drawImage(sh, 0,0,16,16, 0,0, 64,64);
+      petFaceBlit(fx, sh, 64, 64);
     };
     paintFace();
   }
@@ -7619,7 +7635,7 @@ function setupPetUI(){
       const sh=sheets[petDef().sheet];
       if(!sh || !sh.width){ setTimeout(paintHud,200); return; }
       vx.imageSmoothingEnabled=false; vx.clearRect(0,0,45,45);
-      vx.drawImage(sh, 0,0,16,16, 0,0, 45,45);
+      petFaceBlit(vx, sh, 45, 45);
     };
     paintHud();
     document.getElementById("petHud").addEventListener("click", ()=>{

@@ -262,7 +262,7 @@
     border-image:url(data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAA4AAAAMCAYAAABSgIzaAAAAZElEQVR4nGNkgAJ7DaP/DESAgzfOMTIwMDCwwDQtrXMgRh9DdBPD/4M3zjEyImu6cvIeXk065kpQzQcYmGCChDShq2HCow4vGFEaYUGNDyCrYWRgIDUBHGA4eOMcIyNMgNQkBwDjCiPu0Dw3ZgAAAABJRU5ErkJggg==) 5 fill stretch;
     image-rendering:pixelated; filter:drop-shadow(0 3px 5px rgba(0,0,0,.4));
   }
-  #quiver .ic { width:18px; height:18px; image-rendering:pixelated; }
+  #quiver .ic { width:30px; height:30px; image-rendering:pixelated; }
   #quiver .n { font-size:17px; letter-spacing:2px; color:#ffd166;
                text-shadow:1px 1px 0 #2a1c10; }
   #quiver.empty .n { color:#d06b5c; }
@@ -7345,8 +7345,10 @@ function toggleHud(){
 // цвітінням, а в режимі CRT згори лягають рядки розгортки, маска й ледь
 // опукле скло. Немає WebGL — гра показує свій 2D-канвас, як і показувала.
 // Перемикається клавішею F3.
-const FX_MODES=["OFF","SOFT","CRT"];
-let fxMode=1;                 // м'яке цвітіння одразу: воно тихе й нічого не ховає
+// Вимкнути шейдери не можна — це частина вигляду гри, а не налаштування.
+// F3 лише перемикає між м'яким і кінескопним.
+const FX_MODES=["SOFT","CRT"];
+let fxMode=0;
 let fx=null, fxDead=false;
 
 const FX_VERT=`
@@ -7505,17 +7507,15 @@ function fxResize(){
 // Малюємо це щокадру одразу після draw(). Вимкнено — просто ховаємо своє
 // полотно й лишаємо на екрані рідний 2D-канвас.
 function fxBlit(){
-  if(fxMode===0 || fxDead){
-    if(fx) fx.cv.style.display="none";
-    canvas.style.visibility="";
-    return;
-  }
+  if(fxDead){ if(fx) fx.cv.style.display="none"; return; }
   const f=fxInit();
-  if(!f){ canvas.style.visibility=""; return; }
+  if(!f) return;
   fxResize();
+  // Полотно ефектів непрозоре й лежить зверху, тож ігрове саме собою не
+  // видно. Ховати його не можна: на ньому висить mousedown, а прихований
+  // елемент подій миші не отримує — від цього переставали бити й стріляти.
   f.cv.style.display="block";
-  canvas.style.visibility="hidden";
-  const gl=f.gl, crt=fxMode===2;
+  const gl=f.gl, crt=fxMode===1;
   gl.activeTexture(gl.TEXTURE0);
   gl.bindTexture(gl.TEXTURE_2D,f.src);
   gl.texImage2D(gl.TEXTURE_2D,0,gl.RGBA,gl.RGBA,gl.UNSIGNED_BYTE,canvas);
@@ -7557,20 +7557,15 @@ function fxBlit(){
   gl.activeTexture(gl.TEXTURE0);
 }
 function fxCycle(){
-  const next=(fxMode+1)%FX_MODES.length;
-  if(next!==0 && !fxInit()){
-    fxMode=0; fxBlit();
-    notice("Shaders need WebGL", 1800);
-    return;
-  }
-  fxMode=next;
+  if(!fxInit()){ notice("Shaders need WebGL", 1800); return; }
+  fxMode=(fxMode+1)%FX_MODES.length;
   fxBlit();
   notice("Shaders: "+FX_MODES[fxMode], 1200);
 }
 
 function saveShot(){
   // з увімкненими шейдерами на екрані інше полотно — знімаємо саме його
-  const cv=(fxMode!==0 && fx && !fxDead) ? fx.cv : canvas;
+  const cv=(fx && !fxDead) ? fx.cv : canvas;
   if(!cv.toBlob) return;
   cv.toBlob(b=>{
     if(!b) return;

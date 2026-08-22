@@ -486,10 +486,13 @@
                          color:var(--ink-soft); }
   #petPanel .pbar .statbar { width:150px; height:16px; flex:none; }
   /* три серця замість смуги: рівень читається з одного погляду */
-  .hearts { display:block; image-rendering:pixelated; width:58px; height:18px; }
+  /* у HUD серця дрібні, щоб стовпчик не переріс портрет поруч */
+  .hearts { display:block; image-rendering:pixelated; width:36px; height:11px; }
   .hearts.big { width:87px; height:27px; }
   /* серця стоять у тій самій колонці, що й смуги під ними */
+  /* серця й смуга під ними стоять у тій самій колонці */
   #petPanel .pbar .hwrap { width:150px; flex:none; }
+  #petPanel .pbar .hwrap .statbar { width:150px; height:16px; margin-top:3px; }
   #petHead { display:flex; align-items:center; gap:12px; margin-bottom:8px; }
   #petHead .ph { flex:1; }
   #petHead .uip-h { margin:0; text-align:left; }
@@ -584,6 +587,7 @@
   <div id="petPortrait"><canvas id="petPortraitCv" width="45" height="45"></canvas></div>
   <div id="petCol">
     <canvas class="hearts" id="petHeartsHud" width="29" height="9"></canvas>
+    <canvas class="statbar" id="petFriendHud" width="48" height="5"></canvas>
     <canvas class="statbar" id="petHpHud"     width="48" height="5"></canvas>
     <canvas class="statbar" id="petFoodHud"   width="48" height="5"></canvas>
   </div>
@@ -672,7 +676,8 @@
   <div id="petRows">
     <div class="pbar"><span>FRIENDSHIP</span>
       <div class="hwrap"><canvas class="hearts big" id="petHeartsBar"
-                                 width="29" height="9"></canvas></div></div>
+                                 width="29" height="9"></canvas>
+        <canvas class="statbar" id="petFriendBar" width="48" height="5"></canvas></div></div>
     <div class="pbar"><span>HEALTH</span>
       <canvas class="statbar" id="petHpBar" width="48" height="5"></canvas></div>
     <div class="pbar"><span>HUNGER</span>
@@ -2514,6 +2519,7 @@ const BAR_COLORS={
   stam: { main:"#0095e9", shade:"#124e89", tip:"#2ce8f5", tipShade:"#0095e9" },
   food: { main:"#63c74d", shade:"#3e8948", tip:"#fee761", tipShade:"#63c74d" },
   // пет: дружба зелена, здоров'я червоне, голод коричневий
+  friend:  { main:"#63c74d", shade:"#3e8948", tip:"#b6e86a", tipShade:"#63c74d" },
   pethp:   { main:"#e43b44", shade:"#9e2835", tip:"#fee761", tipShade:"#feae34" },
   petfood: { main:"#b9834b", shade:"#7a5230", tip:"#e0a869", tipShade:"#b9834b" }
 };
@@ -7428,6 +7434,16 @@ function petLevel(){
   return lv;
 }
 function petStats(){ return PET_LEVELS[petLevel()]; }
+// Смуга показує шлях до наступного серця, а не всю дружбу: заповнив —
+// дістав серце, і вона починається спочатку. На третьому серці стоїть повна.
+function petFriendFrac(){
+  if(!pet) return 0;
+  const lv=petLevel();
+  if(lv>=PET_LEVEL_AT.length) return 1;
+  const from = lv===0 ? 0 : PET_LEVEL_AT[lv-1];
+  const to   = PET_LEVEL_AT[lv];
+  return Math.max(0, Math.min(1, (pet.friend-from)/(to-from)));
+}
 // Здоров'я росте разом із рівнем: приріст одразу віддаємо коту, щоб новий
 // рівень відчувався зараз, а не після наступної годівлі.
 function petSyncLevel(){
@@ -7909,12 +7925,14 @@ function petPanelRefresh(){
   if(!pet) return;
   // ті самі смуги, що біля героя: спільний drawBar, свої кольори
   drawHearts("petHeartsBar");
+  drawBar("petFriendBar", petFriendFrac(), "friend");
   drawBar("petHpBar",     pet.hp/pet.hpMax, "pethp");
   drawBar("petFoodBar",   pet.food/10,      "petfood");
   const m=document.getElementById("petMood");
   if(m) m.textContent=petMood();
   // ті самі три смуги, тільки поверх гри
   drawHearts("petHeartsHud");
+  drawBar("petFriendHud", petFriendFrac(), "friend");
   drawBar("petHpHud",     pet.hp/pet.hpMax, "pethp");
   drawBar("petFoodHud",   pet.food/10,      "petfood");
   const hud=document.getElementById("petHud");

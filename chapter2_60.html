@@ -504,13 +504,55 @@
   }
   #petActs button:hover { filter:brightness(1.08) drop-shadow(0 0 5px rgba(255,209,102,.4)); }
   #petHint { text-align:center; font-size:var(--fs-lbl); color:var(--ink-soft); margin-top:8px; }
-  /* репліка пета — простий напис над ним, без рамки, щоб не затуляв гру */
-  #petSay {
-    position:fixed; z-index:8; display:none; pointer-events:none;
-    transform:translate(-50%,-100%); white-space:nowrap;
-    font-size:13px; letter-spacing:1px; color:var(--hud-soft);
-    text-shadow:2px 2px 0 var(--hud-shadow);
+
+  /* ---- пет говорить: портрет ліворуч, ім'я і репліка праворуч ----
+     Раніше це був голий напис над котом. Тепер це вікно внизу екрана:
+     репліку видно завжди, навіть коли кіт відлетів за край. */
+  #petSayBox {
+    position:fixed; left:50%; bottom:88px; transform:translateX(-50%);
+    z-index:23; display:none; align-items:flex-start; gap:11px;
+    width:470px; max-width:94vw; pointer-events:none;
   }
+  #petSayBox.on { display:flex; }
+  #petSayFace { width:56px; height:56px; flex:none; image-rendering:pixelated; }
+  #petSayBox .sb { flex:1; min-width:0; padding-top:1px; }
+  #petSayName { font-size:var(--fs-lbl); letter-spacing:3px; color:var(--ink-head); }
+  #petSayText { margin-top:4px; font-size:14px; line-height:1.5; color:var(--ink);
+                word-break:break-word; }
+  /* приріст чи втрата дружби після репліки — коротким рядком під текстом */
+  #petSayGain { margin-top:4px; font-size:var(--fs-lbl); letter-spacing:2px; }
+  #petSayGain.up   { color:#63c74d; }
+  #petSayGain.down { color:#c04a3f; }
+
+  /* ---- спільне вікно вибору: теми розмови й миска ---- */
+  #petPickModal { position:fixed; inset:0; z-index:24; display:none;
+    align-items:center; justify-content:center; background:rgba(10,10,25,.5); }
+  #petPickPanel { width:390px; max-width:94vw; }
+  #petPickBody { max-height:46vh; overflow-y:auto; }
+  /* тема розмови — рядок на всю ширину, щоб читався довгий текст */
+  .petTopic {
+    display:block; width:100%; text-align:left; font-family:inherit;
+    font-size:var(--fs-txt); letter-spacing:1px; color:var(--ink);
+    background:transparent; cursor:pointer; margin:5px 0;
+    border-style:solid; border-width:9px; padding:5px 7px 6px;
+    border-image:url(data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAAkAAAAJCAYAAADgkQYQAAAAV0lEQVR4nGNkgAJ7DaP/DGjg4I1zjAwMDAyMDAwMDK+urMJQAANiOmGMLDATfl06gaHgysl7DPYaRv+ZcJmADOisiAXqzf9XTt7DquDgjXOMjDAOvnACADy3HJ1drQ0MAAAAAElFTkSuQmCC) 3 fill stretch;
+    image-rendering:pixelated;
+  }
+  .petTopic:hover { filter:brightness(1.08) drop-shadow(0 0 5px rgba(255,209,102,.4)); }
+  /* миска: та сама сітка клітинок, що в торбі */
+  #petFoodGrid { display:grid; grid-template-columns:repeat(5,54px);
+                 gap:var(--gap); justify-content:center; padding:2px 0 4px; }
+  #petPickEmpty { text-align:center; font-size:var(--fs-lbl); color:var(--ink-soft);
+                  padding:14px 0; }
+  #petPickClose {
+    display:block; width:100%; margin-top:9px; font-family:inherit;
+    font-size:var(--fs-lbl); letter-spacing:1px; color:var(--ink);
+    background:transparent; cursor:pointer;
+    border-style:solid; border-width:9px; padding:5px 2px 6px;
+    border-image:url(data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAAkAAAAJCAYAAADgkQYQAAAAV0lEQVR4nGNkgAJ7DaP/DGjg4I1zjAwMDAyMDAwMDK+urMJQAANiOmGMLDATfl06gaHgysl7DPYaRv+ZcJmADOisiAXqzf9XTt7DquDgjXOMjDAOvnACADy3HJ1drQ0MAAAAAElFTkSuQmCC) 3 fill stretch;
+    image-rendering:pixelated;
+  }
+  #petPickClose:hover { filter:brightness(1.08) drop-shadow(0 0 5px rgba(255,209,102,.4)); }
 </style>
 </head>
 <body>
@@ -613,7 +655,6 @@
 </div>
 <div id="petBtn" title="Pet (P)"><canvas width="44" height="44"></canvas>
   <img class="mk" src="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAAQAAAAMCAYAAABFohwTAAAAN0lEQVR42mNggID/UAzh/P6yF4xhgmDOt5vKCAEQB0WAsAoMgV9NiigCmO5AV/H/r58iWBCrFgAU5k4+NXHZVAAAAABJRU5ErkJggg==" alt=""></div>
-<div id="petSay"></div>
 <div id="petModal"><div class="uip lit" id="petPanel">
   <div id="petHead"><canvas id="petFace" width="64" height="64"></canvas>
     <div class="ph"><div class="uip-h">MURKO</div><div id="petMood">purring</div></div></div>
@@ -632,6 +673,19 @@
     <button id="petFeed">FEED</button>
   </div>
   <div id="petHint">P or ESC to close</div>
+</div></div>
+<div id="petSayBox" class="uip lit">
+  <canvas id="petSayFace" width="56" height="56"></canvas>
+  <div class="sb">
+    <div id="petSayName">MURKO</div>
+    <div id="petSayText"></div>
+    <div id="petSayGain"></div>
+  </div>
+</div>
+<div id="petPickModal"><div class="uip lit" id="petPickPanel">
+  <div class="uip-h" id="petPickTitle">TALK</div>
+  <div id="petPickBody"></div>
+  <button id="petPickClose">CLOSE</button>
 </div></div>
 <div id="prompt"></div>
 <div id="notice"></div>
@@ -3333,6 +3387,7 @@ addEventListener("keydown", e=>{
     return;
   }
   if(invOpen) return;
+  if(e.code==="Escape" && petPickOpen){ e.preventDefault(); petPickClose(); return; }
   if(e.code==="Escape" && petOpen){ e.preventDefault(); closePetPanel(); return; }
   if(e.code==="Escape" && !e.repeat){ e.preventDefault(); setPaused(true); return; }
   if(e.code==="KeyP" && !e.repeat){ e.preventDefault();
@@ -6755,7 +6810,9 @@ for(const k in SFX_B64){
   const a=new Audio("data:audio/mpeg;base64,"+SFX_B64[k]);
   a.preload="auto"; a.volume=SFX_VOL[k]||.6; sfxBank[k]=a;
 }
-let sfxOn=true;
+// Уся озвучка вимкнена, доки не приїде своя. Один прапорець назад — і бойові
+// звуки з паку знову грають.
+let sfxOn=false;
 function playSfx(name,vol){
   if(!sfxOn) return;
   const a=sfxBank[name];
@@ -7290,11 +7347,24 @@ const PET_KINDS = {
     fw:20, fh:21, scale:2/3,
     ability:"scout",
     // що каже сам, без приводу
-    idle:["Mrr.", "This place smells of mushrooms.", "Purr...",
-          "I could eat a fish.", "Nothing out there. Yet.",
-          "The water is loud today.", "Mrow!"],
-    // на кожну дію своя відповідь
-    talk:["Mrow!", "Purr. Purr.", "You again. Good.", "Mrr?", "I am listening."],
+    // Коли сказати нічого — просто нявкає. По ділу він говорить лише тоді,
+    // коли те діло є: голод, рана, або структура попереду.
+    idle:["Mrow. Mrow.", "Mrow?", "Mrr. Mrow.", "Mrow. Mrow. Mrow."],
+    // Теми для вибору. d — скільки дружби за неї дають; колючі забирають.
+    // Кожен показ бере три м'які й одну колючу, щоб вибір щось важив.
+    topics:[
+      { q:"How are you holding up?",   d: 1, a:"Mrow. Warm. Fed. Mostly." },
+      { q:"Good cat.",                 d: 1, a:"Purrrr. Say it again." },
+      { q:"What do you smell?",        d: 1, a:"Mushrooms. Always mushrooms." },
+      { q:"Keep watch for me.",        d: 1, a:"Mrr. Fine. You carry the fish." },
+      { q:"Tell me about the water.",  d: 1, a:"Wet. Loud. It dislikes us both." },
+      { q:"Were you someone's cat?",   d: 2, a:"...Once. Mrow. Not now." },
+      { q:"Nothing. Just checking.",   d: 0, a:"Mrr." },
+      { q:"Be quiet, I am busy.",      d:-1, a:"..." },
+      { q:"You are no help at all.",   d:-2, a:"Mrr. I will remember that." },
+      { q:"Pull its tail.",            d:-2, a:"MROW! No." },
+    ],
+    // на кожну дію своя відповідь (розмова тепер має свої відповіді в topics)
     pat:["Purrrr.", "Mrr!", "More.", "..."],
     fed:["Mrow! Good.", "Crunch.", "Purr. Thank you."]
   }
@@ -7315,26 +7385,20 @@ function petDef(){ return pet ? PET_KINDS[pet.kind] : null; }
 function petPick(list){ return list[(Math.random()*list.length)|0]; }
 
 // ---- говоріння: репліка над петом, поп-анімація по колу, поп-звук ----
-function petSay(text, secs){
+function petSay(text, secs, gain){
   if(!pet) return;
   pet.sayTxt=text; pet.sayT=secs||2.6; pet.popT=0;
-  popSound();
+  pet.sayGain=gain||0;
 }
-// Короткий «поп» роблю звуком, а не файлом: у паку такого немає, а вигадувати
-// чужий асет я не буду. Синус, що падає по висоті й гучності за 90 мс.
-let popCtx=null;
-function popSound(){
-  if(typeof sfxOn!=="undefined" && !sfxOn) return;
-  try{
-    popCtx = popCtx || new (window.AudioContext||window.webkitAudioContext)();
-    const t=popCtx.currentTime, o=popCtx.createOscillator(), g=popCtx.createGain();
-    o.type="sine"; o.frequency.setValueAtTime(760,t);
-    o.frequency.exponentialRampToValueAtTime(330,t+0.09);
-    g.gain.setValueAtTime(0.18,t);
-    g.gain.exponentialRampToValueAtTime(0.001,t+0.1);
-    o.connect(g); g.connect(popCtx.destination);
-    o.start(t); o.stop(t+0.11);
-  }catch(e){}
+// ---- що взагалі варте знака оклику ----
+// Біда з петом, а як біди немає — структура, яку він побачив попереду.
+// Саме це він і скаже першим, щойно відкриєш віконце.
+function petImportant(){
+  if(!pet) return null;
+  const t=petTrouble();
+  if(t) return t;
+  if(pet.guide) return pet.guide.name+". "+pet.guide.m+" m.";
+  return null;
 }
 
 // ---- три причини, чому над кнопкою горить знак оклику ----
@@ -7347,11 +7411,52 @@ function petTrouble(){
 }
 
 // ---- дії з віконця ----
+// ---- спільне віконце вибору: теми розмови й миска ----
+let petPickOpen=false;
+function petPickShow(title, build){
+  const m=document.getElementById("petPickModal");
+  if(!m) return;
+  document.getElementById("petPickTitle").textContent=title;
+  const body=document.getElementById("petPickBody");
+  body.innerHTML=""; build(body);
+  m.style.display="flex"; petPickOpen=true;
+  fitPanel(document.getElementById("petPickPanel"));
+}
+function petPickClose(){
+  const m=document.getElementById("petPickModal");
+  if(m) m.style.display="none";
+  petPickOpen=false;
+}
+function petShuffle(a){
+  const r=a.slice();
+  for(let i=r.length-1;i>0;i--){ const j=(Math.random()*(i+1))|0; [r[i],r[j]]=[r[j],r[i]]; }
+  return r;
+}
+
+// ---- розмова: спершу вибираєш, про що ----
 function petTalk(){
   if(!pet) return;
-  petSay(petPick(petDef().talk), 2.4);
+  const all=petDef().topics||[];
+  const kind=all.filter(t=>t.d>=0), mean=all.filter(t=>t.d<0);
+  const shown=petShuffle(petShuffle(kind).slice(0,3).concat(petShuffle(mean).slice(0,1)));
+  petPickShow("TALK ABOUT", body=>{
+    for(const t of shown){
+      const b=document.createElement("button");
+      b.className="petTopic"; b.textContent=t.q;
+      b.addEventListener("click", e=>{ e.stopPropagation(); petTopicPick(t); });
+      body.appendChild(b);
+    }
+  });
+}
+function petTopicPick(t){
+  petPickClose();
+  let d=t.d;
+  // похвала має відкат, щоб дружбу не намолотити за пів хвилини;
+  // образа влучає завжди — інакше колючі теми нічого не варті
+  if(d>0){ if(pet.talkCd>0) d=0; else pet.talkCd=60; }
+  pet.friend=Math.max(0, Math.min(5, pet.friend+d));
   pet.aloneT=0;
-  if(pet.talkCd<=0){ pet.friend=Math.min(5,pet.friend+1); pet.talkCd=60; }
+  petSay(t.a, 3.4, d);
   petPanelRefresh();
 }
 function petPat(){
@@ -7361,25 +7466,53 @@ function petPat(){
   if(pet.patCd<=0){ pet.friend=Math.min(5,pet.friend+1); pet.patCd=60; }
   petPanelRefresh();
 }
+// ---- миска: спершу вибираєш, чим годувати ----
+// Раніше пет мовчки з'їдав перше, що трапилось у торбі, і кинута туди
+// іржава бляшанка теж рахувалась за їжу. Тепер вибираєш сам, а в список
+// потрапляє лише те, що справді має поживність.
+function petFoodList(){
+  const seen=new Map();
+  const add=s=>{
+    if(!s) return;
+    const d=ITEMS[s.id];
+    if(!d || !(d.food>0)) return;
+    seen.set(s.id, (seen.get(s.id)||0)+s.count);
+  };
+  for(const s of inv) add(s);
+  for(const s of backpack) add(s);
+  return [...seen].map(([id,count])=>({id,count}));
+}
 function petFeed(){
   if(!pet) return;
-  // шукаємо їжу спершу в хотбарі, потім у торбі
-  let id=null;
-  for(let i=0;i<INV_SIZE && !id;i++){
-    const s=inv[i]; const d=s && ITEMS[s.id];
-    if(d && (d.food || d.fish)) id=s.id;
-  }
-  if(!id) for(const b of backpack){
-    const d=ITEMS[b.id];
-    if(d && (d.food || d.fish)){ id=b.id; break; }
-  }
-  if(!id){ notice("Nothing to feed it with", 1600); return; }
+  const list=petFoodList();
+  petPickShow("FEED", body=>{
+    if(!list.length){
+      const e=document.createElement("div");
+      e.id="petPickEmpty"; e.textContent="Nothing to feed it with";
+      body.appendChild(e);
+      return;
+    }
+    const g=document.createElement("div"); g.id="petFoodGrid";
+    for(const it of list){
+      const el=makeSlotEl(it);
+      el.addEventListener("click", e=>{ e.stopPropagation(); petFeedWith(it.id); });
+      g.appendChild(el);
+    }
+    body.appendChild(g);
+  });
+}
+function petFeedWith(id){
+  const d=ITEMS[id];
+  petPickClose();
+  if(!pet || !d || !(d.food>0) || countItem(id)<=0) return;
   removeItem(id,1);
-  pet.food=Math.min(10, pet.food+4);
-  pet.hp=Math.min(pet.hpMax, pet.hp+3);
+  // ситість — від поживності самої страви, а не однакові +4 за будь-що
+  pet.food=Math.min(10, pet.food + Math.max(1, Math.round(d.food/7)));
+  pet.hp=Math.min(pet.hpMax, pet.hp + Math.min(3, d.hp||1));
   pet.aloneT=0;
-  petSay(petPick(petDef().fed), 2.2);
+  petSay(petPick(petDef().fed), 2.6);
   petPanelRefresh();
+  if(typeof invOpen!=="undefined" && invOpen) renderBackpack();
 }
 function petHurtBy(n){
   if(!pet || pet.hideT>0) return;
@@ -7528,16 +7661,30 @@ function drawPet(){
   }
   ctx.restore();
 }
-// репліка висить над петом і їде разом із ним
+// Репліка більше не висить над котом, а лежить у вікні внизу: портрет
+// ліворуч, ім'я й текст праворуч. Так її видно навіть коли кіт відстав за
+// край екрана, і довгий рядок не треба тулити в один нерозривний напис.
 function drawPetSay(){
-  const el=document.getElementById("petSay");
-  if(!el) return;
+  const box=document.getElementById("petSayBox");
+  if(!box) return;
   const on = pet && pet.sayT>0 && pet.hideT<=0 && !pyrOn && !hallOn && !invOpen && !paused;
-  el.style.display = on ? "block" : "none";
+  box.classList.toggle("on", !!on);
   if(!on) return;
-  el.textContent=pet.sayTxt;
-  el.style.left=Math.round((pet.x-camX)*ZOOM)+"px";
-  el.style.top =Math.round((pet.y-20-camY)*ZOOM)+"px";
+  const def=petDef();
+  document.getElementById("petSayName").textContent=def.name;
+  document.getElementById("petSayText").textContent=pet.sayTxt;
+  // приріст чи втрата дружби — окремим рядком, щоб ціна теми була видна
+  const g=document.getElementById("petSayGain"), n=pet.sayGain||0;
+  g.textContent = n ? (n>0?"+":"")+n+" FRIENDSHIP" : "";
+  g.className = n>0 ? "up" : n<0 ? "down" : "";
+  // морда в портреті ворушить ротом тими самими кадрами, що й кіт у світі
+  const sh=sheets[def.pop];
+  const c=document.getElementById("petSayFace");
+  if(c && sh && sh.width){
+    const x=c.getContext("2d");
+    x.imageSmoothingEnabled=false; x.clearRect(0,0,c.width,c.height);
+    petFaceBlit(x, sh, c.width, c.height, Math.floor(pet.popT*9)%def.popFrames);
+  }
 }
 
 // ---- кнопка й віконце ----
@@ -7565,7 +7712,7 @@ function petPanelRefresh(){
   drawBar("petHpHud",     pet.hp/pet.hpMax, "pethp");
   drawBar("petFoodHud",   pet.food/10,      "petfood");
   const hud=document.getElementById("petHud");
-  if(hud){ hud.classList.toggle("on", !!pet); hud.classList.toggle("warn", !!petTrouble()); }
+  if(hud){ hud.classList.toggle("on", !!pet); hud.classList.toggle("warn", !!petImportant()); }
   const t=petTrouble();
   const w=document.getElementById("petWarn");
   if(w){ w.textContent=t||""; w.style.display=t?"block":"none"; }
@@ -7578,7 +7725,7 @@ function petBtnRefresh(){
   if(!pet) return;
   const im=b.querySelector(".pi");
   if(im && !im.dataset.on && ITEM_B64.pet_face){ im.dataset.on="1"; }
-  b.querySelector(".mk").style.display = petTrouble() ? "block" : "none";
+  b.querySelector(".mk").style.display = petImportant() ? "block" : "none";
 }
 let petOpen=false;
 function openPetPanel(){
@@ -7587,20 +7734,23 @@ function openPetPanel(){
   document.getElementById("petModal").style.display="flex";
   petPanelRefresh();
   fitPanel(document.getElementById("petPanel"));
-  const t=petTrouble();
-  if(t) petSay(t, 2.8);              // горить знак оклику — пет сам скаже, що не так
+  // Щойно відкрив — кіт одразу каже те, заради чого горить знак оклику.
+  // Немає нічого важливого — просто нявкає.
+  const t=petImportant();
+  petSay(t || petPick(petDef().idle), t ? 4.2 : 2.6);
 }
 function closePetPanel(){
   petOpen=false;
+  petPickClose();
   document.getElementById("petModal").style.display="none";
 }
 // Перший кадр аркуша по центру полотна. Збільшую тільки цілим числом —
 // дробове на піксель-арті лишає рвані рядки.
-function petFaceBlit(x, sh, cw, ch){
+function petFaceBlit(x, sh, cw, ch, f){
   const d=petDef(), fw=d.fw||16, fh=d.fh||16;
   const k=Math.max(1, Math.floor(Math.min(cw/fw, ch/fh)));
   const w=fw*k, h=fh*k;
-  x.drawImage(sh, 0,0,fw,fh, Math.round((cw-w)/2), Math.round((ch-h)/2), w, h);
+  x.drawImage(sh, (f||0)*fw,0,fw,fh, Math.round((cw-w)/2), Math.round((ch-h)/2), w, h);
 }
 function setupPetUI(){
   const b=document.getElementById("petBtn");
@@ -7643,6 +7793,12 @@ function setupPetUI(){
   }
   document.getElementById("petModal").addEventListener("click", e=>{
     if(e.target.id==="petModal") closePetPanel();
+  });
+  document.getElementById("petPickModal").addEventListener("click", e=>{
+    if(e.target.id==="petPickModal") petPickClose();
+  });
+  document.getElementById("petPickClose").addEventListener("click", e=>{
+    e.stopPropagation(); petPickClose();
   });
   for(const [id,fn] of [["petTalk",petTalk],["petPat",petPat],["petFeed",petFeed]])
     document.getElementById(id).addEventListener("click", e=>{ e.stopPropagation(); fn(); });

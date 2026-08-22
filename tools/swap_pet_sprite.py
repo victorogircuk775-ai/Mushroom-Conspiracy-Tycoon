@@ -7,16 +7,19 @@
 
   pet_cat      4 кадри   (0-1 висить на місці, 2-3 летить)
   pet_cat_pop  3 кадри   (говоріння, крутиться по колу 9 к/с)
+  pet_cat_mad  4 кадри   (те саме, що pet_cat, але поки кіт б'ється)
 
 Скрипт сам перерахує fw/fh у PET_KINDS під новий арт.
 
     python3 tools/swap_pet_sprite.py \
-        --idle assets/pet/pet_cat.png --talk assets/pet/pet_cat_pop.png
+        --idle assets/pet/pet_cat.png --talk assets/pet/pet_cat_pop.png \\
+        --mad  assets/pet/pet_cat_mad.png
 """
 import argparse, base64, re, sys
 from PIL import Image
 
-KEYS = {"idle": ("pet_cat", 4), "talk": ("pet_cat_pop", 3)}
+KEYS = {"idle": ("pet_cat", 4), "talk": ("pet_cat_pop", 3),
+        "mad": ("pet_cat_mad", 4)}
 
 
 def frame_size(path, frames):
@@ -41,13 +44,14 @@ def main():
     ap.add_argument("--html", default="chapter2_60.html")
     ap.add_argument("--idle", help="аркуш на 4 кадри -> pet_cat")
     ap.add_argument("--talk", help="аркуш на 3 кадри -> pet_cat_pop")
+    ap.add_argument("--mad",  help="аркуш на 4 кадри -> pet_cat_mad")
     a = ap.parse_args()
-    if not a.idle and not a.talk:
-        sys.exit("дай хоча б --idle або --talk")
+    if not (a.idle or a.talk or a.mad):
+        sys.exit("дай хоча б --idle, --talk або --mad")
 
     html = open(a.html, encoding="utf-8").read()
     sizes = {}
-    for key in ("idle", "talk"):
+    for key in ("idle", "talk", "mad"):
         path = getattr(a, key)
         if not path:
             continue
@@ -59,9 +63,10 @@ def main():
         print(f"  {name} <- {path}  кадр {sizes[key][0]}x{sizes[key][1]} "
               f"x{frames}")
 
-    if len(sizes) == 2 and sizes["idle"] != sizes["talk"]:
-        sys.exit(f"кадри різні: {sizes['idle']} проти {sizes['talk']} — "
-                 "гра малює обидва аркуші одним розміром")
+    uniq = set(sizes.values())
+    if len(uniq) > 1:
+        sys.exit(f"кадри різні: {sorted(uniq)} — гра малює всі аркуші "
+                 "пета одним розміром")
 
     fw, fh = next(iter(sizes.values()))
     html = sub1(html, r'fw:\s*\d+\s*,\s*fh:\s*\d+', f"fw:{fw}, fh:{fh}",

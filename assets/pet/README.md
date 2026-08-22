@@ -4,7 +4,8 @@
 |---|---|
 | `pet_cat.png` | 4 кадри 20x21 — кіт біля гравця (0-1 висить, 2-3 летить) |
 | `pet_cat_pop.png` | 3 кадри 20x21 — говоріння: рот закритий, відкритий, закритий |
-| `source_cat.png`, `source_cat-sheet.png` | вихідний арт як прийшов, кіт у полі 64x64 |
+| `pet_cat_mad.png` | 4 кадри 20x21 — злий кіт, поки б'ється (одна поза × 4) |
+| `source_cat*.png` | вихідний арт як прийшов, кіт у полі 64x64 |
 | `pet_hearts.png` | 3 кадри 9x9 — серця дружби: червоне, зелене, жовте (рівні 1-3) |
 | `source_hearts.png` | вихідний арт сердець як прийшов, поле 32x32 |
 | `original/` | попередній кіт 16x16, який тут був до заміни |
@@ -16,7 +17,8 @@
 треба перезалити їх у HTML:
 
     python3 tools/swap_pet_sprite.py \
-        --idle assets/pet/pet_cat.png --talk assets/pet/pet_cat_pop.png
+        --idle assets/pet/pet_cat.png --talk assets/pet/pet_cat_pop.png \
+        --mad  assets/pet/pet_cat_mad.png
 
 Скрипт сам перерахує `fw`/`fh` у `PET_KINDS`, тож новий арт може бути іншого
 розміру — аби обидва аркуші мали однаковий кадр.

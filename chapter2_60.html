@@ -642,7 +642,7 @@
         <div id="statRows">
           <div class="statRow" title="Coins"><img id="stCoinIc" alt=""><span id="stCoin">0</span></div>
           <div class="statRow" title="Damage of your best weapon"><img id="stSwordIc" alt=""><span id="stDmg">0</span></div>
-          <div class="statRow" title="How much damage your gear soaks"><img id="stShieldIc" alt=""><span id="stDef">0%</span></div>
+          <div class="statRow" title="How much damage each hit loses to your gear"><img id="stShieldIc" alt=""><span id="stDef">0%</span></div>
         </div>
       </div>
     </div>
@@ -2421,17 +2421,13 @@ function bestWeaponDmg(){
   for(const s of backpack) look(s);
   return best;
 }
-function defencePct(){
-  // щит гасить 35% удару, броня — свою частку, і одне множиться на друге
-  const left=(hasShield?0.65:1)*(1-armorSoak());
-  return Math.round((1-left)*100);
-}
+function defencePct(){ return defenceFlat(); }
 function updateStatRows(){
   const c=document.getElementById("stCoin");
   if(!c) return;
   c.textContent=money;
   document.getElementById("stDmg").textContent=bestWeaponDmg();
-  document.getElementById("stDef").textContent=defencePct()+"%";
+  document.getElementById("stDef").textContent="-"+defenceFlat();
 }
 // Своя смужка прокрутки: рідну Chromium малює накладкою, що зникає за мить,
 // і гравець не бачить, що торба їде далі.
@@ -2622,13 +2618,17 @@ function updateVitals(dt, running){
   document.getElementById("statHud").classList.toggle("starving", hunger<=0);
 }
 // скільки шкоди гасить надіта броня
-function armorSoak(){
-  let s=0;
+// Захист рахуємо пласко: кожна вдягнена річ знімає рівно одиницю шкоди.
+// Відсотки з цим не в'яжуться — 35% від удару на 22 і від удару на 5 це
+// різні речі, і чим далі, тим менше відчувалось, скільки на тобі заліза.
+const DEF_PER_PIECE = 1;
+function defenceFlat(){
+  let n = hasShield ? DEF_PER_PIECE : 0;
   for(const k of ["helmet","chest","legs"]){
     const it=equip[k] && ITEMS[equip[k]];
-    if(it && it.soak) s+=it.soak;
+    if(it && it.armor) n+=DEF_PER_PIECE;
   }
-  return s;
+  return n;
 }
 // Секунди недоторканності після відкидання. Без них виходила петля: тебе
 // добивали, кидало в човен — а той, хто добив, лишався поруч і бив далі, і
@@ -2637,9 +2637,8 @@ function armorSoak(){
 let hurtGrace=0;
 function hurt(n){
   if(hurtGrace>0) return;
-  if(hasShield) n=Math.max(1, Math.round(n*0.65));   // щит гасить частину удару
-  const soak=armorSoak();
-  if(soak>0) n=Math.max(1, Math.round(n*(1-soak)));  // і броня зверху
+  // Щит і кожна річ броні знімають по одиниці, але хоч одиниця та проходить
+  n=Math.max(1, n-defenceFlat());
   hp=Math.max(0, hp-n);
   hurtT=0.35; regenDelay=3.5;
   addFloat(player.x, player.y-16, "-"+n, "#e43b44");
@@ -3102,7 +3101,10 @@ function rodTip(){
   return [ h.flip ? h.x+dx : h.x-dx, h.y-dy ];
 }
 function tryCast(){
-  const inBoat=mode==="boat";
+  // З човна вудка працювала криво: закид рахувався від хиткого корпусу,
+  // а витягування ловило його ж під собою. Ловимо лише з берега.
+  if(mode==="boat"){ notice("You cannot fish from the boat", 1500); return; }
+  const inBoat=false;
   const [dx,dy]=DIR_VEC[inBoat?boat.dir4:player.dir];
   const x0=inBoat?boat.x:player.x, y0=inBoat?boat.y:player.y;
   const ptx=Math.floor(x0/TILE), pty=Math.floor(y0/TILE);
@@ -4396,6 +4398,7 @@ function layoutTouch(){
   put("moneyHud", { top:(P+plate)+"px", right:P+"px", bottom:"auto" }, "right top");
   put("shipGuide",{ top:(P+plate*2)+"px", right:P+"px" }, "right top");
   put("guide",    { top:P+"px" }, "center top", "translateX(-50%) ");
+  put("petGuide", { top:(P+plate)+"px" }, "center top", "translateX(-50%) ");
   // кнопка пета: на широкому екрані стає п'ятою в ряду з торбою, журналом,
   // бігом і паузою; на вузькому ряд і так упритул до краю, тож вона йде
   // рядком вище
@@ -5062,6 +5065,7 @@ function draw(){
   drawMotes();          // жарини над лавою й пил на вітрі
   drawLeaves();         // листя летить перед деревами, але під написами
   drawFloats();         // цифри шкоди — поверх усього, це підказка гравцю
+  drawPetGuide();       // назва й відстань до місця, яке він побачив
   drawPetSay();         // репліка пета їде разом із ним
   camX-=shk[0]; camY-=shk[1];   // камера лишається там, де й була
 }
@@ -7604,8 +7608,10 @@ function shakeOfs(){
 // tip — що кіт радить, коли бачить це місце попереду. Одна коротка думка,
 // його голосом: він не пояснює гру, а підказує, до чого готуватись.
 const PLACES = [
+  // quiet — місце без таблички: про село кіт розповідає сам, і вішати
+  // над екраном ще й лічильник метрів до нього ні до чого.
   { name:"THE VILLAGE",        m:4400,      at:(tx,ty)=>nearVillage(tx,ty),
-    tip:"Bring gold. They sell, they do not give.",
+    tip:"Bring gold. They sell, they do not give.", quiet:true,
     c:()=>({ x:startX, y:(SPAWN_TY+0.5)*TILE - 4400/METERS_PER_PX }) },
   { name:"THE WIZARD'S ISLE",  m:BOSS_M,    at:(tx,ty)=>BOSS_ISLE.near(tx,ty),
     tip:"He is strong. Come with a real weapon.",
@@ -7891,7 +7897,7 @@ function petAvenge(){
   const f=petFoeNear();
   if(!f) return;
   pet.foe=f.o; pet.foeHit=f.hit; pet.foeLive=f.live; pet.atkCd=0.35;
-  petSay(petPick(petDef().fight), 2.2);
+  petSay(petPick(petDef().fight), 2.2, 0, PET_SAY_LOW);
 }
 // Бійку веде сам: підлітає, б'є з паузою, отримує здачі й відступає,
 // щойно лишилось пів здоров'я.
@@ -7902,7 +7908,7 @@ function petFight(dt){
   // Побитий — виходить із бійки геть, а не переходить на наступного
   if(pet.foe && pet.hp < pet.hpMax*PET_FLEE_HP){
     pet.foe=null; pet.foeHit=null; pet.foeLive=null; pet.rage=0; pet.calmT=PET_CALM_S;
-    petSay(petPick(petDef().flee), 2.4);
+    petSay(petPick(petDef().flee), 2.4, 0, PET_SAY_LOW);
     return;
   }
   // Ціль упала або відстала. Поки триває бійка, кіт бере наступного, хто
@@ -7931,6 +7937,12 @@ function petFight(dt){
 
 // три стани, які пет може мати причиною поскаржитись
 const PET_HUNGRY=3, PET_HURT=3, PET_ALONE=300;   // 300 с = п'ять хвилин
+// Порожня миска не просто знімає підказки: кіт поволі слабшає, і якщо його
+// так і не погодувати — падає й вертається аж за три хвилини. Звичайна рана
+// коштує пів хвилини, голод — шестеро дорожче, щоб миску не забували.
+const PET_STARVE_EVERY = 8;     // секунд на одиницю здоровʼя при нулі їжі
+const PET_STARVE_WAIT  = 180;   // три хвилини до повернення
+const PET_HIDE_WAIT    = 30;    // стільки ж, але після бійки
 
 let pet=null;
 function givePet(kind){
@@ -7942,15 +7954,32 @@ function givePet(kind){
         atkCd:0, calmT:0, rage:0,
         animT:0, state:"sit", sayT:0, sayTxt:"", popT:0,
         talkCd:0, patCd:0, fedCd:0, aloneT:0, hideT:0, scoutT:0, guide:null,
-        called:new Set() };
+        called:new Set(), guide:null, starveT:0,
+        sayPrio:0, sayNext:null };
   petBtnRefresh();
 }
 function petDef(){ return pet ? PET_KINDS[pet.kind] : null; }
 function petPick(list){ return list[(Math.random()*list.length)|0]; }
 
 // ---- говоріння: репліка над петом, поп-анімація по колу, поп-звук ----
-function petSay(text, secs, gain){
+// Три ваги реплік. Гарчання з бійки не сміє перебивати дорожню підказку —
+// саме через це «до села 500 м» зникало, щойно тебе зачепили. А те, що ти
+// натиснув сам, чути завжди; підказка тоді не губиться, а чекає черги.
+const PET_SAY_LOW=0, PET_SAY_MID=1, PET_SAY_HIGH=2;
+function petSay(text, secs, gain, prio){
   if(!pet) return;
+  prio = (prio==null) ? PET_SAY_HIGH : prio;
+  if(pet.sayT>0 && prio<(pet.sayPrio||0)){
+    if(prio>=PET_SAY_MID) pet.sayNext={text,secs,gain,prio};   // договорить пізніше
+    return;
+  }
+  // Дорогу, яку перебило щось важливіше, кіт не кидає, а договорює потім.
+  // Нова дорожня підказка стару не відкладає — вона її просто заміняє.
+  if(pet.sayT>0 && pet.sayPrio===PET_SAY_MID && prio>PET_SAY_MID)
+    pet.sayNext={ text:pet.sayTxt, secs:Math.max(3, pet.sayT),
+                  gain:0, prio:PET_SAY_MID };
+  else pet.sayNext=null;
+  pet.sayPrio=prio;
   pet.sayTxt=text; pet.sayT=secs||2.6; pet.popT=0;
   pet.sayGain=gain||0;
 }
@@ -7966,6 +7995,7 @@ function petImportant(){
 // ---- три причини, чому над кнопкою горить знак оклику ----
 function petTrouble(){
   if(!pet) return null;
+  if(pet.hideT>0) return "Back in "+Math.ceil(pet.hideT)+" s.";
   if(pet.hp<=PET_HURT)      return "It hurts. Feed me.";
   if(pet.food<=PET_HUNGRY)  return "I am hungry.";
   if(pet.aloneT>=PET_ALONE) return "You never talk to me.";
@@ -8100,13 +8130,17 @@ function petFeedWith(id){
   petPanelRefresh();
   if(typeof invOpen!=="undefined" && invOpen) renderBackpack();
 }
-function petHurtBy(n){
+function petHurtBy(n, starved){
   if(!pet || pet.hideT>0) return;
   pet.hp=Math.max(0, pet.hp-n);
   pet.flash=0.3;
-  if(pet.hp<=0){                       // не гине: тікає в човен і вертається
-    pet.hideT=30;
-    notice(petDef().name+" runs off to hide!", 2400);
+  if(pet.hp<=0){                       // не гине: йде й вертається сам
+    pet.hideT = starved ? PET_STARVE_WAIT : PET_HIDE_WAIT;
+    pet.foe=null; pet.foeHit=null; pet.foeLive=null; pet.rage=0;
+    notice(starved
+      ? petDef().name+" collapsed from hunger. Back in "
+        +Math.round(PET_STARVE_WAIT/60)+" min."
+      : petDef().name+" runs off to hide!", starved ? 3200 : 2400);
   }
   petPanelRefresh();
 }
@@ -8123,7 +8157,7 @@ const PET_CALL_M=[900, 500, 100];
 const PET_HERE_M=160;
 function petScout(dt){
   if(!pet || petDef().ability!=="scout") return;
-  if(pet.hideT>0 || pet.food<=0 || pyrOn || hallOn) return;
+  if(pet.hideT>0 || pet.food<=0 || pyrOn || hallOn){ pet.guide=null; return; }
   pet.scoutT-=dt;
   if(pet.scoutT>0) return;
   pet.scoutT=0.7;
@@ -8135,12 +8169,14 @@ function petScout(dt){
     const d=Math.hypot(c.x-px, c.y-py)*METERS_PER_PX;
     if(d<bd){ bd=d; best=p; }
   }
-  if(!best || bd>petStats().scout) return;
+  if(!best || bd>petStats().scout){ pet.guide=null; return; }
   // Стоїш уже в самому місці — мовчимо: підказка «330 м до села» посеред
   // села ні до чого. Межі тут беремо власні, бо село чи острів тягнуться
   // на сотні метрів; метри лишаю другою умовою — для дрібних точок.
   const tx=Math.floor(px/TILE), ty=Math.floor(py/TILE);
-  if(mode==="foot" && ((best.at && best.at(tx,ty)) || bd<=PET_HERE_M)) return;
+  if(mode==="foot" && ((best.at && best.at(tx,ty)) || bd<=PET_HERE_M)){
+    pet.guide=null; return;
+  }
   // Кожну межу проходимо один раз. Якщо тебе закинуло одразу близько,
   // обидві зараховуються, а поклик іде один.
   let call=null;
@@ -8155,7 +8191,33 @@ function petScout(dt){
   // за знаком оклику означало б, що ти її просто не побачиш. Кожна межа
   // спрацьовує раз, тож повторів це не додає.
   if(call!=null)
-    petSay(best.name+" in "+Math.round(bd)+" m."+(best.tip ? " "+best.tip : ""), 5.0);
+    petSay(best.name+" in "+Math.round(bd)+" m."+(best.tip ? " "+best.tip : ""),
+           5.0, 0, PET_SAY_MID);
+  pet.guide = best.quiet ? null : { name:best.name, m:Math.round(bd) };
+}
+
+// Поки місце ближче за радіус розвідки — угорі висить табличка з його
+// назвою й відстанню. Це той самий uiPlate, що рахує метри до чаклуна.
+let petPlate=null;
+function drawPetGuide(){
+  const hide=()=>{ const e=document.getElementById("petGuide");
+                   if(e) e.style.display="none"; };
+  if(!pet || !pet.guide){ hide(); return; }
+  // Біля чаклуна вже висить своя табличка з метрами до того самого острова.
+  // Друга поруч показувала б те саме число вдруге, тож свою ховаємо. Перевірка
+  // йде до створення таблички: інакше в перший кадр ховати ще нічого.
+  const g=document.getElementById("guide");
+  if(g && g.style.display!=="none" && pet.guide.name==="THE WIZARD'S ISLE"
+     && g.querySelector(".lbl").textContent==="WIZARD'S ISLE"){ hide(); return; }
+  if(!petPlate){
+    petPlate=uiPlate("petGuide", pet.guide.name, String(pet.guide.m), "m",
+                     { top:"96px", left:"50%", width:"186px" });
+    document.getElementById("petGuide").style.transform="translateX(-50%)";
+  }
+  const d=document.getElementById("petGuide");
+  d.style.display="block";
+  d.querySelector(".lbl").textContent=pet.guide.name;
+  petPlate(String(pet.guide.m));
 }
 
 
@@ -8183,14 +8245,28 @@ function updatePet(dt){
   if(pet.flash>0) pet.flash-=dt;
   if(pet.hop>0)   pet.hop-=dt;
   if(pet.sayT>0){ pet.sayT-=dt; pet.popT+=dt; }
+  if(pet.sayT<=0 && pet.sayNext){       // дорожню підказку кіт таки договорює
+    const q=pet.sayNext; pet.sayNext=null;
+    petSay(q.text, q.secs, q.gain, q.prio);
+  }
   pet.aloneT+=dt;
   pet.bob=(pet.bob||0)+dt;
   // голод: приблизно одна годівля на десять хвилин
   pet.food=Math.max(0, pet.food - dt/60*petStats().drain);
+  // миска порожня — кіт поволі згасає
+  if(pet.food<=0 && pet.hideT<=0){
+    pet.starveT=(pet.starveT||0)+dt;
+    if(pet.starveT>=PET_STARVE_EVERY){ pet.starveT=0; petHurtBy(1, true); }
+  } else pet.starveT=0;
   if(pet.hideT>0){                   // ховається після того, як йому дісталось
     pet.hideT-=dt;
-    if(pet.hideT<=0){ pet.hp=Math.max(3, Math.round(pet.hpMax*0.5));
-                      petSay("I am back.", 2.2); petPanelRefresh(); }
+    if(pet.hideT<=0){
+      pet.hp=Math.max(3, Math.round(pet.hpMax*0.5));
+      // вертається не з порожньою мискою, інакше одразу почне голодувати знову
+      pet.food=Math.max(pet.food, 4);
+      pet.starveT=0;
+      petSay("I am back.", 2.2); petPanelRefresh();
+    }
     return;
   }
   if((pet.uiT=(pet.uiT||0)+dt)>0.5){ pet.uiT=0; petPanelRefresh(); }
@@ -8209,7 +8285,7 @@ function updatePet(dt){
   pet.animT+=dt;
   // сам собі говорить: рідко й лише коли спокійно
   if(pet.sayT<=0 && pet.state==="hover" && Math.random()<dt/90 && pet.food>0)
-    petSay(petPick(petDef().idle), 2.6);
+    petSay(petPick(petDef().idle), 2.6, 0, PET_SAY_LOW);
 }
 
 // ---- малювання ----
@@ -8292,7 +8368,7 @@ function drawPetSay(){
 // Настрій одним словом — щоб стан читався й без смуг.
 function petMood(){
   if(!pet) return "";
-  if(pet.hideT>0)           return "hiding";
+  if(pet.hideT>0)           return "away · "+Math.ceil(pet.hideT)+"s";
   if(pet.hp<=PET_HURT)      return "hurt";
   if(pet.food<=PET_HUNGRY)  return "hungry";
   if(pet.aloneT>=PET_ALONE) return "lonely";

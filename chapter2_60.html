@@ -2603,9 +2603,15 @@ function drawBar(id, frac, kind){
     c.fillStyle=col.tip;      c.fillRect(x0+w-1,1,1,2);
     c.fillStyle=col.tipShade; c.fillRect(x0+w-1,3,1,1);
   }
-  // чорна заглушка праворуч
+  // Заглушка праворуч — частина малюнка смуги з паку. На повній смузі вона
+  // читалась як «залито не до кінця», тож коли залито все — фарбуємо і її.
+  const full = frac>=1;
   c.fillStyle=BAR_EDGE; c.fillRect(W-BAR_PLUG_W,0,BAR_PLUG_W,H);
-  c.fillStyle=BAR_PLUG; c.fillRect(W-BAR_PLUG_W,1,BAR_PLUG_W-1,H-2);
+  c.fillStyle=full ? col.main : BAR_PLUG;
+  c.fillRect(W-BAR_PLUG_W,1,BAR_PLUG_W-1,H-2);
+  if(full){
+    c.fillStyle=col.shade; c.fillRect(W-BAR_PLUG_W,3,BAR_PLUG_W-1,1);
+  }
 }
 function drawHpBar(){ drawBar("hpBar", hp/HP_MAX, "hp"); }
 function drawHungerBar(){ drawBar("foodBar", hunger/100, "food"); }

@@ -500,6 +500,7 @@
   /* серця й смуга під ними стоять у тій самій колонці */
   #petPanel .pbar .hwrap { width:150px; flex:none; }
   #petPanel .pbar .hwrap .statbar { width:150px; height:16px; margin-top:3px; }
+  .pwrlv { font-size:var(--fs-lbl); letter-spacing:2px; color:var(--ink-head); }
   #petHead { display:flex; align-items:center; gap:12px; margin-bottom:8px; }
   #petHead .ph { flex:1; }
   #petHead .uip-h { margin:0; text-align:left; }
@@ -687,6 +688,9 @@
       <div class="hwrap"><canvas class="hearts big" id="petHeartsBar"
                                  width="87" height="27"></canvas>
         <canvas class="statbar" id="petFriendBar" width="48" height="5"></canvas></div></div>
+    <div class="pbar"><span>POWER</span>
+      <div class="hwrap"><div id="petPwrLv" class="pwrlv">Lv 0</div>
+        <canvas class="statbar" id="petPwrBar" width="48" height="5"></canvas></div></div>
     <div class="pbar"><span>HEALTH</span>
       <canvas class="statbar" id="petHpBar" width="48" height="5"></canvas></div>
     <div class="pbar"><span>HUNGER</span>
@@ -2556,6 +2560,7 @@ const BAR_COLORS={
   // пет: дружба зелена, здоров'я червоне, голод коричневий
   friend:  { main:"#63c74d", shade:"#3e8948", tip:"#b6e86a", tipShade:"#63c74d" },
   pethp:   { main:"#e43b44", shade:"#9e2835", tip:"#fee761", tipShade:"#feae34" },
+  petpwr:  { main:"#c86ed8", shade:"#7a3f8c", tip:"#f0a8ff", tipShade:"#c86ed8" },
   petfood: { main:"#b9834b", shade:"#7a5230", tip:"#e0a869", tipShade:"#b9834b" }
 };
 const BAR_CAP=4, BAR_PLUG_W=4;      // ромбик ліворуч; заглушка + край праворуч
@@ -7722,7 +7727,55 @@ function petLevel(){
   for(let i=0;i<PET_LEVEL_AT.length;i++) if(pet.friend>=PET_LEVEL_AT[i]) lv=i+1;
   return lv;
 }
-function petStats(){ return PET_LEVELS[petLevel()]; }
+// ---- рівень сили: качається бійкою ----
+// Дружба — це довіра, сила — це досвід, і беруться вони з різного. Кожен
+// удар по ворогові додає трохи, вбивство більше. Поріг наступного рівня
+// росте, тож перші рівні йдуть швидко, а далі кожен коштує помітно дорожче.
+const PET_PWR_MAX = 12;         // далі не росте, щоб кіт не переріс гравця
+const PET_XP_HIT  = 1;
+const PET_XP_KILL = 4;
+const PET_PWR_HP  = 5;          // здоровʼя за рівень
+const PET_PWR_DMG = 1;          // шкоди за рівень
+const PET_PWR_GIFT= 3;          // скільки рівнів дарує нове серце дружби
+function petPwrNeed(lv){ return 10 + lv*9; }
+// Те, з чим кіт справді ходить: основа від дружби плюс надбавка від сили.
+function petStats(){
+  const b=PET_LEVELS[petLevel()], p=pet ? pet.pwr : 0;
+  return { mood:b.mood, scout:b.scout, drain:b.drain,
+           dmg:  b.dmg   + p*PET_PWR_DMG,
+           hpMax:b.hpMax + p*PET_PWR_HP };
+}
+function petPwrFrac(){
+  if(!pet || pet.pwr>=PET_PWR_MAX) return 1;
+  return Math.max(0, Math.min(1, pet.xp/petPwrNeed(pet.pwr)));
+}
+// Досвід з бійки. Рівень може стрибнути й на кілька за раз — тоді просто
+// показуємо останній, без черги повідомлень.
+function petXpGain(n){
+  if(!pet || pet.pwr>=PET_PWR_MAX) return 0;
+  pet.xp+=n;
+  let up=0;
+  while(pet.pwr<PET_PWR_MAX && pet.xp>=petPwrNeed(pet.pwr)){
+    pet.xp-=petPwrNeed(pet.pwr); pet.pwr++; up++;
+  }
+  if(pet.pwr>=PET_PWR_MAX) pet.xp=0;      // на стелі рахувати вже нічого
+  if(up){ petSyncLevel(); petPwrShout(); petPanelRefresh(); }
+  return up;
+}
+// Подарунок від дружби: нове серце одразу підіймає силу на кілька рівнів
+function petPwrGift(n){
+  if(!pet) return 0;
+  const was=pet.pwr;
+  pet.pwr=Math.min(PET_PWR_MAX, pet.pwr+n);
+  if(pet.pwr===was) return 0;
+  pet.xp=0;
+  petSyncLevel();
+  return pet.pwr-was;
+}
+// У бійці кіт не говорить — там і так тісно. Число над ним видно й так.
+function petPwrShout(){
+  if(typeof addFloat==="function") addFloat(pet.x, pet.y-14, "LV "+pet.pwr, "#ffd166");
+}
 // Смуга показує шлях до наступного серця, а не всю дружбу: заповнив —
 // дістав серце, і вона починається спочатку. На третьому серці стоїть повна.
 function petFriendFrac(){
@@ -7750,6 +7803,7 @@ function petFriendAdd(n){
   const was=petLevel();
   pet.friend=Math.max(0, Math.min(PET_FRIEND_MAX, pet.friend+n));
   const now=petLevel();
+  if(now>was) petPwrGift(PET_PWR_GIFT*(now-was));
   petSyncLevel();
   return now>was ? now : 0;
 }
@@ -7866,9 +7920,10 @@ function petFight(dt){
   pet.hop=0.35;
   pet.dir = f.x<pet.x ? -1 : 1;
   if(pet.foeHit) pet.foeHit(f, petStats().dmg);
+  const живий = !!(pet.foeLive && pet.foeLive(f));
+  petXpGain(живий ? PET_XP_HIT : PET_XP_KILL);
   // здача: доки кіт слабкий, вона боляча, з рівнем він тримає удар краще
-  if(pet.foeLive && pet.foeLive(f) && Math.random()<0.6)
-    petHurtBy(petLevel()>=2 ? 1 : 2);
+  if(живий && Math.random()<0.6) petHurtBy(petLevel()>=2 ? 1 : 2);
 }
 
 // три стани, які пет може мати причиною поскаржитись
@@ -7879,7 +7934,8 @@ function givePet(kind){
   if(!PET_KINDS[kind]) return;
   const at = mode==="boat" ? boat : player;
   pet={ kind, x:at.x-12, y:at.y+4, dir:1, hp:10, hpMax:10, food:10, friend:0,
-        fav:petPickFavourites(), foe:null, foeHit:null, foeLive:null,
+        fav:petPickFavourites(), pwr:0, xp:0,
+        foe:null, foeHit:null, foeLive:null,
         atkCd:0, calmT:0, rage:0,
         animT:0, state:"sit", sayT:0, sayTxt:"", popT:0,
         talkCd:0, patCd:0, fedCd:0, aloneT:0, hideT:0, scoutT:0, guide:null,
@@ -8244,6 +8300,9 @@ function petPanelRefresh(){
   // ті самі смуги, що біля героя: спільний drawBar, свої кольори
   drawHearts("petHeartsBar");
   drawBar("petFriendBar", petFriendFrac(), "friend");
+  const pl=document.getElementById("petPwrLv");
+  if(pl) pl.textContent = "Lv "+pet.pwr+(pet.pwr>=PET_PWR_MAX ? " · MAX" : "");
+  drawBar("petPwrBar",    petPwrFrac(),     "petpwr");
   drawBar("petHpBar",     pet.hp/pet.hpMax, "pethp");
   drawBar("petFoodBar",   pet.food/10,      "petfood");
   const m=document.getElementById("petMood");

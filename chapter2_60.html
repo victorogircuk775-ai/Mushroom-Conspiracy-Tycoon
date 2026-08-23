@@ -487,7 +487,10 @@
   #petPanel { width:330px; max-width:94vw; }
   /* Смуги ті самі, що біля героя: та сама заготовка з паку й та сама
      ширина — свої лише кольори. Підпис ліворуч, смуга праворуч. */
-  #petPanel .pbar { display:flex; align-items:center; gap:10px; margin:6px 0; }
+  /* Підпис рівняється по низу, а не по центру: у рядків із сердцями й
+     рівнем сили правий стовпчик на два рядки, і підпис висів посередині,
+     ні до чого. Тепер він стоїть на одній лінії зі смугою. */
+  #petPanel .pbar { display:flex; align-items:flex-end; gap:10px; margin:6px 0; }
   #petPanel .pbar span { flex:1; font-size:var(--fs-lbl); letter-spacing:2px;
                          color:var(--ink-soft); }
   #petPanel .pbar .statbar { width:150px; height:16px; flex:none; }

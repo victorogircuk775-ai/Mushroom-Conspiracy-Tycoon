@@ -4388,7 +4388,6 @@ function layoutTouch(){
   put("moneyHud", { top:(P+plate)+"px", right:P+"px", bottom:"auto" }, "right top");
   put("shipGuide",{ top:(P+plate*2)+"px", right:P+"px" }, "right top");
   put("guide",    { top:P+"px" }, "center top", "translateX(-50%) ");
-  put("petGuide", { top:(P+plate)+"px" }, "center top", "translateX(-50%) ");
   // кнопка пета: на широкому екрані стає п'ятою в ряду з торбою, журналом,
   // бігом і паузою; на вузькому ряд і так упритул до краю, тож вона йде
   // рядком вище
@@ -5056,7 +5055,6 @@ function draw(){
   drawLeaves();         // листя летить перед деревами, але під написами
   drawFloats();         // цифри шкоди — поверх усього, це підказка гравцю
   drawPetSay();         // репліка пета їде разом із ним
-  drawPetGuide();       // назва й відстань до структури, яку він побачив
   camX-=shk[0]; camY-=shk[1];   // камера лишається там, де й була
 }
 
@@ -7595,20 +7593,29 @@ function shakeOfs(){
 
 // ---- 5. Табличка місця ----
 // Раз на місце, коли вперше ступив на його землю. Тільки напис.
+// tip — що кіт радить, коли бачить це місце попереду. Одна коротка думка,
+// його голосом: він не пояснює гру, а підказує, до чого готуватись.
 const PLACES = [
   { name:"THE VILLAGE",        m:4400,      at:(tx,ty)=>nearVillage(tx,ty),
+    tip:"Bring gold. They sell, they do not give.",
     c:()=>({ x:startX, y:(SPAWN_TY+0.5)*TILE - 4400/METERS_PER_PX }) },
   { name:"THE WIZARD'S ISLE",  m:BOSS_M,    at:(tx,ty)=>BOSS_ISLE.near(tx,ty),
+    tip:"He is strong. Come with a real weapon.",
     c:()=>BOSS_ISLE.center },
   { name:"THE ORC SHORE",      m:ORCS_M,    at:(tx,ty)=>ORC_ISLE.near(tx,ty),
+    tip:"Many of them. Keep arrows and a way out.",
     c:()=>ORC_ISLE.center },
   { name:"THE PLAGUE VILLAGE", m:PLAGUE_M,  at:(tx,ty)=>PLAGUE_ISLE.near(tx,ty),
+    tip:"It smells wrong. Carry food, eat often.",
     c:()=>PLAGUE_ISLE.center },
   { name:"THE TOMB",           m:TOMB_M,    at:(tx,ty)=>TOMB_ISLE.near(tx,ty),
+    tip:"They come in waves. Do not spend everything early.",
     c:()=>TOMB_ISLE.center },
   { name:"THE DESERT VILLAGE", m:DVILL_M,   at:(tx,ty)=>DVILL_ISLE.near(tx,ty),
+    tip:"Hot and far from home. Coins and water.",
     c:()=>DVILL_ISLE.center },
   { name:"THE VOLCANO PLATEAU",m:CASTLE_M,  at:(tx,ty)=>CASTLE_ISLE.near(tx,ty),
+    tip:"Fire down there. Armour matters more than speed.",
     c:()=>CASTLE_ISLE.center }
 ];
 const placeSeen=new Set();
@@ -7775,30 +7782,58 @@ const PET_REACH   = 15;         // з якої відстані дістає
 const PET_FLEE_HP = 0.5;        // нижче цієї частки здоров'я — відступає
 const PET_CALM_S  = 8;          // і стільки не лізе назад
 const PET_FOE_FAR = 260;        // задалеко від тебе — облишає
-// Кого бити: найближчого живого коло тебе, байдуже орк це чи звір.
+// Акула живе не так, як орк: прапорця alive в неї немає, вона просто
+// зникає зі списку. Тож кусає її кіт своєю рукою, а «чи жива» питаємо
+// в самого списку.
+function petBiteShark(s,n){
+  s.hp-=n; s.hurtT=0.25;
+  addFloat(s.x, s.y-10, n, "#bfe6ff");
+  s.fleeT=Math.max(s.fleeT, 0.8);
+  if(s.hp>0) return;
+  const i=sharks.indexOf(s);
+  if(i>=0) sharks.splice(i,1);
+  const drop=1+Math.floor(Math.random()*4);
+  addMoney(drop);
+  tally.sharks++;
+  notice("Shark driven off!  +"+drop, 1300);
+  rollGuts(s.x, s.y);
+}
+// Де стоїть той, кого захищають: у морі це човен, на суші — сам гравець
+function petAnchor(){
+  return mode==="boat" ? {x:boat.x, y:boat.y} : {x:player.x, y:player.y};
+}
+// Кого бити: найближчого живого коло тебе. Орки й звірі — лише на суші,
+// акули — навпаки, саме тоді, коли ти в човні; без них кіт мовчки дивився,
+// як тебе гризуть посеред моря.
 function petFoeNear(){
-  let best=null, hit=null, bd=1e9;
-  const scan=(arr,fn)=>{
+  const a=petAnchor();
+  let best=null, hit=null, live=null, bd=1e9;
+  const scan=(arr,fn,ok)=>{
     for(const o of arr){
-      if(!o.alive) continue;
-      const d=Math.hypot(o.x-player.x, o.y-player.y);
-      if(d<bd){ bd=d; best=o; hit=fn; }
+      if(!ok(o)) continue;
+      const d=Math.hypot(o.x-a.x, o.y-a.y);
+      if(d<bd){ bd=d; best=o; hit=fn; live=ok; }
     }
   };
-  scan(orcs, orcDamage);
-  scan(critters, critterDamage);
-  return bd<180 ? { o:best, hit } : null;
+  const stillAlive=o=>!!o.alive;
+  const inSea=o=>sharks.indexOf(o)>=0;
+  if(mode==="foot"){
+    scan(orcs, orcDamage, stillAlive);
+    scan(critters, critterDamage, stillAlive);
+  }
+  scan(sharks, petBiteShark, inSea);
+  return bd<180 ? { o:best, hit, live } : null;
 }
 function petAvenge(){
-  if(!pet || pet.hideT>0 || mode!=="foot") return;
+  if(!pet || pet.hideT>0) return;
   if(petLevel()<1) return;                        // до першого рівня він не боєць
   if(pet.calmT>0) return;                         // щойно відступив — не вертається
   if(pet.hp < pet.hpMax*PET_FLEE_HP) return;      // побитий сам — не лізе
   pet.rage=PET_RAGE_S;                            // бійка триває, поки є кого бити
-  if(pet.foe && pet.foe.alive) return;            // уже когось б'є — не перескакує
+  if(pet.foe && pet.foeLive && pet.foeLive(pet.foe)) return;  // уже б'ється
   const f=petFoeNear();
   if(!f) return;
-  pet.foe=f.o; pet.foeHit=f.hit; pet.atkCd=0.35;
+  pet.foe=f.o; pet.foeHit=f.hit; pet.foeLive=f.live; pet.atkCd=0.35;
   petSay(petPick(petDef().fight), 2.2);
 }
 // Бійку веде сам: підлітає, б'є з паузою, отримує здачі й відступає,
@@ -7809,21 +7844,21 @@ function petFight(dt){
   if(pet.atkCd>0) pet.atkCd-=dt;
   // Побитий — виходить із бійки геть, а не переходить на наступного
   if(pet.foe && pet.hp < pet.hpMax*PET_FLEE_HP){
-    pet.foe=null; pet.foeHit=null; pet.rage=0; pet.calmT=PET_CALM_S;
+    pet.foe=null; pet.foeHit=null; pet.foeLive=null; pet.rage=0; pet.calmT=PET_CALM_S;
     petSay(petPick(petDef().flee), 2.4);
     return;
   }
   // Ціль упала або відстала. Поки триває бійка, кіт бере наступного, хто
   // коло тебе, — тому купу мобів він розбирає по одному, а не кидається
   // на всіх разом.
-  const f0=pet.foe;
-  if(!f0 || !f0.alive || pet.hideT>0 || mode!=="foot" ||
-     Math.hypot(f0.x-player.x, f0.y-player.y)>PET_FOE_FAR){
-    pet.foe=null; pet.foeHit=null;
-    if(pet.rage<=0 || pet.calmT>0 || pet.hideT>0 || mode!=="foot") return;
+  const a=petAnchor(), f0=pet.foe;
+  if(!f0 || !pet.foeLive || !pet.foeLive(f0) || pet.hideT>0 ||
+     Math.hypot(f0.x-a.x, f0.y-a.y)>PET_FOE_FAR){
+    pet.foe=null; pet.foeHit=null; pet.foeLive=null;
+    if(pet.rage<=0 || pet.calmT>0 || pet.hideT>0) return;
     const nx=petFoeNear();
     if(!nx) return;
-    pet.foe=nx.o; pet.foeHit=nx.hit; pet.atkCd=0.35;
+    pet.foe=nx.o; pet.foeHit=nx.hit; pet.foeLive=nx.live; pet.atkCd=0.35;
   }
   const f=pet.foe;
   if(Math.hypot(f.x-pet.x, f.y-pet.y)>PET_REACH || pet.atkCd>0) return;
@@ -7832,7 +7867,8 @@ function petFight(dt){
   pet.dir = f.x<pet.x ? -1 : 1;
   if(pet.foeHit) pet.foeHit(f, petStats().dmg);
   // здача: доки кіт слабкий, вона боляча, з рівнем він тримає удар краще
-  if(f.alive && Math.random()<0.6) petHurtBy(petLevel()>=2 ? 1 : 2);
+  if(pet.foeLive && pet.foeLive(f) && Math.random()<0.6)
+    petHurtBy(petLevel()>=2 ? 1 : 2);
 }
 
 // три стани, які пет може мати причиною поскаржитись
@@ -7843,10 +7879,11 @@ function givePet(kind){
   if(!PET_KINDS[kind]) return;
   const at = mode==="boat" ? boat : player;
   pet={ kind, x:at.x-12, y:at.y+4, dir:1, hp:10, hpMax:10, food:10, friend:0,
-        fav:petPickFavourites(), foe:null, foeHit:null, atkCd:0, calmT:0, rage:0,
+        fav:petPickFavourites(), foe:null, foeHit:null, foeLive:null,
+        atkCd:0, calmT:0, rage:0,
         animT:0, state:"sit", sayT:0, sayTxt:"", popT:0,
         talkCd:0, patCd:0, fedCd:0, aloneT:0, hideT:0, scoutT:0, guide:null,
-        called:new Set(), pending:null };
+        called:new Set() };
   petBtnRefresh();
 }
 function petDef(){ return pet ? PET_KINDS[pet.kind] : null; }
@@ -7861,12 +7898,10 @@ function petSay(text, secs, gain){
 // ---- що взагалі варте знака оклику ----
 // Біда з петом, а як біди немає — структура, яку він побачив попереду.
 // Саме це він і скаже першим, щойно відкриєш віконце.
+// Знак оклику лишається за бідою: голод, рана, самотність. Дорогу кіт
+// проговорює сам, щойно її побачить, і в чергу вона не стає.
 function petImportant(){
-  if(!pet) return null;
-  const t=petTrouble();
-  if(t) return t;
-  return pet.pending || null;
-  return null;
+  return pet ? petTrouble() : null;
 }
 
 // ---- три причини, чому над кнопкою горить знак оклику ----
@@ -8021,7 +8056,7 @@ function petHurtBy(n){
 const PET_SCOUT_M=1000;                  // ближче за це — табличка з метрами
 // Кіт озивається не щоразу, поки ти в радіусі, а рівно двічі на місце:
 // коли воно вперше поруч і коли ти вже майже прийшов.
-const PET_CALL_M=[900, 100];
+const PET_CALL_M=[900, 500, 100];
 // Пішки ближче за це — вважаємо, що ти вже прийшов, і таблички не показуємо.
 // Межа саме в метрах: near() у кожного острова накриває всю його мапу —
 // 260 м у чаклуна, 640 м в орків, 500 м навколо села, — тож по ній табличка
@@ -8029,7 +8064,7 @@ const PET_CALL_M=[900, 100];
 const PET_HERE_M=160;
 function petScout(dt){
   if(!pet || petDef().ability!=="scout") return;
-  if(pet.hideT>0 || pet.food<=0 || pyrOn || hallOn){ pet.guide=null; return; }
+  if(pet.hideT>0 || pet.food<=0 || pyrOn || hallOn) return;
   pet.scoutT-=dt;
   if(pet.scoutT>0) return;
   pet.scoutT=0.7;
@@ -8041,7 +8076,12 @@ function petScout(dt){
     const d=Math.hypot(c.x-px, c.y-py)*METERS_PER_PX;
     if(d<bd){ bd=d; best=p; }
   }
-  if(!best || bd>petStats().scout){ pet.guide=null; return; }
+  if(!best || bd>petStats().scout) return;
+  // Стоїш уже в самому місці — мовчимо: підказка «330 м до села» посеред
+  // села ні до чого. Межі тут беремо власні, бо село чи острів тягнуться
+  // на сотні метрів; метри лишаю другою умовою — для дрібних точок.
+  const tx=Math.floor(px/TILE), ty=Math.floor(py/TILE);
+  if(mode==="foot" && ((best.at && best.at(tx,ty)) || bd<=PET_HERE_M)) return;
   // Кожну межу проходимо один раз. Якщо тебе закинуло одразу близько,
   // обидві зараховуються, а поклик іде один.
   let call=null;
@@ -8052,42 +8092,13 @@ function petScout(dt){
     pet.called.add(key);
     call=t;
   }
-  if(call!=null) pet.pending=best.name+". "+Math.round(bd)+" m.";
-  // Ходиш по самому місцю — таблички немає: вона показувала б те, що й так
-  // під ногами, і затуляла б бійку. Вийшов за його межі — вертається.
-  // Головний тест — власні межі місця: село чи острів можуть тягтись на
-  // сотні метрів, і посеред села табличка «330 м до села» ні до чого.
-  // Метри лишаю другою умовою — для точок, у яких тих меж майже немає.
-  const tx=Math.floor(px/TILE), ty=Math.floor(py/TILE);
-  const here = mode==="foot" &&
-               ((best.at && best.at(tx,ty)) || bd<=PET_HERE_M);
-  pet.guide = here ? null : { name:best.name, m:Math.round(bd) };
+  // Підказку кіт каже вголос одразу — таблички більше немає, а ховати її
+  // за знаком оклику означало б, що ти її просто не побачиш. Кожна межа
+  // спрацьовує раз, тож повторів це не додає.
+  if(call!=null)
+    petSay(best.name+" in "+Math.round(bd)+" m."+(best.tip ? " "+best.tip : ""), 5.0);
 }
 
-// Поки структура ближче за тисячу метрів — угорі висить табличка з її
-// назвою й відстанню. Це та сама табличка, що показує метри до чаклуна,
-// зібрана готовим uiPlate — три рядки замість копіювання CSS.
-let petPlate=null;
-function drawPetGuide(){
-  const hide=()=>{ const e=document.getElementById("petGuide");
-                   if(e) e.style.display="none"; };
-  if(!pet || !pet.guide){ hide(); return; }
-  // Біля чаклуна вже висить своя табличка з метрами до того самого острова.
-  // Друга поруч показувала б те саме число вдруге, тож свою ховаємо. Перевірка
-  // йде до створення таблички: інакше в перший кадр ховати ще нічого.
-  const g=document.getElementById("guide");
-  if(g && g.style.display!=="none" && pet.guide.name==="THE WIZARD'S ISLE"
-     && g.querySelector(".lbl").textContent==="WIZARD'S ISLE"){ hide(); return; }
-  if(!petPlate){
-    petPlate=uiPlate("petGuide", pet.guide.name, String(pet.guide.m), "m",
-                     { top:"96px", left:"50%", width:"186px" });
-    document.getElementById("petGuide").style.transform="translateX(-50%)";
-  }
-  const d=document.getElementById("petGuide");
-  d.style.display="block";
-  d.querySelector(".lbl").textContent=pet.guide.name;
-  petPlate(String(pet.guide.m));
-}
 
 // ---- як пет літає ----
 // Кіт не ходить, а летить поруч: тримається збоку-позаду, гойдається в
@@ -8096,7 +8107,7 @@ function drawPetGuide(){
 const PET_SIDE=15;                   // на скільки тримається збоку
 function petTarget(){
   // б'ється — тримається впритул до ворога, а не збоку від тебе
-  if(pet && pet.foe && pet.foe.alive)
+  if(pet && pet.foe && pet.foeLive && pet.foeLive(pet.foe))
     return { x:pet.foe.x + (pet.x<pet.foe.x ? -11 : 11), y:pet.foe.y-6 };
   if(mode==="boat") return { x:boat.x-PET_SIDE-3, y:boat.y-7 };
   const d=player.dir;
@@ -8150,7 +8161,8 @@ function drawPet(){
   // У бійці кіт злий — і лишається злим, доки не відчепиться, навіть якщо
   // саме зараз щось гарчить. Рот у портреті репліки все одно ворушиться:
   // там свій аркуш.
-  const mad = pet.foe && pet.foe.alive && sheets[def.mad] && sheets[def.mad].width;
+  const mad = pet.foe && pet.foeLive && pet.foeLive(pet.foe)
+              && sheets[def.mad] && sheets[def.mad].width;
   const talking = !mad && pet.sayT>0 && sheets[def.pop] && sheets[def.pop].width;
   const src = talking ? sheets[def.pop] : mad ? sheets[def.mad] : sh;
   const n   = talking ? def.popFrames : def.frames;
@@ -8266,9 +8278,7 @@ function openPetPanel(){
   fitPanel(document.getElementById("petPanel"));
   // Щойно відкрив — кіт одразу каже те, заради чого горить знак оклику.
   // Немає нічого важливого — просто нявкає.
-  const trouble=petTrouble();
-  const t=trouble || pet.pending;
-  if(pet.pending && !trouble) pet.pending=null;   // сказав — і більше не нагадує
+  const t=petTrouble();
   petSay(t || petPick(petDef().idle), t ? 4.2 : 2.6);
 }
 function closePetPanel(){

@@ -2640,7 +2640,7 @@ function hurt(n){
   s.classList.remove("hurt"); void s.offsetWidth; s.classList.add("hurt");
   if(hp<=0) driveBack();
   // важкий удар по тобі — кіт кидається на того, хто його завдав
-  if(typeof petAvenge==="function") petAvenge(n);
+  if(typeof petAvenge==="function") petAvenge();
   // тому, хто поруч, теж інколи прилітає — але лише зачепом
   if(pet && pet.hideT<=0 && mode==="foot" &&
      Math.hypot(pet.x-player.x, pet.y-player.y)<26 && Math.random()<0.25) petHurtBy(1);
@@ -7766,7 +7766,10 @@ function petFavNames(){
 // ---- кіт б'ється за тебе ----
 // Не охоронець: він втручається лише тоді, коли тобі справді дісталось —
 // один удар більший за поріг. І першим виходить з бійки, а не гине в ній.
-const PET_AVENGE_DMG = 25;      // з якого удару по тобі кіт кидається мстити
+// Будь-який удар по тобі — привід. Поріг у 25 шкоди, який тут стояв
+// раніше, не брав жодного моба: найсильніші б'ють на 22, та й те до щита
+// й броні, тож кіт не вступав у бійку взагалі.
+const PET_RAGE_S  = 14;         // скільки він лишається в бійці після удару по тобі
 const PET_ATK_CD  = 0.9;        // пауза між його ударами
 const PET_REACH   = 15;         // з якої відстані дістає
 const PET_FLEE_HP = 0.5;        // нижче цієї частки здоров'я — відступає
@@ -7786,13 +7789,15 @@ function petFoeNear(){
   scan(critters, critterDamage);
   return bd<180 ? { o:best, hit } : null;
 }
-function petAvenge(n){
+function petAvenge(){
   if(!pet || pet.hideT>0 || mode!=="foot") return;
   if(petLevel()<1) return;                        // до першого рівня він не боєць
-  if(n<=PET_AVENGE_DMG || pet.calmT>0) return;
+  if(pet.calmT>0) return;                         // щойно відступив — не вертається
   if(pet.hp < pet.hpMax*PET_FLEE_HP) return;      // побитий сам — не лізе
+  pet.rage=PET_RAGE_S;                            // бійка триває, поки є кого бити
+  if(pet.foe && pet.foe.alive) return;            // уже когось б'є — не перескакує
   const f=petFoeNear();
-  if(!f || f.o===pet.foe) return;
+  if(!f) return;
   pet.foe=f.o; pet.foeHit=f.hit; pet.atkCd=0.35;
   petSay(petPick(petDef().fight), 2.2);
 }
@@ -7800,18 +7805,27 @@ function petAvenge(n){
 // щойно лишилось пів здоров'я.
 function petFight(dt){
   if(pet.calmT>0) pet.calmT-=dt;
+  if(pet.rage>0)  pet.rage-=dt;
   if(pet.atkCd>0) pet.atkCd-=dt;
-  if(!pet.foe) return;
-  const f=pet.foe;
-  if(!f.alive || pet.hideT>0 || mode!=="foot" ||
-     Math.hypot(f.x-player.x, f.y-player.y)>PET_FOE_FAR){
-    pet.foe=null; pet.foeHit=null; return;
-  }
-  if(pet.hp < pet.hpMax*PET_FLEE_HP){
-    pet.foe=null; pet.foeHit=null; pet.calmT=PET_CALM_S;
+  // Побитий — виходить із бійки геть, а не переходить на наступного
+  if(pet.foe && pet.hp < pet.hpMax*PET_FLEE_HP){
+    pet.foe=null; pet.foeHit=null; pet.rage=0; pet.calmT=PET_CALM_S;
     petSay(petPick(petDef().flee), 2.4);
     return;
   }
+  // Ціль упала або відстала. Поки триває бійка, кіт бере наступного, хто
+  // коло тебе, — тому купу мобів він розбирає по одному, а не кидається
+  // на всіх разом.
+  const f0=pet.foe;
+  if(!f0 || !f0.alive || pet.hideT>0 || mode!=="foot" ||
+     Math.hypot(f0.x-player.x, f0.y-player.y)>PET_FOE_FAR){
+    pet.foe=null; pet.foeHit=null;
+    if(pet.rage<=0 || pet.calmT>0 || pet.hideT>0 || mode!=="foot") return;
+    const nx=petFoeNear();
+    if(!nx) return;
+    pet.foe=nx.o; pet.foeHit=nx.hit; pet.atkCd=0.35;
+  }
+  const f=pet.foe;
   if(Math.hypot(f.x-pet.x, f.y-pet.y)>PET_REACH || pet.atkCd>0) return;
   pet.atkCd=PET_ATK_CD;
   pet.hop=0.35;
@@ -7829,7 +7843,7 @@ function givePet(kind){
   if(!PET_KINDS[kind]) return;
   const at = mode==="boat" ? boat : player;
   pet={ kind, x:at.x-12, y:at.y+4, dir:1, hp:10, hpMax:10, food:10, friend:0,
-        fav:petPickFavourites(), foe:null, foeHit:null, atkCd:0, calmT:0,
+        fav:petPickFavourites(), foe:null, foeHit:null, atkCd:0, calmT:0, rage:0,
         animT:0, state:"sit", sayT:0, sayTxt:"", popT:0,
         talkCd:0, patCd:0, fedCd:0, aloneT:0, hideT:0, scoutT:0, guide:null,
         called:new Set(), pending:null };
@@ -8039,10 +8053,15 @@ function petScout(dt){
     call=t;
   }
   if(call!=null) pet.pending=best.name+". "+Math.round(bd)+" m.";
-  // Дійшов пішки — таблички немає: вона показувала б те, що й так під
-  // ногами, і затуляла б бійку. Відійшов — вертається.
-  pet.guide = (mode==="foot" && bd<=PET_HERE_M)
-            ? null : { name:best.name, m:Math.round(bd) };
+  // Ходиш по самому місцю — таблички немає: вона показувала б те, що й так
+  // під ногами, і затуляла б бійку. Вийшов за його межі — вертається.
+  // Головний тест — власні межі місця: село чи острів можуть тягтись на
+  // сотні метрів, і посеред села табличка «330 м до села» ні до чого.
+  // Метри лишаю другою умовою — для точок, у яких тих меж майже немає.
+  const tx=Math.floor(px/TILE), ty=Math.floor(py/TILE);
+  const here = mode==="foot" &&
+               ((best.at && best.at(tx,ty)) || bd<=PET_HERE_M);
+  pet.guide = here ? null : { name:best.name, m:Math.round(bd) };
 }
 
 // Поки структура ближче за тисячу метрів — угорі висить табличка з її

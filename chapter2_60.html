@@ -5115,7 +5115,7 @@ const LEAFY = {
   v_tree_big:"#ff9a3c", v_tree_fire:"#ffc25a"      // вулкан: летить попіл-жарина
 };
 const leaves=[];
-const LEAF_MAX=26;
+const LEAF_MAX=10;              // було 26 — у кадрі стояла ціла завірюха
 let leafT=0, leafScan=0, leafSpots=[];
 // Дерева на екрані переписуємо раз на 0.7 с у список, а далі просто беремо
 // з нього випадкове. Тикати навмання по клітинках було ненадійно: дерев на
@@ -5152,7 +5152,8 @@ function spawnLeaves(dt){
   leafT-=dt;
   if(leafT>0) return;
   // що більше дерев на екрані, то частіше падає — але не рідше ніж раз на 1.2 с
-  leafT=Math.max(0.25, 1.2/Math.max(1,leafSpots.length));
+  // Навіть у гаю це рідкість: раніше сипало по листку кожні чверть секунди.
+  leafT=Math.max(1.8, 7/Math.max(1,leafSpots.length));
   const [tx,ty,id]=leafSpots[(Math.random()*leafSpots.length)|0];
   const o=OBJECTS[id]; if(!o) return;
   leaves.push({ x:(tx+0.5)*TILE + (Math.random()-0.5)*o.w*0.7,
@@ -5162,21 +5163,48 @@ function spawnLeaves(dt){
                 ph:Math.random()*6.28, t:0, life:2.6+Math.random()*1.8,
                 col:LEAFY[id] });
 }
+// Листок формою, а не прямокутником: вістря вгору-праворуч, черешок унизу
+// ліворуч, світліша жилка посередині. o — обводка, v — тіло, l — жилка.
+const LEAF_MASK = [
+  "...oo",
+  "..ovo",
+  ".ovlo",
+  "ovlvo",
+  "ovlo.",
+  "oovo.",
+  ".oo.."
+];
+// Обертати такий спрайт не можна — на п'яти пікселях від повороту сама січка.
+// Замість цього беремо три ширини: листок наче повертається до нас ребром.
+function leafShade(col, k){
+  // темніша й світліша похідні від кольору дерева: у вулкані «листя» руде,
+  // і зашивати зелену обводку намертво не можна
+  const n=parseInt(col.slice(1),16);
+  const r=(n>>16)&255, g=(n>>8)&255, b=n&255;
+  const f=v=>Math.max(0, Math.min(255, Math.round(v*k)));
+  return "rgb("+f(r)+","+f(g)+","+f(b)+")";
+}
 function drawLeaves(){
   if(!leaves.length) return;
   ctx.save();
+  ctx.imageSmoothingEnabled=false;
+  const H=LEAF_MASK.length, W=LEAF_MASK[0].length;
   for(const l of leaves){
     const k=l.t/l.life;
     ctx.globalAlpha = k<0.75 ? 0.9 : 0.9*(1-(k-0.75)/0.25);
-    ctx.translate(Math.round((l.x-camX)*ZOOM), Math.round((l.y-camY)*ZOOM));
-    ctx.rotate(l.rot);
-    // листок — три пікселі паку з темною обводкою, а не коло: у грі все
-    // квадратне, а обводка не дає йому зникнути на траві того ж кольору
-    ctx.fillStyle="rgba(28,44,20,.75)";
-    ctx.fillRect(-2*ZOOM, -1.5*ZOOM, 4*ZOOM, 3*ZOOM);
-    ctx.fillStyle=l.col;
-    ctx.fillRect(-1.5*ZOOM, -ZOOM, 3*ZOOM, 2*ZOOM);
-    ctx.setTransform(1,0,0,1,0,0);
+    const c=Math.abs(Math.cos(l.rot));
+    const wide = c>0.66 ? 1 : c>0.28 ? 2 : 3;      // повна, півширини, ребром
+    const flip = Math.cos(l.rot)<0 ? -1 : 1;
+    const px=Math.round((l.x-camX)*ZOOM), py=Math.round((l.y-camY)*ZOOM);
+    const cw=Math.max(1, Math.round(ZOOM/wide));
+    const dark=leafShade(l.col,0.45), lite=leafShade(l.col,1.25);
+    for(let y=0;y<H;y++) for(let x=0;x<W;x++){
+      const ch=LEAF_MASK[y][x];
+      if(ch===".") continue;
+      ctx.fillStyle = ch==="o" ? dark : ch==="l" ? lite : l.col;
+      const sx=px + flip*(x-(W>>1))*cw - (flip<0 ? cw : 0);
+      ctx.fillRect(sx, py+(y-(H>>1))*ZOOM, cw, ZOOM);
+    }
   }
   ctx.restore();
 }

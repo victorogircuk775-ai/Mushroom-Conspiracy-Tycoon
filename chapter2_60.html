@@ -1924,6 +1924,7 @@ const keys={};
 const boat={ x:0, y:0, vx:0, vy:0, dir4:"up", bobT:0 }; // dir4: up/down/left/right — 4 моделі
 const player={ x:0, y:0, dir:"down", moving:false, animT:0 };
 const wake=[]; // слід за кораблем
+let wakeT=0;   // рівний крок між бризками, щоб слід не рвався
 let startX=0, startY=0;              // точка відплиття — від неї рахуємо відстань
 
 // ---------------- гроші (падають з акул) ----------------
@@ -4690,11 +4691,26 @@ function updateBoat(dt){
   if(!boatBlocked(boat.x,ny)) boat.y=ny; else boat.vy*=-0.3;
   applyBarrier(boat); applyBossBarrier(boat);
   boat.bobT+=dt;
-  // слід — позаду човна (протилежно до руху)
-  if(sp>12 && Math.random()<sp*dt*0.16){
-    wake.push({ x:boat.x-boat.vx/sp*15, y:boat.y-boat.vy/sp*15, life:0.8, r:2 });
+  // Слід — піна позаду човна, двома вусами обабіч курсу. Раніше тут росли
+  // рівні кільця, і вони були єдиним згладженим малюнком на екрані серед
+  // піксель-арту, тож одразу впадали в око.
+  if(sp>12 && (wakeT-=dt)<=0){
+    wakeT=0.045;
+    const bx=boat.x-boat.vx/sp*13, by=boat.y-boat.vy/sp*13;
+    const nx=-boat.vy/sp, ny=boat.vx/sp;          // поперек курсу
+    for(const side of [-1,1]){
+      const off=side*(3+Math.random()*2.5);
+      wake.push({ x:bx+nx*off, y:by+ny*off,
+                  vx:nx*side*5+boat.vx*0.05, vy:ny*side*5+boat.vy*0.05,
+                  life:0.55+Math.random()*0.35, max:0.9 });
+    }
   }
-  for(let i=wake.length-1;i>=0;i--){ const w=wake[i]; w.life-=dt; w.r+=dt*8; if(w.life<=0) wake.splice(i,1); }
+  for(let i=wake.length-1;i>=0;i--){
+    const w=wake[i];
+    w.life-=dt; w.x+=w.vx*dt; w.y+=w.vy*dt;
+    w.vx*=0.94; w.vy*=0.94;
+    if(w.life<=0) wake.splice(i,1);
+  }
   followCam(boat.x, boat.y);
 }
 
@@ -4938,14 +4954,19 @@ function draw(){
     const pt=pathTile(x,y);
     if(pt) ctx.drawImage(sheets.vpath, pt[0],pt[1],TILE,TILE, sx,sy,TILE*ZOOM,TILE*ZOOM);
   }
-  // слід корабля
+  // слід корабля: короткі рисочки тим самим шрифтом, що й блиск на воді
+  ctx.save();
+  ctx.imageSmoothingEnabled=false;
   for(const w of wake){
-    ctx.strokeStyle="rgba(255,255,255,"+(0.4*w.life)+")";
-    ctx.lineWidth=Math.max(1,ZOOM*0.5);
-    ctx.beginPath();
-    ctx.ellipse((w.x-camX)*ZOOM,(w.y-camY)*ZOOM, w.r*ZOOM, w.r*ZOOM*0.5,0,0,Math.PI*2);
-    ctx.stroke();
+    const a=Math.max(0, w.life/w.max);
+    ctx.globalAlpha=Math.min(1, 0.95*a);
+    // свіжа піна біла й товща, стара стоншується до блакитного
+    ctx.fillStyle = a>0.6 ? "#ffffff" : a>0.3 ? "#dff0ff" : "#a8cdf0";
+    const len=(a>0.6?3:a>0.3?2:1)*ZOOM;
+    const th =(a>0.6?2:1)*ZOOM;
+    ctx.fillRect(Math.round((w.x-camX)*ZOOM), Math.round((w.y-camY)*ZOOM), len, th);
   }
+  ctx.restore();
   drawTracks();         // сліди на піску — найнижчий шар, під усім
   drawPuffs();          // пил з-під ніг — лежить на землі, під усіма
   drawBarrier();        // стіна світла впоперек моря
@@ -5930,6 +5951,13 @@ function takeHallStaff(){
   // після бою, і виглядало так, ніби підбирання нічого не робить.
   hallReward();
   notice("The staff is yours. The door slams shut.", 3000);
+  // Разом із посохом на постаменті сидить кіт. Він іде з тобою — це не
+  // предмет, який можна лишити: підняв посох, отримав і його.
+  if(!pet){
+    givePet("cat");
+    showPlace("MURKO", "a cat was waiting by the staff");
+    petSay("Mrow. You are late.", 4.5);
+  }
   // Двоє великих черепів з'являються ЗА спиною — між тобою й дверима, і
   // близько: спавн аж коло дверей означав би півзали ходьби до бою.
   for(const dx of [-4*TILE, 4*TILE]){
@@ -7963,6 +7991,8 @@ function givePet(kind){
         called:new Set(), guide:null, starveT:0,
         sayPrio:0, sayNext:null };
   petBtnRefresh();
+  petRepaint();
+  petPanelRefresh();
 }
 function petDef(){ return pet ? PET_KINDS[pet.kind] : null; }
 function petPick(list){ return list[(Math.random()*list.length)|0]; }
@@ -8438,45 +8468,33 @@ function petFaceBlit(x, sh, cw, ch, f){
   const w=fw*k, h=fh*k;
   x.drawImage(sh, (f||0)*fw,0,fw,fh, Math.round((cw-w)/2), Math.round((ch-h)/2), w, h);
 }
+// Кота в грі може ще не бути — до вежі його немає взагалі. Тому портрети
+// малюємо окремою функцією й кличемо її ще раз, коли він знайдеться.
+function petRepaint(){
+  const d=petDef();
+  if(!d) return;
+  const sh=sheets[d.sheet];
+  if(!sh || !sh.width){ setTimeout(petRepaint,200); return; }
+  const blit=(el,w,h)=>{
+    if(!el) return;
+    const x=el.getContext("2d");
+    x.imageSmoothingEnabled=false; x.clearRect(0,0,w,h);
+    petFaceBlit(x, sh, w, h);
+  };
+  const b=document.getElementById("petBtn");
+  const c=b && b.querySelector("canvas");
+  if(c) blit(c, c.width, c.height);
+  blit(document.getElementById("petFace"), 64, 64);
+  blit(document.getElementById("petPortraitCv"), 45, 45);
+}
 function setupPetUI(){
   const b=document.getElementById("petBtn");
   if(!b) return;
-  // на кнопці — сам кіт, тим самим малюнком, що ходить за тобою
-  const c=b.querySelector("canvas"), x=c.getContext("2d");
-  const paint=()=>{
-    const sh=sheets[petDef().sheet];
-    if(!sh || !sh.width){ setTimeout(paint,200); return; }
-    x.imageSmoothingEnabled=false; x.clearRect(0,0,c.width,c.height);
-    petFaceBlit(x, sh, c.width, c.height);
-  };
-  paint();
-  // та сама морда у віконці, тільки більша
-  const fc=document.getElementById("petFace");
-  if(fc){
-    const fx=fc.getContext("2d");
-    const paintFace=()=>{
-      const sh=sheets[petDef().sheet];
-      if(!sh || !sh.width){ setTimeout(paintFace,200); return; }
-      fx.imageSmoothingEnabled=false; fx.clearRect(0,0,64,64);
-      petFaceBlit(fx, sh, 64, 64);
-    };
-    paintFace();
-  }
+  petRepaint();
   b.addEventListener("click", ()=>{ petOpen ? closePetPanel() : openPetPanel(); });
-  // маленький портрет у блоці над смугами
-  const pv=document.getElementById("petPortraitCv");
-  if(pv){
-    const vx=pv.getContext("2d");
-    const paintHud=()=>{
-      const sh=sheets[petDef().sheet];
-      if(!sh || !sh.width){ setTimeout(paintHud,200); return; }
-      vx.imageSmoothingEnabled=false; vx.clearRect(0,0,45,45);
-      petFaceBlit(vx, sh, 45, 45);
-    };
-    paintHud();
-    document.getElementById("petHud").addEventListener("click", ()=>{
-      petOpen ? closePetPanel() : openPetPanel(); });
-  }
+  const hud=document.getElementById("petHud");
+  if(hud) hud.addEventListener("click", ()=>{
+    petOpen ? closePetPanel() : openPetPanel(); });
   document.getElementById("petModal").addEventListener("click", e=>{
     if(e.target.id==="petModal") closePetPanel();
   });
@@ -8524,7 +8542,6 @@ function start(){
   addItem("corn",2);
   addItem("berry",5);
   setInvSel(0);
-  givePet("cat");
   setupPetUI();
   drawHpBar(); drawHungerBar(); drawStaminaBar();
   resize();

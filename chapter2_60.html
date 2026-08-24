@@ -1630,6 +1630,25 @@ for(const isle of [BOSS_ISLE, ORC_ISLE, DVILL_ISLE, TOMB_ISLE,
     villageObjs.push({ id:o.id, def, rot:o.rot, flip:o.flip, x:o.x, y:o.y });
   }
 }
+// Чумне село згенеровано скриптом, і вивісок він порозкидав більше, ніж
+// будинків: десять «INN» і чотири «SMITH» на п'ять хат. Ті, що стоять самі
+// посеред трави, прибираємо — вони й виглядають як помилка, і тверді, тож
+// дарма перекривають прохід. Вивіска коло справжнього дому лишається.
+(function dropStraySigns(){
+  const SIGNS=new Set(["sign_inn","sign_smith","sign_fish"]);
+  const isHouse=id=>/^(house_|vb_|dv_|v_house)/.test(id);
+  const houses=villageObjs.filter(o=>isHouse(o.id));
+  let n=0;
+  for(let i=villageObjs.length-1;i>=0;i--){
+    const o=villageObjs[i];
+    if(!SIGNS.has(o.id)) continue;
+    if(!PLAGUE_ISLE.near(Math.floor(o.x/TILE), Math.floor(o.y/TILE))) continue;
+    const kept=houses.some(h=>Math.abs(h.x-o.x)<TILE*4 && Math.abs(h.y-o.y)<TILE*4);
+    if(!kept){ villageObjs.splice(i,1); n++; }
+  }
+  if(n) console.info("чумне село: прибрано безхазяйних вивісок —", n);
+})();
+
 // люди пустельного села: торговка коло намету, старий на сходах храму
 // Людей пустельного села ставить сама мапа (maps/desert_village.json) —
 // із коду їх не додаємо, інакше кожен стоїть двічі.

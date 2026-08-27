@@ -758,6 +758,8 @@
 
 <script>
 const SHEETS_B64 = {
+  ice:         "iVBORw0KGgoAAAANSUhEUgAAAFAAAAAwCAYAAACG5f33AAABGUlEQVR4nO3bMU7DQBgF4d9WjgAFZQq4AU0azk5DkxskBWUKuANUsTaOjRSNlH1I81WRq6eJLTfeoRbsP95/lq739rp7G+bXvr9OXbeO8wup8aoyt138o+3A7fPL/df84fN4mH63d2LMHZgcr+pyU9KdOFblxztLjDj8l3it9nHuvXl6hHsPuUXS1qu3sG5jQMiAkAEhA0IGhAwIGRAyIGRAyICQASEDQgaEDAgZEDIgZEDIgJABIQNCBoQMCBkQMiC06T2Aenh8uvpm8J68AyEDQgaEDAgZEDIgZEDIgJABoSlg++F2uqStY3toJWnYmrUDN72M8yHJEdPiVTWPcHrExHhVs7NyVTkngNYkxataeAunDWwlbvsFvC9OX+rOvbwAAAAASUVORK5CYII=",
+  iceprops:    "iVBORw0KGgoAAAANSUhEUgAAAC8AAAAgCAYAAACCcSF5AAAEPUlEQVR4nMWYX2hbVRzHP6mZkC34EEtdExxt/dMWRAhbSyg0bBFWmaJPvlRf5gS3RZCx1SLrY33Y1qKCdRY29uLCoCg4+tI9pDPVIU1HcEyKDNJSamYHBlakGzp3fbg5p+ece2/+NKl+IST33HN+5/P9nd85vb0+apPl0e6rMU618X1Km2OOaie1AAoredeb4T0dtcZznWPwzDmtITU8xOmr03zyxutqs8/xwysgeEObqsOENXjmHO3d3QAsLS7S3t0tvwFXA+UmsaqFNqWYqDQHgFVc32D8ehrQwb84lmT8elozAdKIr8kroHoxOpdmdC5dNXxhJS8/pVji4wr+wfkJCT52+AiABE/G+mSb6CNkZsVRJib0SH/C9Z7a7qXSiqhzOupcgE78dINkrA+A9KMcCX+UU5cuamWkBTLLxC3bmfkFrp38SOsjwMsZLWdAzb6QKB0166cuXZT3VPiy9T06lyYzvyCvVXi1TyVwF3iruL4BIGsbNrMvYAVwMtYn21LDQ/Y56gauwgjweO8+Vzizr5s5DwPaZmX3Mie73pW1Lgy4lVK4JYQf4OD4WQ1MlZrxzPyCo5+bSbd7rn2CbIJ7qP1AQBpIxvo0A3L5XvrwKKBn1yyVg+NntT4j/QkJaIJ76fbnX23OG8Q6nZq2b+xetr9/b5N9RZmMHT6ibdZkrI9wS0jfOMKAqXjvPkb6ExK+HmnwigGRzYnllDRgbliwT553wq+gBwHr+OULgDOLaqa9DJgnUHZyiu++Pq+1ffn2e+acEMQq5IsSPNk2uGmgtBrJtkEJnvBHCbeEAHyybI5fvqBtQrNEKsGrBkQpZSenAOh5/y3Zx8sAf9o/C/eKdokcCEjoieUUS7MPSA0PiRHy8UBmXACqBswNWqm2TQOqCWHE1YAtr6dWDVq90OBNqSeMAPc6CtVV8Tq9spNTZDMzDpCtyAdYPfEBbWlFph5E2x0DKv2BKrcygdxSw8AB/IAvm5lxLJcAVzerqVoe1rZD2mkD0BMfcIBvVeoqNDrrYGdeSP2XS04eyC3Ja7W0TP2X5SLkuePVFRAAQm57YdeVGzzubHWMKUF7zVWX/G6NJrhQ0693bSiXNhMcbJM9DKgGGipXeNAzLfS4s5X46j1+KAEHaeKFnTu4+WxzVeMbLa+llKUjJLI3tr+LvdEOrk7/xq11e3j+ifs0P/+iFsDIdsNLppqg6gaWjxKmgZefsvj0zs+1xq5bnmVTDuDR37u4mcsTiUAkUmq8491/u1QJ3lUz+fsAPBcM0hV5yOpaoMKI7dGW4AFe6/QDDxuIUrtqfrM1tr9La1hdC/DZYm4rseqW10unitob7WB1LUAotMHsiUNQ+XG24aoF3ipB8u3tHeTm/+DNV1spFndyZfru/2Kg6rfEsycOce2bAt9v/ANAb7PFnqdt1pXikzwT+guAj3/8pZa4delfLZAUMrFnsPcAAAAASUVORK5CYII=",
   arrow_fly:   "iVBORw0KGgoAAAANSUhEUgAAAEAAAAAQCAYAAACm53kpAAABTUlEQVR4nNWXMY6DMBBFn9M4DTeJlJY7BOUmNCk5AOV2eww6b7cHmANstyehmi2AyEELdjZ2wn7J+kKy+d94PDNAHqiIqM+ZdII+XiLqnFNAL6eD+s/P9tE0TVB3l0HYVFWFiAAgIlRVBWAyaC1Bm6YBYOSnfvzNRMCkvzZpigCd8SPIFgHWWvU5BXYMJ4TPgTUx4qYsSwBGDm4+tClrrXZdd8MRPsKYZ2sva/86YhLLiKgQhNuTXRoicmXP58P6ZpwYsZ8B++MZgLZtp/VrBnj7+FqdZ63Vvu8NwGg4Cu+f30zrHtH/lxHgRUIS/WuWjszWsacUbQDicoBzTn1OqZ+yCvzJQAzuqAIqIno5HYKd6FQGzYyToSiKZO+a7nzo7jvn8KvQWnXL0QnC2Intj2fqul4Uz4QtdKLAfQkzqe5GOtHBzCtE2c7f6PbxAxbeM5uZw/LqAAAAAElFTkSuQmCC",
   pet_hearts:  "iVBORw0KGgoAAAANSUhEUgAAABsAAAAJCAYAAADDylfFAAAA/UlEQVR4nK2STWrCQBiGn0nqsh6gBVceQDfpXjxAeokGPJAwvUR7AMm+rnQpuBAhFVymyzT5umgmmWYmDZS+MPDx8sAzf9BG6tWd+S9GmbIiACCgwp5tRmcxAMn9K/ZsM0UeATAab7FnQCkjUlIiKnS2WQvRWczT3QvP748OUwsp8oib2zc+Px4cZjTe1kcAr6gbn6gbn6jdOJCGvqv/2e8PJy9j95fr3MuYPgDUshRHmIbCshT4fg+1Xuwc4f5wYr3YNcxkqh3h5TpnMtWGaSKbUElFIJtQ9f60VToTncWySme9zPmYSJFHcj4mfUwr/A0wwiFmSNSAQ8BfmS94B4U/bMOFiQAAAABJRU5ErkJggg==",
   pet_cat:     "iVBORw0KGgoAAAANSUhEUgAAAFAAAAAVCAYAAADRhGlyAAACD0lEQVR4nO2YMWgTURzGf3cthdJRMujwKAfp1C1gJFg6JQVdOtjFpUgnHYJDCwEpOSiFFjpVcCtSEAfboUulph26KI1QHEqtkJJqNom7IMpzqHe+e/cu16KL9/zghvfe9/3uuP+fd3mBqCS9lbZ+Wf8/z3NVsxCiVyhpXSZkbOMhT1aXpBBCKqbwEkLIk9UlPSy7rbbsttomqBW8fv0tvpp9wKfrt8Pxy61NAO5fG9StAHwd6GPw2w/jmm08Wa3V5c7BkdRVrdVltVZXqxVmjpubiRW2gecqMG5N3mGiOGp8uwCTd++Rsm+oD2cTD7lzcGSshl4ZU1UWfV/dP6zi9QfVAJgojuI4zrlL/s7oc1vPn9LpdCTgBJ5KpUKj0cA2ngswPzNN4cpQGAqCHx4vx+bgvLV7ySZe5Cv85fQsZtDn5memWVhbj/nGS6WgwlbxgpaU3VY7ZkpSLu9Fxou+zyPfB+zjOcq8bO5uhANvuBADtT8eRsbecEGFO5rdCl4MCqCCk6Tf8BfYOp6r+fQb/Kkyz4sd5QKZWjpJeqvbxNM78L8uqcQONOn79goAbr6EO1ICLlbdLPNMHegUy1MsrK3HzFcfPuHZm/c03r4jl/fC9WJ5CpL3k0zzUjswl/do7m6Ee8Tci33KNz4DsPf6OC1uLS9y8L45NhYcoE2e1H8qssy7yGdcDfyNnxGZ4v0EQum84viqc1YAAAAASUVORK5CYII=",       // тимчасовий кіт, tools/make_pet_art.py
@@ -888,6 +890,19 @@ function isDesertRaw(ty,tx){
   biomeMemo.set(k,des);
   return des;
 }
+// ---------------- біом льоду ----------------
+// Четвертий біом, за вулканом: сніг замість породи, мороз замість жару.
+// Ставлю на 30 000 м — далі за все, що вже є (замок на 25 000), тож жодна
+// стара смуга не зсувається. Одне число тут — і біом переїде куди завгодно.
+const ICE_M = 30000;
+let ICE_TY = 0;
+function iceEdge(tx){
+  return ICE_TY + Math.round(Math.sin(tx*0.083+2.1)*3 + Math.sin(tx*0.029+0.4)*2);
+}
+function isIce(ty,tx){
+  return ty < (tx===undefined ? ICE_TY : iceEdge(tx));
+}
+
 // ---------------- біом вулкана ----------------
 // Третій біом за пустелею: чорна порода, багрове море, лава й вогняна нежить.
 // Межа тут проста — усе, що північніше VOLC_TY. Пустеля між DESERT_M і VOLC_M.
@@ -898,9 +913,11 @@ let castleIsleRef = null, hallIsleRef = null;
 function volcEdge(tx){
   return VOLC_TY + Math.round(Math.sin(tx*0.09+0.6)*3 + Math.sin(tx*0.031)*2);
 }
-// 0 — трава, 1 — пустеля, 2 — вулкан
+// 0 — трава, 1 — пустеля, 2 — вулкан, 3 — лід
+// Лід питаємо першим: він найпівнічніший, і смуга вулкана накрила б його.
 function biomeAt(ty,tx){
   if(tx!==undefined && castleIsleRef && castleIsleRef.near(tx,ty)) return 2;
+  if(isIce(ty,tx)) return 3;
   if(ty < (tx===undefined ? VOLC_TY : volcEdge(tx))) return 2;
   return isDesert(ty,tx) ? 1 : 0;
 }
@@ -1018,6 +1035,8 @@ const GTD = {
 };
 // вулкан різали за тим самим трафаретом, що й пісок — тому й розклад той самий
 const GTV = GTD;
+// лід теж: 5x3, тринадцять клітинок, внутрішні кути — копія центру
+const GTI = GTD;
 const WATER_FRAMES = [[[1,1],[18,1],[35,1],[52,1]],[[1,18],[18,18],[35,18],[52,18]],[[1,35],[18,35],[35,35],[52,35]],[[1,52],[18,52],[35,52],[52,52]]];
 // варіант тайла беремо з координат — так на воді не видно сітки
 function waterVar(x,y){ return (x*7 + y*13) & 3; }
@@ -1030,6 +1049,9 @@ const CHAR_ROWS = { idle:{down:2,left:1,right:0,up:3}, walk:{down:6,left:5,right
 // ті самі спрайти й хітбокси (solid=[halfW,halfH]), що й у 1-й частині.
 // Колізія тепер у ВСІХ об'єктів, крім пласких квітів.
 const OBJECTS = {
+  // лід: поки тільки дерево й кущ, стовбур і кущ тверді — як у решти біомів
+  i_tree:     { sheet:"iceprops", fr:[0,0],  w:30, h:32, solid:[11,5] },
+  i_bush:     { sheet:"iceprops", fr:[31,0], w:16, h:15, solid:[11,5] },
   tree_big:   { sheet:"trees",   fr:[36,3],  w:34, h:61, solid:[12,5] },
   tree_small: { sheet:"trees",   fr:[5,16],  w:22, h:32, solid:[10,5] },
   rock_big:   { sheet:"details", fr:[9,13],  w:17, h:14, solid:[14,6] },
@@ -1078,6 +1100,7 @@ function vnoise(x,y,s){
 const HOME_TY = 26;                       // берег рідного острова
 const SPAWN_TX = 0, SPAWN_TY = HOME_TY-6; // човен стоїть біля берега
 DESERT_TY = SPAWN_TY - Math.round(DESERT_M/(50000/72000)/TILE);
+ICE_TY    = SPAWN_TY - Math.round(ICE_M/(50000/72000)/TILE);
 // Біом вулкана — одразу за пустелею (пустеля 10 000 - 20 000)
 const VOLC_M = 20000;
 VOLC_TY = SPAWN_TY - Math.round(VOLC_M/(50000/72000)/TILE);
@@ -1836,6 +1859,14 @@ function objAt(tx,ty){
   }
   if(!g(tx,ty) || !interior(tx,ty)) return null;
   const r=hash2(tx,ty,SEED+9001);
+  // Лід питаємо найпершим: isDesert() правдива для всього, що північніше
+  // пустелі, тож інакше на сніг сипались би пальми й кактуси.
+  // Поки є лише дерево й кущ — щільність тримаємо скромну.
+  if(isIce(ty,tx)){
+    if(r<0.024) return "i_tree";
+    if(r<0.052) return "i_bush";
+    return null;
+  }
   // Вулкан: свої шпилі, кристали й вогняні дерева. Раніше тут падав
   // трав'яний набір — на чорній породі стояли звичайні дуби й бамбук.
   if(isVolcano(ty,tx)){
@@ -4928,13 +4959,15 @@ function draw(){
     const sx=Math.round((x*TILE-camX)*ZOOM), sy=Math.round((y*TILE-camY)*ZOOM);
     const bio=biomeAt(y,x);
     const wf=WATER_FRAMES[waterFrame][waterVar(x,y)];
+    // свого моря в льоду ще немає — поки бере звичайне
     ctx.drawImage(bio===2?sheets.water_volc:(bio===1?sheets.water_des:sheets.water),
                   wf[0],wf[1],TILE,TILE, sx,sy,TILE*ZOOM,TILE*ZOOM);
     const key=groundTile(x,y);
     if(!key) drawFoam(x,y,sx,sy);          // на воді коло берега — піна
     if(key){
-      const tab = bio===2?GTV : (bio===1?GTD:GT);
-      const sh  = bio===2?sheets.volcano : (bio===1?sheets.desert:sheets.island);
+      const tab = bio===3?GTI : bio===2?GTV : (bio===1?GTD:GT);
+      const sh  = bio===3?sheets.ice : bio===2?sheets.volcano
+                : (bio===1?sheets.desert:sheets.island);
       const t=tab[key];
       ctx.drawImage(sh, t[0],t[1],TILE,TILE, sx,sy,TILE*ZOOM,TILE*ZOOM);
       // на вулкані поверх породи лягає лава, міст і кам'яна підлога зали
@@ -5105,6 +5138,7 @@ const LEAFY = {
   d_palm1:"#a9dd63", d_palm2:"#a9dd63",
   dd_palm1:"#a9dd63", dd_palm2:"#a9dd63", dd_palm_b1:"#bce473", dd_palm_b2:"#bce473",
   dd_acacia1:"#96cc55", dd_acacia2:"#96cc55",
+  i_tree:"#dceaf5",                                 // з крижаного дерева летить сніг
   v_tree_big:"#ff9a3c", v_tree_fire:"#ffc25a"      // вулкан: летить попіл-жарина
 };
 const leaves=[];

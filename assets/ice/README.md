@@ -3,9 +3,9 @@
 | файл | що це |
 |---|---|
 | `ice_ground.png` | 80x48 — аркуш землі, 5x3 клітинок по 16 |
-| `ice_props.png` | 47x32 — дерево (0,0) 30x32 і кущ (31,0) 16x15 |
+| `ice_props.png` | 64x32 — дерево (0,0) 30x32, кущ (31,0) 16x15, квітка (48,0) 16x32 |
 | `source_tiles/` | сім вихідних тайлів як прийшли |
-| `source_cold_tree.png`, `source_ice_bush.png` | вихідний арт у полі 64x64 |
+| `source_cold_tree.png`, `source_ice_bush.png`, `source_ice_flower.png` | вихідний арт як прийшов |
 
 ## Звідки взялися клітинки аркуша
 

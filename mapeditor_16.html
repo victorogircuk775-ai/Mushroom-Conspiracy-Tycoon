@@ -637,6 +637,9 @@ function pathSet(cx,cy,ix,iy){
 // Порядок ВАЖЛИВИЙ: у мапах старого формату стежка була 0/1, тож перший
 // матеріал мусить лишитися тим самим темним ґрунтом, інакше старі мапи
 // перефарбуються.
+function fill(name, sheet, tx, ty){
+  return { name, sheet, solid:true, T:{ C:[tx*16, ty*16] } };
+}
 const PATHS = [
   { name:"Ґрунт",            sheet:"vpath", T:pathSet(2,3,0,3)   },
   { name:"Ґрунт з камінцями",sheet:"vpath", T:pathSet(5,3,8,3)   },
@@ -646,7 +649,18 @@ const PATHS = [
   { name:"Камінь круглий",   sheet:"vpath", T:pathSet(5,9,8,9)   },
   { name:"Плитка",           sheet:"vpath", T:pathSet(2,12,0,12) },
   { name:"Камінь світлий",   sheet:"vpath", T:pathSet(5,12,8,12) },
-  { name:"Ставок",           sheet:"vpath", T:pathSet(2,0,0,0)   }
+  { name:"Ставок",           sheet:"vpath", T:pathSet(2,0,0,0)   },
+  // Підлога данжеона — суцільна, без автотайлу: краї їй малює не перехід,
+  // а стіни, які кладуть зверху. Тому вона й лягає по клітинці, а не по
+  // вершині, інакше вилазила б на пів тайла за намальоване.
+  fill("Підлога данжеона", "dg_fw",  7, 4),
+  fill("Підлога тріснута", "dg_fw",  8, 4),
+  fill("Плити світлі",     "dg_fw", 18,14),
+  fill("Дошки",            "dg_fw", 17,15),
+  fill("Земля данжеона",   "dg_fw", 21,12),
+  fill("Мох",              "dg_fw", 17,10),
+  fill("Вода данжеона",    "dg_fw", 12,10),
+  fill("Лава данжеона",    "dg_fw", 20,10)
 ];
 const PT = PATHS[0].T;
 // Типи землі. 0 — вода. 1 і 2 були завжди (трава й пісок), решта — нові:
@@ -693,9 +707,13 @@ function drawGround(dst, x, y, sx, sy, ts, wframe){
   const wf = WATER_FRAMES[wframe][waterVar(x,y)];
   dst.drawImage(sheets[waterSheetAt(x,y)], wf[0], wf[1], TILE, TILE, sx, sy, ts, ts);
   const gk = GROUND_KIND[gv(x,y)];
-  if(!gk) return;
-  const t = groundTile(x, y, gk.T===GTD);
-  if(t) dst.drawImage(sheets[gk.sheet], t[0], t[1], TILE, TILE, sx, sy, ts, ts);
+  if(gk){
+    const t = groundTile(x, y, gk.T===GTD);
+    if(t) dst.drawImage(sheets[gk.sheet], t[0], t[1], TILE, TILE, sx, sy, ts, ts);
+  }
+  const p = pth(x,y), m = p && PATHS[p-1];
+  if(m && m.solid && sheets[m.sheet])
+    dst.drawImage(sheets[m.sheet], m.T.C[0], m.T.C[1], TILE, TILE, sx, sy, ts, ts);
 }
 
 // стежка у вершині (x,y): чотири клітинки навколо неї, зсув — пів тайла
@@ -703,7 +721,7 @@ function drawPathVertex(dst, x, y, sx, sy, ts){
   const c = [pth(x-1,y-1), pth(x,y-1), pth(x-1,y), pth(x,y)];
   if(!c[0] && !c[1] && !c[2] && !c[3]) return;
   const seen = [];
-  for(const v of c) if(v && PATHS[v-1] && !seen.includes(v)) seen.push(v);
+  for(const v of c) if(v && PATHS[v-1] && !PATHS[v-1].solid && !seen.includes(v)) seen.push(v);
   seen.sort((a,b)=>a-b);            // нижчий матеріал лягає першим
   const h = ts/2;
   for(const m of seen){

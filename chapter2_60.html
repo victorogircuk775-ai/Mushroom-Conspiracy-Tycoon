@@ -1571,17 +1571,25 @@ const PT = {
   BL:[32,80], B:[48,80], BR:[64,80],
   IN_SE:[0,48], IN_SW:[16,48], IN_NE:[0,64], IN_NW:[16,64]
 };
-function pathTile(x,y){
-  if(!pathAt(x,y)) return null;
-  const n=!pathAt(x,y-1), s=!pathAt(x,y+1), w=!pathAt(x-1,y), e=!pathAt(x+1,y);
-  if(n&&w) return PT.TL;  if(n&&e) return PT.TR;
-  if(s&&w) return PT.BL;  if(s&&e) return PT.BR;
-  if(n) return PT.T; if(s) return PT.B; if(w) return PT.L; if(e) return PT.R;
-  const nw=!pathAt(x-1,y-1), ne=!pathAt(x+1,y-1),
-        sw=!pathAt(x-1,y+1), se=!pathAt(x+1,y+1);
-  if(se) return PT.IN_SE; if(sw) return PT.IN_SW;
-  if(ne) return PT.IN_NE; if(nw) return PT.IN_NW;
-  return PT.C;
+// Тайли стежки намальовані так, що перехід іде через СЕРЕДИНУ тайла: у
+// кутовому TL порожньо зверху-зліва й заповнено знизу-справа. Отже тайл
+// описує не клітинку, а вершину — той кут, де сходяться чотири клітинки, —
+// і кладеться зі зсувом у пів тайла.
+// Раніше тут питались чотири СТОРОНИ клітинки, і в такий перебір не влазило
+// нічого, крім суцільної плями: поодинока клітинка ставала кутом TL, а
+// доріжка завширшки в одну клітинку — стрічкою з кутів.
+// Індекс — чотири біти клітинок навколо вершини: NW*8 + NE*4 + SW*2 + SE.
+const PATH_BY_MASK = [
+  null,    "TL",    "TR",    "T",
+  "BL",    "L",     "C",     "IN_NW",
+  "BR",    "C",     "R",     "IN_NE",
+  "B",     "IN_SW", "IN_SE", "C"
+];
+function pathVertex(x,y){
+  const mask = (pathAt(x-1,y-1)?8:0) | (pathAt(x,y-1)?4:0)
+             | (pathAt(x-1,y)  ?2:0) | (pathAt(x,y)  ?1:0);
+  const key = PATH_BY_MASK[mask];
+  return key ? PT[key] : null;
 }
 
 // об'єкти села — з мапи редактора, разом із поворотом і дзеркалом
@@ -5020,8 +5028,12 @@ function draw(){
       else if(g===VG_FLOOR) drawHallFloor(x,y,sx,sy);
       else if(g===VG_CLIFF) drawCliff(x,y,sx,sy);
     }
-    const pt=pathTile(x,y);
-    if(pt) ctx.drawImage(sheets.vpath, pt[0],pt[1],TILE,TILE, sx,sy,TILE*ZOOM,TILE*ZOOM);
+    // Кожна клітинка малює свою ліву верхню вершину — зсунуту на пів тайла.
+    // Праву нижню намалює сусід; цикл іде з запасом за край екрана, тож на
+    // видимій частині не бракує жодної.
+    const pv=pathVertex(x,y);
+    if(pv) ctx.drawImage(sheets.vpath, pv[0],pv[1],TILE,TILE,
+                         sx-TILE*ZOOM/2, sy-TILE*ZOOM/2, TILE*ZOOM, TILE*ZOOM);
   }
   // слід корабля: короткі рисочки тим самим шрифтом, що й блиск на воді
   ctx.save();

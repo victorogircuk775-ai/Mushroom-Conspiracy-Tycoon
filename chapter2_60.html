@@ -809,7 +809,11 @@ const TILE=16;
 // Збільшення світу. На комп'ютері завжди 3. На телефоні вікно буває
 // заввишки 200 пікселів, і при 3 видно чотири клітинки — тобто нічого;
 // там воно падає до 2, і світу видно вдвічі більше.
-let ZOOM=3;
+// Скільки екранних пікселів на піксель світу. Тільки ціле: на 2.5 один
+// піксель арту став би де у два, де у три екранні — обводки попливли б, а
+// на прокрутці все замерехтіло б. Тобто вибір тут дискретний: 2 або 3.
+// Стоїть 2 — арт дрібніший і від того щільніший, і в кадр влазить більше.
+let ZOOM=2;
 
 // автотайл острова (той самий набір, що й у грі)
 const GT = {
@@ -2827,7 +2831,7 @@ function trySpawnShark(dt){
   if(Math.random()>0.45) return;
   const cx=mode==="boat"?boat.x:player.x, cy=mode==="boat"?boat.y:player.y;
   for(let t=0;t<24;t++){
-    const a=Math.random()*Math.PI*2, d=260+Math.random()*140;
+    const a=Math.random()*Math.PI*2, d=Math.max(260, viewRadius()+20)+Math.random()*140;
     const x=cx+Math.cos(a)*d, y=cy+Math.sin(a)*d;
     if(waterAt(x,y)){ sharks.push({x,y,hx:x,hy:y,vx:0,vy:0,animT:Math.random()*3,biteCd:0,fleeT:0,hp:SHARK_HP,hurtT:0,giveUp:false,fadeT:0}); return; }
   }
@@ -3106,6 +3110,11 @@ const fishing = {
 };
 // кола на воді й бризки
 const ripples=[];
+// За скільки від гравця вже нічого не видно: половина діагоналі кадру.
+// Спавнити ближче — значить показати, як звір або акула виникають з нічого;
+// раніше відстані були підібрані на око під ZOOM=3, і на меншому зумі
+// половина з них опинилася б просто в кадрі.
+function viewRadius(){ return Math.hypot(canvas.width, canvas.height)/(2*ZOOM); }
 function spawnRipple(x,y,r){ ripples.push({x,y,r0:r*0.4,r1:r,t:0,life:0.9,ring:true}); }
 function spawnSplash(x,y,r,big){
   for(let i=0;i<(big?9:4);i++){
@@ -3522,7 +3531,6 @@ function resize(){
   canvas.width=innerWidth; canvas.height=innerHeight;
   ctx.imageSmoothingEnabled=false;
   if(typeof fxResize==="function") fxResize();
-  if(touchOn) ZOOM = innerHeight < 300 ? 2 : 3;
   layoutTouch();
 }
 addEventListener("resize", resize);
@@ -6389,7 +6397,7 @@ function critterPopulate(dt){
   const kinds = vult>=2 ? ["camel","scarab","scarab","camel"]
                         : ["camel","vulture","scarab","scarab","camel","camel"];
   for(let t=0;t<16;t++){
-    const a=Math.random()*Math.PI*2, d=CRIT_KEEPOUT+Math.random()*260;
+    const a=Math.random()*Math.PI*2, d=Math.max(CRIT_KEEPOUT, viewRadius()+20)+Math.random()*260;
     const x=player.x+Math.cos(a)*d, y=player.y+Math.sin(a)*d;
     if(!critterAt(x,y)) continue;
     spawnCritter(kinds[(Math.random()*kinds.length)|0], x, y);
@@ -7754,8 +7762,9 @@ const PET_KINDS = {
     name:"MURKO", sheet:"pet_cat", pop:"pet_cat_pop", mad:"pet_cat_mad",
     frames:4, popFrames:3,
     // Кадр більший за старі 16x16, тож несу розмір тут, а не в drawPet.
-    // scale 2/3: при ZOOM=3 це рівно 2 екранні пікселі на піксель арту,
-    // тому нічого не мулиться, і кіт стає на зріст, як був попередній.
+    // scale 2/3 — це задум: кіт має бути десь на дві третини кадру. Скільки
+    // з нього вийде екранних пікселів, вирішує drawPet — він округляє до
+    // цілого, щоб піксель кота лишався квадратним за будь-якого ZOOM.
     fw:20, fh:21, scale:2/3,
     ability:"scout",
     // що каже сам, без приводу
@@ -8389,7 +8398,11 @@ function drawPet(){
   // гойдання в повітрі: у спокої глибше й повільніше, у русі — дрібніше
   const air = Math.sin(pet.bob*(pet.state==="hover"?2.1:3.4)) * (pet.state==="hover"?2.2:1.4);
   const fw=def.fw||16, fh=def.fh||16, sc=def.scale||1;
-  const dw=Math.round(fw*ZOOM*sc), dh=Math.round(fh*ZOOM*sc);
+  // Не fw*ZOOM*sc: при ZOOM=2 і sc=2/3 це 26.67 екранних пікселів на 20
+  // пікселів арту — частина з них вийшла б удвічі ширшою за решту. Беремо
+  // ціле число екранних пікселів на піксель арту, найближче до задуманого.
+  const px=Math.max(1, Math.round(ZOOM*sc));
+  const dw=fw*px, dh=fh*px;
   // ноги стоять на pet.y, а по горизонталі кадр центрується на pet.x
   const sx=Math.round((pet.x-camX)*ZOOM)-Math.round(dw/2);
   const sy=Math.round((pet.y+hop+air-camY)*ZOOM)-dh;

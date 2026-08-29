@@ -44,9 +44,7 @@ DT = PACKS + "/DesertTileset16x16/DesertTileset16x16/Tileset16x16/"
 CE = PACKS + "/Creature_Extended_Supporter_Pack/Creature Extended- Supporter Pack/"
 
 FROM_PACKS = {
-    "vwalls":     V + "walls.png",
     "vwindows":   V + "windows_doors.png",
-    "vroofs":     V + "roofs.png",
     "dg_fw":      D + "floors_walls.png",
     "dg_obj":     D + "objects.png",
     "dg_doors":   D + "Animations/doors_animated.png",

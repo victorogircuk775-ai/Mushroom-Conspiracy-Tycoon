@@ -46,7 +46,7 @@ CE = PACKS + "/Creature_Extended_Supporter_Pack/Creature Extended- Supporter Pac
 FROM_PACKS = {
     "vwindows":   V + "windows_doors.png",
     "dg_fw":      D + "floors_walls.png",
-    "dg_obj":     D + "objects.png",
+    "dg_obj":     D + "objects_no_shadows.png",
     "dg_doors":   D + "Animations/doors_animated.png",
     "dg_chests":  D + "Animations/chests_animated.png",
     "dg_traps":   D + "Animations/traps_animated.png",

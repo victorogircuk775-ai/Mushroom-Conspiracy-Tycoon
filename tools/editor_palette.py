@@ -123,10 +123,22 @@ res = []
 # walls.png з паку села не беремо: це не стіни, а конструктор — шматки, з
 # яких треба скласти будинок. У редакторі, де кладуть готові речі, з них
 # користі немає, а в палітру вони давали 390 кнопок.
-res += tiles(V + "windows_doors.png", "vwindows", "wall", "wd", "Вікно/двері")
-res += tiles(D + "floors_walls.png",  "dg_fw",    "wall", "dw", "Стіна данжеона")
+# Аркуші стін по клітинках не ріжемо: стіна в редакторі — інструмент, а не
+# набір шматків. Вікна й двері села теж не беремо — це той самий конструктор.
 # --- данжеон: увесь реквізит однією категорією ---
 res += blobs(D + "objects_no_shadows.png", "dg_obj", "dungeon", "dg", "Данжеон")
+# Анімовані аркуші: кадри лежать смужками, кожен кадр — окремий запис.
+# Редактор кладе статичну картинку, а який саме кадр — вибирає той, хто ставить.
+res += blobs(D + "Animations/chests_animated.png",  "dg_chests",  "dungeon", "dgc", "Скриня")
+res += blobs(D + "Animations/traps_animated.png",   "dg_traps",   "dungeon", "dgt", "Пастка")
+# Свічки: аркуш містить по чотири кадри вогню на кожен світильник, і так
+# двічі — помаранчевий і синій. Беремо лише перший кадр кожного: колонки 0
+# і 12. Інакше в палітру падає 288 майже однакових кнопок замість 42.
+res += [d for d in blobs(D + "Animations/candles_animated.png", "dg_candles",
+                         "dungeon", "dgk", "Свічка")
+        if d["fr"][0] // 16 in (0, 12)]
+res += blobs(D + "Animations/pipes_animated.png",   "dg_pipes",   "dungeon", "dgp", "Труба")
+res += blobs(D + "Animations/doors_animated.png",   "dg_doors",   "dungeon", "dgo", "Двері")
 # --- вулкан ---
 res += blobs(CV + "Volcano_Props/Volcano_Rocks.png",  "volc_rocks",  "volc", "vr", "Камінь")
 res += blobs(CV + "Volcano_Props/Volcano_Plants.png", "volc_plants", "volc", "vp", "Рослина")

@@ -101,10 +101,93 @@ public static class MapBuilder
     [MenuItem("Tools/Mushroom/2. Зібрати мапу…")]
     public static void Run()
     {
-        string f = EditorUtility.OpenFilePanel("Мапа", Root + "/Data/Maps", "json");
+        string f = EditorUtility.OpenFilePanel("Мапа з редактора мап", Root + "/Data/Maps", "json");
         if (string.IsNullOrEmpty(f)) return;
-        Build(JsonUtility.FromJson<MapFile>(File.ReadAllText(f)),
-              Path.GetFileNameWithoutExtension(f));
+
+        var map = ReadMap(File.ReadAllText(f));
+        if (map == null || map.w <= 0 || map.h <= 0)
+        {
+            Debug.LogError($"Не зрозумів файл {Path.GetFileName(f)}. " +
+                           "Це має бути мапа, збережена редактором мап.");
+            return;
+        }
+        Build(map, Path.GetFileNameWithoutExtension(f));
+    }
+
+    /// <summary>
+    /// Читає мапу так, як її зберігає редактор мап, — щоб файл можна було
+    /// взяти прямо із Завантажень, нічим не переганяючи.
+    ///
+    /// Речі в редакторі лежать словником: ключ «x,y», значення — назва
+    /// речі або {id, rot, flip}, якщо її повернули чи віддзеркалили.
+    /// JsonUtility словників не вміє, тому розбираємо самі (MiniJson).
+    /// Заразом розуміємо й масив — у такому вигляді речі лежать у мапах,
+    /// які зробив експорт із гри.
+    /// </summary>
+    static MapFile ReadMap(string json)
+    {
+        var d = MiniJson.AsObject(MiniJson.Parse(json));
+        if (d == null) return null;
+
+        var m = new MapFile();
+        m.w = MiniJson.AsInt(Get(d, "w"));
+        m.h = MiniJson.AsInt(Get(d, "h"));
+        m.ground = MiniJson.AsIntArray(Get(d, "ground"));
+        m.path   = MiniJson.AsIntArray(Get(d, "path"));
+        m.wall   = MiniJson.AsIntArray(Get(d, "wall"));
+        m.wallh  = MiniJson.AsIntArray(Get(d, "wallh"));
+
+        var objs = new List<MapObj>();
+        object raw = Get(d, "objects");
+
+        var asDict = MiniJson.AsObject(raw);
+        if (asDict != null)
+        {
+            foreach (var kv in asDict)
+            {
+                int comma = kv.Key.IndexOf(',');
+                if (comma <= 0) continue;
+                if (!int.TryParse(kv.Key.Substring(0, comma), out int ox)) continue;
+                if (!int.TryParse(kv.Key.Substring(comma + 1), out int oy)) continue;
+                objs.Add(ReadObj(kv.Value, ox, oy));
+            }
+        }
+        else
+        {
+            var asList = MiniJson.AsList(raw);
+            if (asList != null)
+                foreach (var item in asList)
+                {
+                    var o = MiniJson.AsObject(item);
+                    if (o == null) continue;
+                    var mo = ReadObj(Get(o, "key") ?? Get(o, "id"),
+                                     MiniJson.AsInt(Get(o, "x")), MiniJson.AsInt(Get(o, "y")));
+                    mo.rot  = MiniJson.AsInt(Get(o, "rot"),  mo.rot);
+                    mo.flip = MiniJson.AsBool(Get(o, "flip"), mo.flip);
+                    objs.Add(mo);
+                }
+        }
+
+        m.objects = objs.ToArray();
+        return m;
+    }
+
+    static object Get(Dictionary<string, object> d, string key) =>
+        d != null && d.TryGetValue(key, out var v) ? v : null;
+
+    /// Значення речі — або просто назва, або {id, rot, flip}.
+    static MapObj ReadObj(object value, int x, int y)
+    {
+        var mo = new MapObj { x = x, y = y };
+        var o = MiniJson.AsObject(value);
+        if (o != null)
+        {
+            mo.key  = MiniJson.AsString(Get(o, "id")) ?? MiniJson.AsString(Get(o, "key"));
+            mo.rot  = MiniJson.AsInt(Get(o, "rot"));
+            mo.flip = MiniJson.AsBool(Get(o, "flip"));
+        }
+        else mo.key = MiniJson.AsString(value);
+        return mo;
     }
 
     static T Load<T>(string file) =>
@@ -258,10 +341,32 @@ public static class MapBuilder
 
                 var go = new GameObject(o.key);
                 go.transform.SetParent(objRoot.transform);
-                go.transform.localPosition =
-                    new Vector3(o.x + 0.5f, -o.y - 1f - inset / TILE, 0f);
+
+                var pos = new Vector3(o.x + 0.5f, -o.y - 1f - inset / TILE, 0f);
+
+                if (o.rot != 0)
+                {
+                    // rot у редакторі — це ГРАДУСИ (90, 180, 270), не чверті
+                    // оберту. На екрані поворот за годинниковою, у Unity вісь
+                    // Z навпаки, звідси мінус.
+                    var q = Quaternion.Euler(0f, 0f, -o.rot);
+                    go.transform.localRotation = q;
+
+                    // Редактор крутить річ навколо ЦЕНТРУ, а точка опори
+                    // спрайта в нас унизу. Якщо просто повернути, річ
+                    // поїде вбік на пів своєї висоти — повернуті паркани
+                    // опинилися б на сусідній клітинці. Тому зсуваємо так,
+                    // щоб центр лишився там, де його малює редактор.
+                    float half = (def != null ? def.h : TILE) / (2f * TILE);
+                    var centre = pos + new Vector3(0f, half, 0f);
+                    pos = centre - q * new Vector3(0f, half, 0f);
+                }
+
+                // Дзеркалення в редакторі теж навколо центру, але по X точка
+                // опори вже посередині — тут зсув не потрібен.
                 if (o.flip) go.transform.localScale = new Vector3(-1f, 1f, 1f);
-                if (o.rot != 0) go.transform.localRotation = Quaternion.Euler(0, 0, -90f * o.rot);
+
+                go.transform.localPosition = pos;
 
                 var sr = go.AddComponent<SpriteRenderer>();
                 sr.sprite = sp;

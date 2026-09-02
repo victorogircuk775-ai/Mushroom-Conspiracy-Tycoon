@@ -9,14 +9,18 @@ namespace UnityEngine {
     public static float Distance(Vector2 a,Vector2 b)=>0; }
   public struct Vector3 { public float x,y,z; public Vector3(float a,float b,float c=0){x=a;y=b;z=c;}
     public static Vector3 one => new Vector3(1,1,1);
-    public static Vector3 zero => new Vector3(0,0,0); }
+    public static Vector3 zero => new Vector3(0,0,0);
+    public static Vector3 operator +(Vector3 a,Vector3 b)=>new Vector3(a.x+b.x,a.y+b.y,a.z+b.z);
+    public static Vector3 operator -(Vector3 a,Vector3 b)=>new Vector3(a.x-b.x,a.y-b.y,a.z-b.z);
+    public static Vector3 operator *(Vector3 a,float f)=>new Vector3(a.x*f,a.y*f,a.z*f); }
   public struct Vector3Int { public int x,y,z; public Vector3Int(int a,int b,int c){x=a;y=b;z=c;} }
   public struct Rect { public Rect(float a,float b,float c,float d){x=a;y=b;width=c;height=d;}
     public float x,y,width,height; }
   public struct Color { public Color(float r,float g,float b,float a){this.a=a;} public float a; }
   public struct Color32 { public Color32(byte r,byte g,byte b,byte a){}
     public static implicit operator Color(Color32 c)=>new Color(0,0,0,0); }
-  public struct Quaternion { public static Quaternion Euler(float x,float y,float z)=>default; }
+  public struct Quaternion { public static Quaternion Euler(float x,float y,float z)=>default;
+    public static Vector3 operator *(Quaternion q,Vector3 v)=>v; }
   public static class Mathf {
     public static int Clamp(int v,int a,int b)=>v;
     public static int Max(int a,int b)=>a;

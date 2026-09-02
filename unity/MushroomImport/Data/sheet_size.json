@@ -1,0 +1,242 @@
+{
+ "items": [
+  {
+   "key": "ice",
+   "value": [
+    80,
+    48
+   ]
+  },
+  {
+   "key": "iceprops",
+   "value": [
+    64,
+    72
+   ]
+  },
+  {
+   "key": "arrow_fly",
+   "value": [
+    64,
+    16
+   ]
+  },
+  {
+   "key": "pet_hearts",
+   "value": [
+    27,
+    9
+   ]
+  },
+  {
+   "key": "pet_cat",
+   "value": [
+    80,
+    21
+   ]
+  },
+  {
+   "key": "pet_cat_mad",
+   "value": [
+    80,
+    21
+   ]
+  },
+  {
+   "key": "pet_cat_pop",
+   "value": [
+    60,
+    21
+   ]
+  },
+  {
+   "key": "island",
+   "value": [
+    114,
+    56
+   ]
+  },
+  {
+   "key": "details",
+   "value": [
+    108,
+    37
+   ]
+  },
+  {
+   "key": "trees",
+   "value": [
+    74,
+    67
+   ]
+  },
+  {
+   "key": "water",
+   "value": [
+    69,
+    69
+   ]
+  },
+  {
+   "key": "water_des",
+   "value": [
+    69,
+    69
+   ]
+  },
+  {
+   "key": "desert",
+   "value": [
+    80,
+    48
+   ]
+  },
+  {
+   "key": "dprops",
+   "value": [
+    409,
+    60
+   ]
+  },
+  {
+   "key": "dvill",
+   "value": [
+    672,
+    126
+   ]
+  },
+  {
+   "key": "boat",
+   "value": [
+    256,
+    64
+   ]
+  },
+  {
+   "key": "hana",
+   "value": [
+    64,
+    496
+   ]
+  },
+  {
+   "key": "hana_combat",
+   "value": [
+    64,
+    320
+   ]
+  },
+  {
+   "key": "shark",
+   "value": [
+    256,
+    32
+   ]
+  },
+  {
+   "key": "vbuild",
+   "value": [
+    1024,
+    1024
+   ]
+  },
+  {
+   "key": "vobj",
+   "value": [
+    512,
+    512
+   ]
+  },
+  {
+   "key": "vpath",
+   "value": [
+    256,
+    256
+   ]
+  },
+  {
+   "key": "water_volc",
+   "value": [
+    69,
+    69
+   ]
+  },
+  {
+   "key": "volcano",
+   "value": [
+    80,
+    48
+   ]
+  },
+  {
+   "key": "volclava",
+   "value": [
+    80,
+    48
+   ]
+  },
+  {
+   "key": "volclavaf",
+   "value": [
+    64,
+    16
+   ]
+  },
+  {
+   "key": "vprops",
+   "value": [
+    568,
+    49
+   ]
+  },
+  {
+   "key": "vbridge",
+   "value": [
+    103,
+    18
+   ]
+  },
+  {
+   "key": "vcastle",
+   "value": [
+    91,
+    139
+   ]
+  },
+  {
+   "key": "dall",
+   "value": [
+    1024,
+    433
+   ]
+  },
+  {
+   "key": "vfloor",
+   "value": [
+    64,
+    32
+   ]
+  },
+  {
+   "key": "vwall",
+   "value": [
+    48,
+    48
+   ]
+  },
+  {
+   "key": "vfall",
+   "value": [
+    864,
+    80
+   ]
+  },
+  {
+   "key": "vbub",
+   "value": [
+    176,
+    16
+   ]
+  }
+ ]
+}

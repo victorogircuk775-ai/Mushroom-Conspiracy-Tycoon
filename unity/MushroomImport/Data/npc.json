@@ -1,0 +1,113 @@
+{
+ "items": [
+  {
+   "name": "KHALI",
+   "shop": "weapons",
+   "first": [
+    "Oh — hello! You must be the traveller.",
+    "I sell weapons. Maybe something catches your eye?"
+   ],
+   "lines": [],
+   "key": "npc_khali"
+  },
+  {
+   "name": "GRYM",
+   "lines": [
+    [
+     "vilia_ep put me here but never gave me any use ):"
+    ]
+   ],
+   "key": "npc_grym"
+  },
+  {
+   "name": "THE SWORDSMAN",
+   "key": "npc_warrior"
+  },
+  {
+   "name": "NYRO",
+   "shop": "food",
+   "first": [
+    "You came by boat? All that way? You must be starving.",
+    "Come in — the kitchen's warm and the cheese is good."
+   ],
+   "lines": [],
+   "key": "npc_nyro"
+  },
+  {
+   "name": "DUNE",
+   "shop": "desert",
+   "first": [
+    "A stranger. Out here. On foot.",
+    "Sit in the shade a moment — then look over my stall."
+   ],
+   "lines": [],
+   "key": "npc_dune"
+  },
+  {
+   "name": "SABRA",
+   "lines": [
+    [
+     "Water first, questions after. That is the rule here."
+    ],
+    [
+     "North of us the sand does not lie still.",
+     "Something under it counts the living."
+    ],
+    [
+     "If you go there, go with a full stomach."
+    ]
+   ],
+   "key": "npc_sabra"
+  },
+  {
+   "name": "ZAFIR",
+   "shop": "armour",
+   "first": [
+    "Copper. Beaten thin, beaten often.",
+    "It will not stop a wizard. It will stop a jaw."
+   ],
+   "lines": [],
+   "key": "npc_zafir"
+  },
+  {
+   "name": "LEYLA",
+   "shop": "dfood",
+   "first": [
+    "Everything here grew somewhere else.",
+    "That is why it costs what it costs."
+   ],
+   "lines": [],
+   "key": "npc_leyla"
+  },
+  {
+   "name": "KEFR",
+   "lines": [
+    [
+     "My roof leaks sand. Sand! From a clear sky."
+    ],
+    [
+     "Zafir will sell you copper. Wear all three pieces —",
+     "one alone is barely worth the weight."
+    ]
+   ],
+   "key": "npc_kefr"
+  },
+  {
+   "name": "HAMSA",
+   "lines": [
+    [
+     "I fish the north shore. Caught nothing but bones this week."
+    ],
+    [
+     "Leyla's bananas come by camel. Two months on the road.",
+     "Taste them anyway."
+    ]
+   ],
+   "key": "npc_hamsa"
+  },
+  {
+   "name": "THE OLD KING",
+   "key": "npc_pharaoh"
+  }
+ ]
+}

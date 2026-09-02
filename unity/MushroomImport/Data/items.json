@@ -1,0 +1,287 @@
+{
+ "items": [
+  {
+   "name": "Wooden Sword",
+   "stack": 1,
+   "weapon": 8,
+   "key": "wooden_sword"
+  },
+  {
+   "name": "Green Sphere",
+   "stack": 9,
+   "key": "orb_green"
+  },
+  {
+   "name": "Staff of the Green Stone",
+   "stack": 1,
+   "ranged": "orb",
+   "orb": "orb_green",
+   "dmg": 14,
+   "speed": 230,
+   "range": 1.5,
+   "key": "wood_staff2"
+  },
+  {
+   "name": "Wooden Staff",
+   "stack": 1,
+   "ranged": "orb",
+   "dmg": 10,
+   "speed": 170,
+   "range": 1.7,
+   "key": "wood_staff"
+  },
+  {
+   "name": "Wooden Bow",
+   "stack": 1,
+   "ranged": "arrow",
+   "dmg": 13,
+   "speed": 260,
+   "range": 1.1,
+   "ammo": "arrow",
+   "key": "wood_bow"
+  },
+  {
+   "name": "Bronze Sword",
+   "stack": 1,
+   "weapon": 12,
+   "key": "bronze_sword"
+  },
+  {
+   "name": "Wooden Shield",
+   "stack": 1,
+   "shield": true,
+   "key": "wood_shield"
+  },
+  {
+   "name": "Cooked Fish",
+   "stack": 99,
+   "food": 30,
+   "hp": 3,
+   "key": "cooked_fish"
+  },
+  {
+   "name": "Cooked Meat",
+   "stack": 99,
+   "food": 35,
+   "hp": 3,
+   "key": "meat"
+  },
+  {
+   "name": "Corn",
+   "stack": 99,
+   "food": 20,
+   "hp": 5,
+   "key": "corn"
+  },
+  {
+   "name": "Berry",
+   "stack": 99,
+   "food": 5,
+   "hp": 1,
+   "key": "berry"
+  },
+  {
+   "name": "Pepper",
+   "stack": 99,
+   "food": 8,
+   "hp": 1,
+   "key": "pepper"
+  },
+  {
+   "name": "Cheese",
+   "stack": 99,
+   "food": 25,
+   "hp": 7,
+   "key": "cheese"
+  },
+  {
+   "name": "Health Potion",
+   "stack": 10,
+   "potion": true,
+   "key": "health_potion"
+  },
+  {
+   "name": "Shark Guts",
+   "stack": 99,
+   "food": 6,
+   "hp": 1,
+   "key": "raw_guts"
+  },
+  {
+   "name": "Fishing Rod",
+   "stack": 1,
+   "key": "rod"
+  },
+  {
+   "name": "Green Ledger",
+   "stack": 1,
+   "book": true,
+   "note": "F — counts the metres back to the ship",
+   "key": "book_green"
+  },
+  {
+   "name": "Anchovy",
+   "stack": 99,
+   "fish": true,
+   "weight": 26,
+   "food": 8,
+   "hp": 2,
+   "key": "anchovy"
+  },
+  {
+   "name": "Goby",
+   "stack": 99,
+   "fish": true,
+   "weight": 22,
+   "food": 8,
+   "hp": 2,
+   "key": "goby"
+  },
+  {
+   "name": "Clownfish",
+   "stack": 99,
+   "fish": true,
+   "weight": 14,
+   "food": 10,
+   "hp": 2,
+   "key": "clownfish"
+  },
+  {
+   "name": "Yellow Tang",
+   "stack": 99,
+   "fish": true,
+   "weight": 11,
+   "food": 10,
+   "hp": 2,
+   "key": "yellowtang"
+  },
+  {
+   "name": "Pufferfish",
+   "stack": 99,
+   "fish": true,
+   "weight": 7,
+   "food": 6,
+   "hp": 2,
+   "key": "puffer"
+  },
+  {
+   "name": "Seahorse",
+   "stack": 99,
+   "fish": true,
+   "weight": 6,
+   "food": 6,
+   "hp": 2,
+   "key": "seahorse"
+  },
+  {
+   "name": "Tuna",
+   "stack": 99,
+   "fish": true,
+   "weight": 4,
+   "food": 20,
+   "hp": 2,
+   "key": "tuna"
+  },
+  {
+   "name": "Great White Shark",
+   "stack": 99,
+   "fish": true,
+   "weight": 1,
+   "food": 35,
+   "hp": 2,
+   "key": "big_shark"
+  },
+  {
+   "name": "Seaweed",
+   "stack": 99,
+   "fish": true,
+   "weight": 8,
+   "food": 5,
+   "hp": 2,
+   "key": "seaweed"
+  },
+  {
+   "name": "Rusty Can",
+   "stack": 99,
+   "fish": true,
+   "weight": 5,
+   "key": "can"
+  },
+  {
+   "name": "Pearl",
+   "stack": 99,
+   "fish": true,
+   "weight": 2,
+   "key": "pearl"
+  },
+  {
+   "name": "Ruby Ring",
+   "stack": 1,
+   "talisman": true,
+   "atkSpeed": 5,
+   "note": "+5 staff attack speed",
+   "key": "ring_ruby"
+  },
+  {
+   "name": "Banana",
+   "stack": 99,
+   "food": 26,
+   "hp": 3,
+   "key": "banana"
+  },
+  {
+   "name": "Violet Sphere",
+   "stack": 9,
+   "key": "orb_violet"
+  },
+  {
+   "name": "Staff of the Blue Stone",
+   "stack": 1,
+   "ranged": "orb",
+   "orb": "orb_violet",
+   "dmg": 18,
+   "speed": 250,
+   "range": 1.7,
+   "key": "wood_staff3"
+  },
+  {
+   "name": "Ember",
+   "stack": 9,
+   "key": "orb_ember"
+  },
+  {
+   "name": "Staff of the Ember",
+   "stack": 1,
+   "ranged": "orb",
+   "orb": "orb_ember",
+   "dmg": 24,
+   "speed": 270,
+   "range": 2,
+   "key": "wood_staff4"
+  },
+  {
+   "name": "Copper Helm",
+   "stack": 1,
+   "armor": "helmet",
+   "soak": 0.06,
+   "note": "-6% damage taken",
+   "key": "cu_helm"
+  },
+  {
+   "name": "Copper Plate",
+   "stack": 1,
+   "armor": "chest",
+   "soak": 0.06,
+   "note": "-6% damage taken",
+   "key": "cu_chest"
+  },
+  {
+   "name": "Copper Greaves",
+   "stack": 1,
+   "armor": "legs",
+   "soak": 0.06,
+   "note": "-6% damage taken",
+   "key": "cu_legs"
+  }
+ ]
+}

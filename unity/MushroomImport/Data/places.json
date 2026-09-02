@@ -1,0 +1,35 @@
+{
+ "items": [
+  {
+   "name": "THE VILLAGE",
+   "m": 4400,
+   "tip": "Bring gold. They sell, they do not give.",
+   "quiet": true
+  },
+  {
+   "name": "THE WIZARD'S ISLE",
+   "m": 5000,
+   "tip": "He is strong. Come with a real weapon."
+  },
+  {
+   "name": "THE ORC SHORE",
+   "m": 6000,
+   "tip": "Many of them. Keep arrows and a way out."
+  },
+  {
+   "name": "THE TOMB",
+   "m": 13000,
+   "tip": "They come in waves. Do not spend everything early."
+  },
+  {
+   "name": "THE DESERT VILLAGE",
+   "m": 15000,
+   "tip": "Hot and far from home. Coins and water."
+  },
+  {
+   "name": "THE VOLCANO PLATEAU",
+   "m": 25000,
+   "tip": "Fire down there. Armour matters more than speed."
+  }
+ ]
+}

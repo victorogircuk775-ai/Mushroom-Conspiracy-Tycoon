@@ -1,0 +1,129 @@
+{
+ "items": [
+  {
+   "key": "food",
+   "value": [
+    {
+     "id": "cheese",
+     "name": "Cheese",
+     "price": 5,
+     "kind": "food",
+     "desc": "A wedge of aged cheese. Fills you up better than corn."
+    },
+    {
+     "id": "health_potion",
+     "name": "Health Potion",
+     "price": 30,
+     "kind": "food",
+     "desc": "Full health at once, then 5 HP a second for ten seconds."
+    },
+    {
+     "id": "cooked_fish",
+     "name": "Cooked Fish",
+     "price": 8,
+     "kind": "food",
+     "desc": "Grilled and salted. Keeps you going between islands."
+    }
+   ]
+  },
+  {
+   "key": "armour",
+   "value": [
+    {
+     "id": "cu_helm",
+     "name": "Copper Helm",
+     "price": 120,
+     "kind": "armor",
+     "desc": "Head. Takes 6% off every hit that lands."
+    },
+    {
+     "id": "cu_chest",
+     "name": "Copper Plate",
+     "price": 120,
+     "kind": "armor",
+     "desc": "Chest. Takes 6% off every hit that lands."
+    },
+    {
+     "id": "cu_legs",
+     "name": "Copper Greaves",
+     "price": 120,
+     "kind": "armor",
+     "desc": "Legs. Takes 6% off every hit that lands."
+    }
+   ]
+  },
+  {
+   "key": "dfood",
+   "value": [
+    {
+     "id": "banana",
+     "name": "Banana",
+     "price": 6,
+     "kind": "food",
+     "desc": "Came two months by camel. Still better than corn."
+    },
+    {
+     "id": "health_potion",
+     "name": "Health Potion",
+     "price": 30,
+     "kind": "food",
+     "desc": "Full health at once, then 5 HP a second for ten seconds."
+    }
+   ]
+  },
+  {
+   "key": "desert",
+   "value": [
+    {
+     "id": "health_potion",
+     "name": "Health Potion",
+     "price": 26,
+     "kind": "food",
+     "desc": "Cheaper out here. The desert takes more than it gives."
+    },
+    {
+     "id": "arrow",
+     "name": "Arrows x24",
+     "price": 30,
+     "kind": "ammo",
+     "count": 24,
+     "desc": "Fletched with vulture feathers. Twenty-four of them."
+    },
+    {
+     "id": "meat",
+     "name": "Cooked Meat",
+     "price": 10,
+     "kind": "food",
+     "desc": "Camel, most likely. Do not ask, just eat."
+    }
+   ]
+  },
+  {
+   "key": "weapons",
+   "value": [
+    {
+     "id": "bronze_sword",
+     "name": "Bronze Sword",
+     "price": 50,
+     "kind": "weapon",
+     "desc": "Sharper than wood. Hits harder."
+    },
+    {
+     "id": "wood_shield",
+     "name": "Wooden Shield",
+     "price": 40,
+     "kind": "shield",
+     "desc": "Worn on the arm. Takes the edge off a bite."
+    },
+    {
+     "id": "arrow",
+     "name": "Arrows x24",
+     "price": 35,
+     "kind": "ammo",
+     "count": 24,
+     "desc": "A full quiver of twenty-four."
+    }
+   ]
+  }
+ ]
+}

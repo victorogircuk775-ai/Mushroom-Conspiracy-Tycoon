@@ -1,0 +1,80 @@
+{
+ "items": [
+  {
+   "key": "start",
+   "value": [
+    "Land is gone. Only water now.",
+    "I think I just keep going straight.\nAs far north as it takes."
+   ]
+  },
+  {
+   "key": "wizard",
+   "value": [
+    "A wall of light, right across the sea.",
+    "People said a wizard raises these.\nHe must be somewhere on this island.",
+    "Kill him, and the wall should fall."
+   ]
+  },
+  {
+   "key": "orcs",
+   "value": [
+    "Another wall. Another island.",
+    "Orcs all over it — and a big one with them.",
+    "Clear them out and the way opens."
+   ]
+  },
+  {
+   "key": "king",
+   "value": [
+    "The old king on the temple steps has been watching me.",
+    "He wants something. I should hear him out\nbefore I go any further."
+   ]
+  },
+  {
+   "key": "pyr_in",
+   "value": [
+    "The door in the temple is not a door.",
+    "It goes down. And down.\nFive halls, he said. Then his brother."
+   ]
+  },
+  {
+   "key": "pyr_out",
+   "value": [
+    "Quiet at last. He is under his own pyramid now.",
+    "I am outside again. The sun has not moved.",
+    "The old king is waiting on the temple steps.\nHe owes me a staff."
+   ]
+  },
+  {
+   "key": "tomb",
+   "value": [
+    "The sand is moving.",
+    "Five waves, by the look of it.\nMummies, and things with bows.",
+    "Live through all five. Then the last wall falls."
+   ]
+  },
+  {
+   "key": "volcano",
+   "value": [
+    "The sea boils here. The rock is black.",
+    "The whole plateau is lava — only the bridges cross it,\nand every span is held.",
+    "Horned things with tridents. Skulls that spit fire.\nNo way round. Only through."
+   ]
+  },
+  {
+   "key": "hall_in",
+   "value": [
+    "Stone floor. Stone walls. A straight run ahead.",
+    "And at the end of it — a staff, just lying there.",
+    "Nothing is ever just lying there."
+   ]
+  },
+  {
+   "key": "hall_out",
+   "value": [
+    "Both skulls are ash. The door gave way.",
+    "The staff burns warm in my hand.\nWhatever it is, it is mine now."
+   ]
+  }
+ ]
+}

@@ -1,0 +1,3218 @@
+{
+ "items": [
+  {
+   "sheet": "iceprops",
+   "fr": [
+    0,
+    0
+   ],
+   "w": 30,
+   "h": 32,
+   "solid": [
+    11,
+    5
+   ],
+   "key": "i_tree"
+  },
+  {
+   "sheet": "iceprops",
+   "fr": [
+    31,
+    0
+   ],
+   "w": 16,
+   "h": 15,
+   "solid": [
+    11,
+    5
+   ],
+   "key": "i_bush"
+  },
+  {
+   "sheet": "iceprops",
+   "fr": [
+    48,
+    0
+   ],
+   "w": 8,
+   "h": 14,
+   "solid": null,
+   "key": "i_flower"
+  },
+  {
+   "sheet": "iceprops",
+   "fr": [
+    0,
+    33
+   ],
+   "w": 58,
+   "h": 34,
+   "solid": [
+    28,
+    34
+   ],
+   "key": "i_berg"
+  },
+  {
+   "sheet": "trees",
+   "fr": [
+    36,
+    3
+   ],
+   "w": 34,
+   "h": 61,
+   "solid": [
+    12,
+    5
+   ],
+   "key": "tree_big"
+  },
+  {
+   "sheet": "trees",
+   "fr": [
+    5,
+    16
+   ],
+   "w": 22,
+   "h": 32,
+   "solid": [
+    10,
+    5
+   ],
+   "key": "tree_small"
+  },
+  {
+   "sheet": "details",
+   "fr": [
+    9,
+    13
+   ],
+   "w": 17,
+   "h": 14,
+   "solid": [
+    14,
+    6
+   ],
+   "key": "rock_big"
+  },
+  {
+   "sheet": "details",
+   "fr": [
+    88,
+    13
+   ],
+   "w": 13,
+   "h": 16,
+   "solid": [
+    11,
+    5
+   ],
+   "key": "bush"
+  },
+  {
+   "sheet": "details",
+   "fr": [
+    44,
+    6
+   ],
+   "w": 12,
+   "h": 25,
+   "solid": [
+    7,
+    4
+   ],
+   "key": "bamboo"
+  },
+  {
+   "sheet": "details",
+   "fr": [
+    73,
+    9
+   ],
+   "w": 13,
+   "h": 21,
+   "solid": [
+    7,
+    4
+   ],
+   "key": "magic"
+  },
+  {
+   "sheet": "details",
+   "fr": [
+    31,
+    10
+   ],
+   "w": 9,
+   "h": 9,
+   "solid": [
+    7,
+    4
+   ],
+   "key": "rock_1"
+  },
+  {
+   "sheet": "details",
+   "fr": [
+    29,
+    22
+   ],
+   "w": 12,
+   "h": 9,
+   "solid": [
+    8,
+    4
+   ],
+   "key": "rock_2"
+  },
+  {
+   "sheet": "details",
+   "fr": [
+    61,
+    9
+   ],
+   "w": 7,
+   "h": 9,
+   "solid": null,
+   "key": "flower_p"
+  },
+  {
+   "sheet": "details",
+   "fr": [
+    61,
+    21
+   ],
+   "w": 7,
+   "h": 9,
+   "solid": null,
+   "key": "flower_r"
+  },
+  {
+   "sheet": "vbuild",
+   "fr": [
+    17,
+    177
+   ],
+   "w": 190,
+   "h": 127,
+   "boxes": [
+    [
+     7,
+     182,
+     -2,
+     30
+    ]
+   ],
+   "key": "house_big"
+  },
+  {
+   "sheet": "vbuild",
+   "fr": [
+    17,
+    333
+   ],
+   "w": 158,
+   "h": 131,
+   "boxes": [
+    [
+     7,
+     86,
+     -2,
+     32
+    ],
+    [
+     94,
+     150,
+     42,
+     56
+    ]
+   ],
+   "key": "house_mid"
+  },
+  {
+   "sheet": "vbuild",
+   "fr": [
+    17,
+    33
+   ],
+   "w": 94,
+   "h": 127,
+   "boxes": [
+    [
+     7,
+     86,
+     -2,
+     32
+    ]
+   ],
+   "key": "house_small"
+  },
+  {
+   "sheet": "vobj",
+   "fr": [
+    259,
+    4
+   ],
+   "w": 59,
+   "h": 76,
+   "solid": [
+    13,
+    6
+   ],
+   "key": "v_tree"
+  },
+  {
+   "sheet": "vobj",
+   "fr": [
+    321,
+    131
+   ],
+   "w": 30,
+   "h": 28,
+   "solid": [
+    12,
+    5
+   ],
+   "key": "v_bush"
+  },
+  {
+   "sheet": "vobj",
+   "fr": [
+    162,
+    97
+   ],
+   "w": 28,
+   "h": 24,
+   "solid": [
+    13,
+    4
+   ],
+   "key": "v_bench"
+  },
+  {
+   "sheet": "vobj",
+   "fr": [
+    211,
+    215
+   ],
+   "w": 28,
+   "h": 18,
+   "solid": [
+    13,
+    4
+   ],
+   "key": "v_wood"
+  },
+  {
+   "sheet": "vobj",
+   "fr": [
+    0,
+    131
+   ],
+   "w": 80,
+   "h": 17,
+   "solid": [
+    34,
+    4
+   ],
+   "key": "v_flowers"
+  },
+  {
+   "sheet": "vobj",
+   "fr": [
+    81,
+    96
+   ],
+   "w": 13,
+   "h": 48,
+   "solid": [
+    4,
+    3
+   ],
+   "key": "v_lamp"
+  },
+  {
+   "sheet": "vobj",
+   "fr": [
+    37,
+    6
+   ],
+   "w": 21,
+   "h": 16,
+   "solid": [
+    9,
+    3
+   ],
+   "key": "sign_inn"
+  },
+  {
+   "sheet": "vobj",
+   "fr": [
+    69,
+    6
+   ],
+   "w": 21,
+   "h": 16,
+   "solid": [
+    9,
+    3
+   ],
+   "key": "sign_smith"
+  },
+  {
+   "sheet": "vobj",
+   "fr": [
+    165,
+    70
+   ],
+   "w": 21,
+   "h": 16,
+   "solid": [
+    9,
+    3
+   ],
+   "key": "sign_fish"
+  },
+  {
+   "sheet": "dprops",
+   "fr": [
+    1,
+    1
+   ],
+   "w": 11,
+   "h": 26,
+   "solid": [
+    5,
+    13
+   ],
+   "key": "d_cactus1"
+  },
+  {
+   "sheet": "dprops",
+   "fr": [
+    13,
+    1
+   ],
+   "w": 13,
+   "h": 26,
+   "solid": [
+    5,
+    13
+   ],
+   "key": "d_cactus2"
+  },
+  {
+   "sheet": "dprops",
+   "fr": [
+    27,
+    1
+   ],
+   "w": 17,
+   "h": 26,
+   "solid": [
+    6,
+    13
+   ],
+   "key": "d_cactus3"
+  },
+  {
+   "sheet": "dprops",
+   "fr": [
+    45,
+    1
+   ],
+   "w": 15,
+   "h": 27,
+   "solid": [
+    5,
+    13
+   ],
+   "key": "d_cactus_flo"
+  },
+  {
+   "sheet": "dprops",
+   "fr": [
+    61,
+    1
+   ],
+   "w": 17,
+   "h": 24,
+   "solid": [
+    7,
+    14
+   ],
+   "key": "d_bush_big"
+  },
+  {
+   "sheet": "dprops",
+   "fr": [
+    79,
+    1
+   ],
+   "w": 17,
+   "h": 23,
+   "solid": [
+    7,
+    14
+   ],
+   "key": "d_bush_flo"
+  },
+  {
+   "sheet": "dprops",
+   "fr": [
+    97,
+    1
+   ],
+   "w": 14,
+   "h": 15,
+   "solid": [
+    6,
+    12
+   ],
+   "key": "d_bush_sm"
+  },
+  {
+   "sheet": "dprops",
+   "fr": [
+    112,
+    1
+   ],
+   "w": 39,
+   "h": 49,
+   "solid": [
+    5,
+    13
+   ],
+   "key": "d_palm1"
+  },
+  {
+   "sheet": "dprops",
+   "fr": [
+    152,
+    1
+   ],
+   "w": 39,
+   "h": 35,
+   "solid": [
+    5,
+    13
+   ],
+   "key": "d_palm2"
+  },
+  {
+   "sheet": "dprops",
+   "fr": [
+    192,
+    1
+   ],
+   "w": 36,
+   "h": 57,
+   "solid": [
+    7,
+    13
+   ],
+   "key": "d_dead_tree"
+  },
+  {
+   "sheet": "dprops",
+   "fr": [
+    229,
+    1
+   ],
+   "w": 39,
+   "h": 58,
+   "solid": [
+    7,
+    13
+   ],
+   "key": "d_half_tree"
+  },
+  {
+   "sheet": "dprops",
+   "fr": [
+    269,
+    1
+   ],
+   "w": 11,
+   "h": 11,
+   "lowProp": true,
+   "key": "d_dry_bush1"
+  },
+  {
+   "sheet": "dprops",
+   "fr": [
+    281,
+    1
+   ],
+   "w": 13,
+   "h": 15,
+   "lowProp": true,
+   "key": "d_dry_bush2"
+  },
+  {
+   "sheet": "dprops",
+   "fr": [
+    295,
+    1
+   ],
+   "w": 11,
+   "h": 10,
+   "solid": [
+    5,
+    11
+   ],
+   "key": "d_rock1"
+  },
+  {
+   "sheet": "dprops",
+   "fr": [
+    307,
+    1
+   ],
+   "w": 10,
+   "h": 9,
+   "solid": [
+    5,
+    10
+   ],
+   "key": "d_rock2"
+  },
+  {
+   "sheet": "dprops",
+   "fr": [
+    318,
+    1
+   ],
+   "w": 20,
+   "h": 19,
+   "solid": [
+    8,
+    16
+   ],
+   "key": "d_rock_big"
+  },
+  {
+   "sheet": "dprops",
+   "fr": [
+    339,
+    1
+   ],
+   "w": 16,
+   "h": 15,
+   "solid": [
+    7,
+    14
+   ],
+   "key": "d_rock_pile"
+  },
+  {
+   "sheet": "dprops",
+   "fr": [
+    356,
+    1
+   ],
+   "w": 20,
+   "h": 19,
+   "solid": [
+    6,
+    12
+   ],
+   "key": "d_bones"
+  },
+  {
+   "sheet": "dprops",
+   "fr": [
+    377,
+    1
+   ],
+   "w": 31,
+   "h": 39,
+   "solid": [
+    9,
+    14
+   ],
+   "key": "d_skull"
+  },
+  {
+   "sheet": "dall",
+   "fr": [
+    1,
+    1
+   ],
+   "w": 115,
+   "h": 124,
+   "solid": [
+    14,
+    13
+   ],
+   "key": "dd_temple1"
+  },
+  {
+   "sheet": "dall",
+   "fr": [
+    117,
+    1
+   ],
+   "w": 160,
+   "h": 117,
+   "solid": [
+    20,
+    13
+   ],
+   "key": "dd_tempin1"
+  },
+  {
+   "sheet": "dall",
+   "fr": [
+    278,
+    1
+   ],
+   "w": 87,
+   "h": 112,
+   "solid": [
+    10,
+    13
+   ],
+   "key": "dd_house21"
+  },
+  {
+   "sheet": "dall",
+   "fr": [
+    366,
+    1
+   ],
+   "w": 87,
+   "h": 112,
+   "solid": [
+    10,
+    13
+   ],
+   "key": "dd_house22"
+  },
+  {
+   "sheet": "dall",
+   "fr": [
+    454,
+    1
+   ],
+   "w": 87,
+   "h": 112,
+   "solid": [
+    10,
+    13
+   ],
+   "key": "dd_house23"
+  },
+  {
+   "sheet": "dall",
+   "fr": [
+    542,
+    1
+   ],
+   "w": 87,
+   "h": 112,
+   "solid": [
+    10,
+    13
+   ],
+   "key": "dd_house24"
+  },
+  {
+   "sheet": "dall",
+   "fr": [
+    630,
+    1
+   ],
+   "w": 119,
+   "h": 105,
+   "solid": [
+    14,
+    13
+   ],
+   "key": "dd_house41"
+  },
+  {
+   "sheet": "dall",
+   "fr": [
+    750,
+    1
+   ],
+   "w": 119,
+   "h": 105,
+   "solid": [
+    14,
+    13
+   ],
+   "key": "dd_house42"
+  },
+  {
+   "sheet": "dall",
+   "fr": [
+    870,
+    1
+   ],
+   "w": 119,
+   "h": 105,
+   "solid": [
+    14,
+    13
+   ],
+   "key": "dd_house43"
+  },
+  {
+   "sheet": "dall",
+   "fr": [
+    1,
+    126
+   ],
+   "w": 119,
+   "h": 105,
+   "solid": [
+    14,
+    13
+   ],
+   "key": "dd_house44"
+  },
+  {
+   "sheet": "dall",
+   "fr": [
+    121,
+    126
+   ],
+   "w": 41,
+   "h": 96,
+   "lowProp": true,
+   "key": "dd_rug1"
+  },
+  {
+   "sheet": "dall",
+   "fr": [
+    163,
+    126
+   ],
+   "w": 41,
+   "h": 96,
+   "lowProp": true,
+   "key": "dd_rug2"
+  },
+  {
+   "sheet": "dall",
+   "fr": [
+    205,
+    126
+   ],
+   "w": 111,
+   "h": 96,
+   "solid": [
+    13,
+    13
+   ],
+   "key": "dd_house31"
+  },
+  {
+   "sheet": "dall",
+   "fr": [
+    317,
+    126
+   ],
+   "w": 111,
+   "h": 96,
+   "solid": [
+    13,
+    13
+   ],
+   "key": "dd_house32"
+  },
+  {
+   "sheet": "dall",
+   "fr": [
+    429,
+    126
+   ],
+   "w": 111,
+   "h": 96,
+   "solid": [
+    13,
+    13
+   ],
+   "key": "dd_house33"
+  },
+  {
+   "sheet": "dall",
+   "fr": [
+    541,
+    126
+   ],
+   "w": 111,
+   "h": 96,
+   "solid": [
+    13,
+    13
+   ],
+   "key": "dd_house34"
+  },
+  {
+   "sheet": "dall",
+   "fr": [
+    653,
+    126
+   ],
+   "w": 63,
+   "h": 74,
+   "solid": [
+    7,
+    13
+   ],
+   "key": "dd_house11"
+  },
+  {
+   "sheet": "dall",
+   "fr": [
+    717,
+    126
+   ],
+   "w": 63,
+   "h": 74,
+   "solid": [
+    7,
+    13
+   ],
+   "key": "dd_house12"
+  },
+  {
+   "sheet": "dall",
+   "fr": [
+    781,
+    126
+   ],
+   "w": 63,
+   "h": 74,
+   "solid": [
+    7,
+    13
+   ],
+   "key": "dd_house13"
+  },
+  {
+   "sheet": "dall",
+   "fr": [
+    845,
+    126
+   ],
+   "w": 63,
+   "h": 74,
+   "solid": [
+    7,
+    13
+   ],
+   "key": "dd_house14"
+  },
+  {
+   "sheet": "dall",
+   "fr": [
+    909,
+    126
+   ],
+   "w": 21,
+   "h": 66,
+   "solid": [
+    4,
+    13
+   ],
+   "key": "dd_obel1"
+  },
+  {
+   "sheet": "dall",
+   "fr": [
+    931,
+    126
+   ],
+   "w": 21,
+   "h": 66,
+   "solid": [
+    4,
+    13
+   ],
+   "key": "dd_obel2"
+  },
+  {
+   "sheet": "dall",
+   "fr": [
+    953,
+    126
+   ],
+   "w": 65,
+   "h": 59,
+   "solid": [
+    8,
+    13
+   ],
+   "key": "dd_acacia1"
+  },
+  {
+   "sheet": "dall",
+   "fr": [
+    1,
+    232
+   ],
+   "w": 39,
+   "h": 58,
+   "solid": [
+    4,
+    13
+   ],
+   "key": "dd_htree1"
+  },
+  {
+   "sheet": "dall",
+   "fr": [
+    41,
+    232
+   ],
+   "w": 36,
+   "h": 57,
+   "solid": [
+    4,
+    13
+   ],
+   "key": "dd_dtree1"
+  },
+  {
+   "sheet": "dall",
+   "fr": [
+    78,
+    232
+   ],
+   "w": 32,
+   "h": 51,
+   "solid": [
+    4,
+    13
+   ],
+   "key": "dd_pergola1"
+  },
+  {
+   "sheet": "dall",
+   "fr": [
+    111,
+    232
+   ],
+   "w": 39,
+   "h": 49,
+   "solid": [
+    4,
+    13
+   ],
+   "key": "dd_palm1"
+  },
+  {
+   "sheet": "dall",
+   "fr": [
+    151,
+    232
+   ],
+   "w": 16,
+   "h": 48,
+   "solid": [
+    4,
+    13
+   ],
+   "key": "dd_ladder1"
+  },
+  {
+   "sheet": "dall",
+   "fr": [
+    168,
+    232
+   ],
+   "w": 41,
+   "h": 47,
+   "solid": [
+    5,
+    13
+   ],
+   "key": "dd_fence3"
+  },
+  {
+   "sheet": "dall",
+   "fr": [
+    210,
+    232
+   ],
+   "w": 9,
+   "h": 46,
+   "solid": [
+    4,
+    13
+   ],
+   "key": "dd_fence1"
+  },
+  {
+   "sheet": "dall",
+   "fr": [
+    220,
+    232
+   ],
+   "w": 29,
+   "h": 43,
+   "solid": [
+    4,
+    13
+   ],
+   "key": "dd_palm_b1"
+  },
+  {
+   "sheet": "dall",
+   "fr": [
+    250,
+    232
+   ],
+   "w": 65,
+   "h": 40,
+   "solid": [
+    8,
+    13
+   ],
+   "key": "dd_acacia2"
+  },
+  {
+   "sheet": "dall",
+   "fr": [
+    316,
+    232
+   ],
+   "w": 31,
+   "h": 39,
+   "solid": [
+    10,
+    16
+   ],
+   "key": "dd_bones9"
+  },
+  {
+   "sheet": "dall",
+   "fr": [
+    348,
+    232
+   ],
+   "w": 39,
+   "h": 35,
+   "solid": [
+    13,
+    16
+   ],
+   "key": "dd_palm2"
+  },
+  {
+   "sheet": "dall",
+   "fr": [
+    388,
+    232
+   ],
+   "w": 28,
+   "h": 30,
+   "solid": [
+    9,
+    16
+   ],
+   "key": "dd_palm_b2"
+  },
+  {
+   "sheet": "dall",
+   "fr": [
+    417,
+    232
+   ],
+   "w": 25,
+   "h": 28,
+   "solid": [
+    8,
+    16
+   ],
+   "key": "dd_bones16"
+  },
+  {
+   "sheet": "dall",
+   "fr": [
+    443,
+    232
+   ],
+   "w": 11,
+   "h": 27,
+   "solid": [
+    4,
+    16
+   ],
+   "key": "dd_cactus19"
+  },
+  {
+   "sheet": "dall",
+   "fr": [
+    455,
+    232
+   ],
+   "w": 13,
+   "h": 27,
+   "solid": [
+    4,
+    16
+   ],
+   "key": "dd_cactus20"
+  },
+  {
+   "sheet": "dall",
+   "fr": [
+    469,
+    232
+   ],
+   "w": 13,
+   "h": 27,
+   "solid": [
+    4,
+    16
+   ],
+   "key": "dd_cactus21"
+  },
+  {
+   "sheet": "dall",
+   "fr": [
+    483,
+    232
+   ],
+   "w": 15,
+   "h": 27,
+   "solid": [
+    5,
+    16
+   ],
+   "key": "dd_cactus22"
+  },
+  {
+   "sheet": "dall",
+   "fr": [
+    499,
+    232
+   ],
+   "w": 16,
+   "h": 27,
+   "solid": [
+    5,
+    16
+   ],
+   "key": "dd_cactus23"
+  },
+  {
+   "sheet": "dall",
+   "fr": [
+    516,
+    232
+   ],
+   "w": 11,
+   "h": 27,
+   "solid": [
+    4,
+    16
+   ],
+   "key": "dd_cactus31"
+  },
+  {
+   "sheet": "dall",
+   "fr": [
+    528,
+    232
+   ],
+   "w": 13,
+   "h": 27,
+   "solid": [
+    4,
+    16
+   ],
+   "key": "dd_cactus32"
+  },
+  {
+   "sheet": "dall",
+   "fr": [
+    542,
+    232
+   ],
+   "w": 13,
+   "h": 27,
+   "solid": [
+    4,
+    16
+   ],
+   "key": "dd_cactus33"
+  },
+  {
+   "sheet": "dall",
+   "fr": [
+    556,
+    232
+   ],
+   "w": 15,
+   "h": 27,
+   "solid": [
+    5,
+    16
+   ],
+   "key": "dd_cactus34"
+  },
+  {
+   "sheet": "dall",
+   "fr": [
+    572,
+    232
+   ],
+   "w": 16,
+   "h": 27,
+   "solid": [
+    5,
+    16
+   ],
+   "key": "dd_cactus35"
+  },
+  {
+   "sheet": "dall",
+   "fr": [
+    589,
+    232
+   ],
+   "w": 11,
+   "h": 27,
+   "solid": [
+    4,
+    16
+   ],
+   "key": "dd_cactus45"
+  },
+  {
+   "sheet": "dall",
+   "fr": [
+    601,
+    232
+   ],
+   "w": 13,
+   "h": 27,
+   "solid": [
+    4,
+    16
+   ],
+   "key": "dd_cactus46"
+  },
+  {
+   "sheet": "dall",
+   "fr": [
+    615,
+    232
+   ],
+   "w": 13,
+   "h": 27,
+   "solid": [
+    4,
+    16
+   ],
+   "key": "dd_cactus47"
+  },
+  {
+   "sheet": "dall",
+   "fr": [
+    629,
+    232
+   ],
+   "w": 15,
+   "h": 27,
+   "solid": [
+    5,
+    16
+   ],
+   "key": "dd_cactus48"
+  },
+  {
+   "sheet": "dall",
+   "fr": [
+    645,
+    232
+   ],
+   "w": 16,
+   "h": 27,
+   "solid": [
+    5,
+    16
+   ],
+   "key": "dd_cactus49"
+  },
+  {
+   "sheet": "dall",
+   "fr": [
+    662,
+    232
+   ],
+   "w": 11,
+   "h": 26,
+   "solid": [
+    4,
+    16
+   ],
+   "key": "dd_cactus1"
+  },
+  {
+   "sheet": "dall",
+   "fr": [
+    674,
+    232
+   ],
+   "w": 13,
+   "h": 26,
+   "solid": [
+    4,
+    16
+   ],
+   "key": "dd_cactus2"
+  },
+  {
+   "sheet": "dall",
+   "fr": [
+    688,
+    232
+   ],
+   "w": 13,
+   "h": 26,
+   "solid": [
+    4,
+    16
+   ],
+   "key": "dd_cactus3"
+  },
+  {
+   "sheet": "dall",
+   "fr": [
+    702,
+    232
+   ],
+   "w": 15,
+   "h": 26,
+   "solid": [
+    5,
+    16
+   ],
+   "key": "dd_cactus4"
+  },
+  {
+   "sheet": "dall",
+   "fr": [
+    718,
+    232
+   ],
+   "w": 16,
+   "h": 26,
+   "solid": [
+    5,
+    16
+   ],
+   "key": "dd_cactus5"
+  },
+  {
+   "sheet": "dall",
+   "fr": [
+    735,
+    232
+   ],
+   "w": 13,
+   "h": 26,
+   "solid": [
+    4,
+    16
+   ],
+   "key": "dd_cactus10"
+  },
+  {
+   "sheet": "dall",
+   "fr": [
+    749,
+    232
+   ],
+   "w": 17,
+   "h": 26,
+   "solid": [
+    5,
+    16
+   ],
+   "key": "dd_cactus11"
+  },
+  {
+   "sheet": "dall",
+   "fr": [
+    767,
+    232
+   ],
+   "w": 17,
+   "h": 26,
+   "solid": [
+    5,
+    16
+   ],
+   "key": "dd_cactus12"
+  },
+  {
+   "sheet": "dall",
+   "fr": [
+    785,
+    232
+   ],
+   "w": 21,
+   "h": 26,
+   "solid": [
+    7,
+    16
+   ],
+   "key": "dd_cactus13"
+  },
+  {
+   "sheet": "dall",
+   "fr": [
+    807,
+    232
+   ],
+   "w": 19,
+   "h": 26,
+   "solid": [
+    6,
+    16
+   ],
+   "key": "dd_cactus14"
+  },
+  {
+   "sheet": "dall",
+   "fr": [
+    827,
+    232
+   ],
+   "w": 13,
+   "h": 26,
+   "solid": [
+    4,
+    16
+   ],
+   "key": "dd_cactus25"
+  },
+  {
+   "sheet": "dall",
+   "fr": [
+    841,
+    232
+   ],
+   "w": 17,
+   "h": 26,
+   "solid": [
+    5,
+    16
+   ],
+   "key": "dd_cactus26"
+  },
+  {
+   "sheet": "dall",
+   "fr": [
+    859,
+    232
+   ],
+   "w": 17,
+   "h": 26,
+   "solid": [
+    5,
+    16
+   ],
+   "key": "dd_cactus27"
+  },
+  {
+   "sheet": "dall",
+   "fr": [
+    877,
+    232
+   ],
+   "w": 21,
+   "h": 26,
+   "solid": [
+    7,
+    16
+   ],
+   "key": "dd_cactus28"
+  },
+  {
+   "sheet": "dall",
+   "fr": [
+    899,
+    232
+   ],
+   "w": 19,
+   "h": 26,
+   "solid": [
+    6,
+    16
+   ],
+   "key": "dd_cactus29"
+  },
+  {
+   "sheet": "dall",
+   "fr": [
+    919,
+    232
+   ],
+   "w": 13,
+   "h": 26,
+   "solid": [
+    4,
+    16
+   ],
+   "key": "dd_cactus38"
+  },
+  {
+   "sheet": "dall",
+   "fr": [
+    933,
+    232
+   ],
+   "w": 17,
+   "h": 26,
+   "solid": [
+    5,
+    16
+   ],
+   "key": "dd_cactus39"
+  },
+  {
+   "sheet": "dall",
+   "fr": [
+    951,
+    232
+   ],
+   "w": 17,
+   "h": 26,
+   "solid": [
+    5,
+    16
+   ],
+   "key": "dd_cactus40"
+  },
+  {
+   "sheet": "dall",
+   "fr": [
+    969,
+    232
+   ],
+   "w": 21,
+   "h": 26,
+   "solid": [
+    7,
+    16
+   ],
+   "key": "dd_cactus41"
+  },
+  {
+   "sheet": "dall",
+   "fr": [
+    991,
+    232
+   ],
+   "w": 19,
+   "h": 26,
+   "solid": [
+    6,
+    16
+   ],
+   "key": "dd_cactus42"
+  },
+  {
+   "sheet": "dall",
+   "fr": [
+    1,
+    291
+   ],
+   "w": 13,
+   "h": 26,
+   "solid": [
+    4,
+    16
+   ],
+   "key": "dd_cactus52"
+  },
+  {
+   "sheet": "dall",
+   "fr": [
+    15,
+    291
+   ],
+   "w": 17,
+   "h": 26,
+   "solid": [
+    5,
+    16
+   ],
+   "key": "dd_cactus53"
+  },
+  {
+   "sheet": "dall",
+   "fr": [
+    33,
+    291
+   ],
+   "w": 17,
+   "h": 26,
+   "solid": [
+    5,
+    16
+   ],
+   "key": "dd_cactus54"
+  },
+  {
+   "sheet": "dall",
+   "fr": [
+    51,
+    291
+   ],
+   "w": 21,
+   "h": 26,
+   "solid": [
+    7,
+    16
+   ],
+   "key": "dd_cactus55"
+  },
+  {
+   "sheet": "dall",
+   "fr": [
+    73,
+    291
+   ],
+   "w": 19,
+   "h": 26,
+   "solid": [
+    6,
+    16
+   ],
+   "key": "dd_cactus56"
+  },
+  {
+   "sheet": "dall",
+   "fr": [
+    93,
+    291
+   ],
+   "w": 15,
+   "h": 26,
+   "solid": [
+    5,
+    16
+   ],
+   "key": "dd_obels1"
+  },
+  {
+   "sheet": "dall",
+   "fr": [
+    109,
+    291
+   ],
+   "w": 15,
+   "h": 26,
+   "solid": [
+    5,
+    16
+   ],
+   "key": "dd_obels2"
+  },
+  {
+   "sheet": "dall",
+   "fr": [
+    125,
+    291
+   ],
+   "w": 20,
+   "h": 25,
+   "solid": [
+    6,
+    16
+   ],
+   "key": "dd_bones11"
+  },
+  {
+   "sheet": "dall",
+   "fr": [
+    146,
+    291
+   ],
+   "w": 17,
+   "h": 24,
+   "solid": [
+    5,
+    16
+   ],
+   "key": "dd_cactus36"
+  },
+  {
+   "sheet": "dall",
+   "fr": [
+    164,
+    291
+   ],
+   "w": 17,
+   "h": 24,
+   "solid": [
+    5,
+    16
+   ],
+   "key": "dd_cactus43"
+  },
+  {
+   "sheet": "dall",
+   "fr": [
+    182,
+    291
+   ],
+   "w": 17,
+   "h": 24,
+   "solid": [
+    5,
+    16
+   ],
+   "key": "dd_cactus50"
+  },
+  {
+   "sheet": "dall",
+   "fr": [
+    200,
+    291
+   ],
+   "w": 17,
+   "h": 23,
+   "solid": [
+    5,
+    16
+   ],
+   "key": "dd_cactus37"
+  },
+  {
+   "sheet": "dall",
+   "fr": [
+    218,
+    291
+   ],
+   "w": 17,
+   "h": 23,
+   "solid": [
+    5,
+    16
+   ],
+   "key": "dd_cactus44"
+  },
+  {
+   "sheet": "dall",
+   "fr": [
+    236,
+    291
+   ],
+   "w": 17,
+   "h": 23,
+   "solid": [
+    5,
+    16
+   ],
+   "key": "dd_cactus51"
+  },
+  {
+   "sheet": "dall",
+   "fr": [
+    254,
+    291
+   ],
+   "w": 19,
+   "h": 22,
+   "lowProp": true,
+   "key": "dd_leaves1"
+  },
+  {
+   "sheet": "dall",
+   "fr": [
+    274,
+    291
+   ],
+   "w": 19,
+   "h": 22,
+   "lowProp": true,
+   "key": "dd_leavesd1"
+  },
+  {
+   "sheet": "dall",
+   "fr": [
+    294,
+    291
+   ],
+   "w": 15,
+   "h": 21,
+   "solid": [
+    5,
+    16
+   ],
+   "key": "dd_cactus24"
+  },
+  {
+   "sheet": "dall",
+   "fr": [
+    310,
+    291
+   ],
+   "w": 14,
+   "h": 21,
+   "solid": [
+    4,
+    16
+   ],
+   "key": "dd_cactus30"
+  },
+  {
+   "sheet": "dall",
+   "fr": [
+    325,
+    291
+   ],
+   "w": 15,
+   "h": 21,
+   "solid": [
+    5,
+    16
+   ],
+   "key": "dd_bones1"
+  },
+  {
+   "sheet": "dall",
+   "fr": [
+    341,
+    291
+   ],
+   "w": 15,
+   "h": 21,
+   "solid": [
+    5,
+    16
+   ],
+   "key": "dd_bones3"
+  },
+  {
+   "sheet": "dall",
+   "fr": [
+    357,
+    291
+   ],
+   "w": 15,
+   "h": 21,
+   "solid": [
+    5,
+    16
+   ],
+   "key": "dd_bones5"
+  },
+  {
+   "sheet": "dall",
+   "fr": [
+    373,
+    291
+   ],
+   "w": 11,
+   "h": 21,
+   "solid": [
+    4,
+    16
+   ],
+   "key": "dd_bones7"
+  },
+  {
+   "sheet": "dall",
+   "fr": [
+    385,
+    291
+   ],
+   "w": 11,
+   "h": 21,
+   "solid": [
+    4,
+    16
+   ],
+   "key": "dd_bones8"
+  },
+  {
+   "sheet": "dall",
+   "fr": [
+    397,
+    291
+   ],
+   "w": 20,
+   "h": 19,
+   "solid": [
+    6,
+    16
+   ],
+   "key": "dd_rock3"
+  },
+  {
+   "sheet": "dall",
+   "fr": [
+    418,
+    291
+   ],
+   "w": 23,
+   "h": 19,
+   "solid": [
+    7,
+    16
+   ],
+   "key": "dd_rock7"
+  },
+  {
+   "sheet": "dall",
+   "fr": [
+    442,
+    291
+   ],
+   "w": 7,
+   "h": 16,
+   "lowProp": true,
+   "key": "dd_bones2"
+  },
+  {
+   "sheet": "dall",
+   "fr": [
+    450,
+    291
+   ],
+   "w": 7,
+   "h": 16,
+   "lowProp": true,
+   "key": "dd_bones4"
+  },
+  {
+   "sheet": "dall",
+   "fr": [
+    458,
+    291
+   ],
+   "w": 7,
+   "h": 16,
+   "lowProp": true,
+   "key": "dd_bones6"
+  },
+  {
+   "sheet": "dall",
+   "fr": [
+    466,
+    291
+   ],
+   "w": 7,
+   "h": 16,
+   "lowProp": true,
+   "key": "dd_bones14"
+  },
+  {
+   "sheet": "dall",
+   "fr": [
+    474,
+    291
+   ],
+   "w": 8,
+   "h": 16,
+   "lowProp": true,
+   "key": "dd_bones17"
+  },
+  {
+   "sheet": "dall",
+   "fr": [
+    483,
+    291
+   ],
+   "w": 20,
+   "h": 16,
+   "lowProp": true,
+   "key": "dd_bones19"
+  },
+  {
+   "sheet": "dall",
+   "fr": [
+    504,
+    291
+   ],
+   "w": 8,
+   "h": 16,
+   "lowProp": true,
+   "key": "dd_bones20"
+  },
+  {
+   "sheet": "dall",
+   "fr": [
+    513,
+    291
+   ],
+   "w": 8,
+   "h": 16,
+   "lowProp": true,
+   "key": "dd_bones21"
+  },
+  {
+   "sheet": "dall",
+   "fr": [
+    522,
+    291
+   ],
+   "w": 14,
+   "h": 16,
+   "lowProp": true,
+   "key": "dd_pot1"
+  },
+  {
+   "sheet": "dall",
+   "fr": [
+    537,
+    291
+   ],
+   "w": 10,
+   "h": 16,
+   "lowProp": true,
+   "key": "dd_pot4"
+  },
+  {
+   "sheet": "dall",
+   "fr": [
+    548,
+    291
+   ],
+   "w": 16,
+   "h": 16,
+   "lowProp": true,
+   "key": "dd_wsack1"
+  },
+  {
+   "sheet": "dall",
+   "fr": [
+    565,
+    291
+   ],
+   "w": 14,
+   "h": 15,
+   "lowProp": true,
+   "key": "dd_cactus7"
+  },
+  {
+   "sheet": "dall",
+   "fr": [
+    580,
+    291
+   ],
+   "w": 14,
+   "h": 15,
+   "lowProp": true,
+   "key": "dd_cactus9"
+  },
+  {
+   "sheet": "dall",
+   "fr": [
+    595,
+    291
+   ],
+   "w": 14,
+   "h": 15,
+   "lowProp": true,
+   "key": "dd_cactus16"
+  },
+  {
+   "sheet": "dall",
+   "fr": [
+    610,
+    291
+   ],
+   "w": 14,
+   "h": 15,
+   "lowProp": true,
+   "key": "dd_cactus18"
+  },
+  {
+   "sheet": "dall",
+   "fr": [
+    625,
+    291
+   ],
+   "w": 13,
+   "h": 15,
+   "lowProp": true,
+   "key": "dd_dbush2"
+  },
+  {
+   "sheet": "dall",
+   "fr": [
+    639,
+    291
+   ],
+   "w": 20,
+   "h": 15,
+   "lowProp": true,
+   "key": "dd_rock9"
+  },
+  {
+   "sheet": "dall",
+   "fr": [
+    660,
+    291
+   ],
+   "w": 16,
+   "h": 15,
+   "lowProp": true,
+   "key": "dd_rock10"
+  },
+  {
+   "sheet": "dall",
+   "fr": [
+    677,
+    291
+   ],
+   "w": 13,
+   "h": 15,
+   "lowProp": true,
+   "key": "dd_rock12"
+  },
+  {
+   "sheet": "dall",
+   "fr": [
+    691,
+    291
+   ],
+   "w": 15,
+   "h": 15,
+   "lowProp": true,
+   "key": "dd_rock13"
+  },
+  {
+   "sheet": "dall",
+   "fr": [
+    707,
+    291
+   ],
+   "w": 37,
+   "h": 15,
+   "solid": [
+    12,
+    13
+   ],
+   "key": "dd_fence2"
+  },
+  {
+   "sheet": "dall",
+   "fr": [
+    745,
+    291
+   ],
+   "w": 17,
+   "h": 14,
+   "lowProp": true,
+   "key": "dd_acacia3"
+  },
+  {
+   "sheet": "dall",
+   "fr": [
+    763,
+    291
+   ],
+   "w": 12,
+   "h": 14,
+   "lowProp": true,
+   "key": "dd_amba1"
+  },
+  {
+   "sheet": "dall",
+   "fr": [
+    776,
+    291
+   ],
+   "w": 13,
+   "h": 14,
+   "lowProp": true,
+   "key": "dd_amba3"
+  },
+  {
+   "sheet": "dall",
+   "fr": [
+    790,
+    291
+   ],
+   "w": 15,
+   "h": 14,
+   "lowProp": true,
+   "key": "dd_fern1"
+  },
+  {
+   "sheet": "dall",
+   "fr": [
+    806,
+    291
+   ],
+   "w": 15,
+   "h": 14,
+   "lowProp": true,
+   "key": "dd_fernd1"
+  },
+  {
+   "sheet": "dall",
+   "fr": [
+    822,
+    291
+   ],
+   "w": 15,
+   "h": 14,
+   "lowProp": true,
+   "key": "dd_fence4"
+  },
+  {
+   "sheet": "dall",
+   "fr": [
+    838,
+    291
+   ],
+   "w": 13,
+   "h": 14,
+   "lowProp": true,
+   "key": "dd_pot2"
+  },
+  {
+   "sheet": "dall",
+   "fr": [
+    852,
+    291
+   ],
+   "w": 12,
+   "h": 14,
+   "lowProp": true,
+   "key": "dd_pot3"
+  },
+  {
+   "sheet": "dall",
+   "fr": [
+    865,
+    291
+   ],
+   "w": 12,
+   "h": 13,
+   "lowProp": true,
+   "key": "dd_cactus6"
+  },
+  {
+   "sheet": "dall",
+   "fr": [
+    878,
+    291
+   ],
+   "w": 12,
+   "h": 13,
+   "lowProp": true,
+   "key": "dd_cactus8"
+  },
+  {
+   "sheet": "dall",
+   "fr": [
+    891,
+    291
+   ],
+   "w": 12,
+   "h": 13,
+   "lowProp": true,
+   "key": "dd_cactus15"
+  },
+  {
+   "sheet": "dall",
+   "fr": [
+    904,
+    291
+   ],
+   "w": 12,
+   "h": 13,
+   "lowProp": true,
+   "key": "dd_cactus17"
+  },
+  {
+   "sheet": "dall",
+   "fr": [
+    917,
+    291
+   ],
+   "w": 12,
+   "h": 13,
+   "lowProp": true,
+   "key": "dd_amba2"
+  },
+  {
+   "sheet": "dall",
+   "fr": [
+    930,
+    291
+   ],
+   "w": 7,
+   "h": 13,
+   "lowProp": true,
+   "key": "dd_bones15"
+  },
+  {
+   "sheet": "dall",
+   "fr": [
+    938,
+    291
+   ],
+   "w": 8,
+   "h": 13,
+   "lowProp": true,
+   "key": "dd_bones18"
+  },
+  {
+   "sheet": "dall",
+   "fr": [
+    947,
+    291
+   ],
+   "w": 8,
+   "h": 13,
+   "lowProp": true,
+   "key": "dd_bones23"
+  },
+  {
+   "sheet": "dall",
+   "fr": [
+    956,
+    291
+   ],
+   "w": 8,
+   "h": 13,
+   "lowProp": true,
+   "key": "dd_bones24"
+  },
+  {
+   "sheet": "dall",
+   "fr": [
+    965,
+    291
+   ],
+   "w": 8,
+   "h": 13,
+   "lowProp": true,
+   "key": "dd_bones25"
+  },
+  {
+   "sheet": "dall",
+   "fr": [
+    974,
+    291
+   ],
+   "w": 8,
+   "h": 13,
+   "lowProp": true,
+   "key": "dd_bones26"
+  },
+  {
+   "sheet": "dall",
+   "fr": [
+    983,
+    291
+   ],
+   "w": 13,
+   "h": 12,
+   "lowProp": true,
+   "key": "dd_rock11"
+  },
+  {
+   "sheet": "dall",
+   "fr": [
+    997,
+    291
+   ],
+   "w": 15,
+   "h": 12,
+   "lowProp": true,
+   "key": "dd_rock14"
+  },
+  {
+   "sheet": "dall",
+   "fr": [
+    1,
+    318
+   ],
+   "w": 20,
+   "h": 12,
+   "lowProp": true,
+   "key": "dd_mat1"
+  },
+  {
+   "sheet": "dall",
+   "fr": [
+    22,
+    318
+   ],
+   "w": 9,
+   "h": 11,
+   "lowProp": true,
+   "key": "dd_palm3"
+  },
+  {
+   "sheet": "dall",
+   "fr": [
+    32,
+    318
+   ],
+   "w": 11,
+   "h": 11,
+   "lowProp": true,
+   "key": "dd_dbush1"
+  },
+  {
+   "sheet": "dall",
+   "fr": [
+    44,
+    318
+   ],
+   "w": 7,
+   "h": 11,
+   "lowProp": true,
+   "key": "dd_gpot1"
+  },
+  {
+   "sheet": "dall",
+   "fr": [
+    52,
+    318
+   ],
+   "w": 13,
+   "h": 11,
+   "lowProp": true,
+   "key": "dd_gpot2"
+  },
+  {
+   "sheet": "dall",
+   "fr": [
+    66,
+    318
+   ],
+   "w": 8,
+   "h": 11,
+   "lowProp": true,
+   "key": "dd_gpot3"
+  },
+  {
+   "sheet": "dall",
+   "fr": [
+    75,
+    318
+   ],
+   "w": 9,
+   "h": 10,
+   "lowProp": true,
+   "key": "dd_palm_b3"
+  },
+  {
+   "sheet": "dall",
+   "fr": [
+    85,
+    318
+   ],
+   "w": 11,
+   "h": 10,
+   "lowProp": true,
+   "key": "dd_rock1"
+  },
+  {
+   "sheet": "dall",
+   "fr": [
+    97,
+    318
+   ],
+   "w": 9,
+   "h": 10,
+   "lowProp": true,
+   "key": "dd_rock4"
+  },
+  {
+   "sheet": "dall",
+   "fr": [
+    107,
+    318
+   ],
+   "w": 13,
+   "h": 10,
+   "lowProp": true,
+   "key": "dd_rock5"
+  },
+  {
+   "sheet": "dall",
+   "fr": [
+    121,
+    318
+   ],
+   "w": 11,
+   "h": 10,
+   "lowProp": true,
+   "key": "dd_rock8"
+  },
+  {
+   "sheet": "dall",
+   "fr": [
+    133,
+    318
+   ],
+   "w": 6,
+   "h": 10,
+   "lowProp": true,
+   "key": "dd_bones10"
+  },
+  {
+   "sheet": "dall",
+   "fr": [
+    140,
+    318
+   ],
+   "w": 6,
+   "h": 10,
+   "lowProp": true,
+   "key": "dd_bones12"
+  },
+  {
+   "sheet": "dall",
+   "fr": [
+    147,
+    318
+   ],
+   "w": 6,
+   "h": 10,
+   "lowProp": true,
+   "key": "dd_bones13"
+  },
+  {
+   "sheet": "dall",
+   "fr": [
+    154,
+    318
+   ],
+   "w": 6,
+   "h": 10,
+   "lowProp": true,
+   "key": "dd_bones22"
+  },
+  {
+   "sheet": "dall",
+   "fr": [
+    161,
+    318
+   ],
+   "w": 6,
+   "h": 10,
+   "lowProp": true,
+   "key": "dd_bones27"
+  },
+  {
+   "sheet": "dall",
+   "fr": [
+    168,
+    318
+   ],
+   "w": 6,
+   "h": 10,
+   "lowProp": true,
+   "key": "dd_bones28"
+  },
+  {
+   "sheet": "dall",
+   "fr": [
+    175,
+    318
+   ],
+   "w": 6,
+   "h": 10,
+   "lowProp": true,
+   "key": "dd_bones29"
+  },
+  {
+   "sheet": "dall",
+   "fr": [
+    182,
+    318
+   ],
+   "w": 10,
+   "h": 9,
+   "lowProp": true,
+   "key": "dd_rock2"
+  },
+  {
+   "sheet": "dall",
+   "fr": [
+    193,
+    318
+   ],
+   "w": 12,
+   "h": 9,
+   "lowProp": true,
+   "key": "dd_rock6"
+  },
+  {
+   "sheet": "dall",
+   "fr": [
+    206,
+    318
+   ],
+   "w": 11,
+   "h": 9,
+   "lowProp": true,
+   "key": "dd_pot5"
+  },
+  {
+   "sheet": "dall",
+   "fr": [
+    218,
+    318
+   ],
+   "w": 4,
+   "h": 4,
+   "lowProp": true,
+   "key": "dd_grass1"
+  },
+  {
+   "sheet": "dall",
+   "fr": [
+    223,
+    318
+   ],
+   "w": 5,
+   "h": 4,
+   "lowProp": true,
+   "key": "dd_grass2"
+  },
+  {
+   "sheet": "dall",
+   "fr": [
+    229,
+    318
+   ],
+   "w": 4,
+   "h": 4,
+   "lowProp": true,
+   "key": "dd_grass3"
+  },
+  {
+   "sheet": "dall",
+   "fr": [
+    234,
+    318
+   ],
+   "w": 5,
+   "h": 4,
+   "lowProp": true,
+   "key": "dd_grass4"
+  },
+  {
+   "sheet": "dall",
+   "fr": [
+    1,
+    331
+   ],
+   "w": 16,
+   "h": 16,
+   "solid": [
+    6,
+    12
+   ],
+   "anim": [
+    6,
+    8
+   ],
+   "key": "dd_campfire"
+  },
+  {
+   "sheet": "dall",
+   "fr": [
+    1,
+    348
+   ],
+   "w": 16,
+   "h": 16,
+   "solid": [
+    7,
+    10
+   ],
+   "anim": [
+    7,
+    8
+   ],
+   "key": "dd_firepit"
+  },
+  {
+   "sheet": "dall",
+   "fr": [
+    1,
+    365
+   ],
+   "w": 16,
+   "h": 16,
+   "lowProp": true,
+   "anim": [
+    36,
+    12
+   ],
+   "key": "dd_flies"
+  },
+  {
+   "sheet": "dall",
+   "fr": [
+    1,
+    382
+   ],
+   "w": 16,
+   "h": 16,
+   "lowProp": true,
+   "anim": [
+    8,
+    6
+   ],
+   "key": "dd_agrass1"
+  },
+  {
+   "sheet": "dall",
+   "fr": [
+    1,
+    399
+   ],
+   "w": 16,
+   "h": 16,
+   "lowProp": true,
+   "anim": [
+    8,
+    6
+   ],
+   "key": "dd_agrass2"
+  },
+  {
+   "sheet": "dall",
+   "fr": [
+    1,
+    416
+   ],
+   "w": 16,
+   "h": 16,
+   "lowProp": true,
+   "anim": [
+    8,
+    6
+   ],
+   "key": "dd_agrass3"
+  },
+  {
+   "sheet": "vprops",
+   "fr": [
+    1,
+    1
+   ],
+   "w": 13,
+   "h": 16,
+   "solid": [
+    5,
+    12
+   ],
+   "key": "v_spike1"
+  },
+  {
+   "sheet": "vprops",
+   "fr": [
+    15,
+    1
+   ],
+   "w": 8,
+   "h": 16,
+   "solid": [
+    5,
+    12
+   ],
+   "key": "v_spike2"
+  },
+  {
+   "sheet": "vprops",
+   "fr": [
+    24,
+    1
+   ],
+   "w": 10,
+   "h": 12,
+   "solid": [
+    5,
+    12
+   ],
+   "key": "v_spike3"
+  },
+  {
+   "sheet": "vprops",
+   "fr": [
+    35,
+    1
+   ],
+   "w": 14,
+   "h": 16,
+   "solid": [
+    5,
+    12
+   ],
+   "key": "v_spike_hot"
+  },
+  {
+   "sheet": "vprops",
+   "fr": [
+    50,
+    1
+   ],
+   "w": 32,
+   "h": 30,
+   "solid": [
+    9,
+    15
+   ],
+   "key": "v_crystals"
+  },
+  {
+   "sheet": "vprops",
+   "fr": [
+    83,
+    1
+   ],
+   "w": 47,
+   "h": 32,
+   "solid": [
+    12,
+    16
+   ],
+   "key": "v_crys_hot"
+  },
+  {
+   "sheet": "vprops",
+   "fr": [
+    131,
+    1
+   ],
+   "w": 32,
+   "h": 30,
+   "solid": [
+    10,
+    15
+   ],
+   "key": "v_boulder"
+  },
+  {
+   "sheet": "vprops",
+   "fr": [
+    164,
+    1
+   ],
+   "w": 21,
+   "h": 18,
+   "solid": [
+    10,
+    14
+   ],
+   "key": "v_vent"
+  },
+  {
+   "sheet": "vprops",
+   "fr": [
+    186,
+    1
+   ],
+   "w": 21,
+   "h": 18,
+   "solid": [
+    10,
+    14
+   ],
+   "key": "v_vent_hot"
+  },
+  {
+   "sheet": "vprops",
+   "fr": [
+    208,
+    1
+   ],
+   "w": 24,
+   "h": 37,
+   "solid": [
+    5,
+    12
+   ],
+   "key": "v_tree_fire"
+  },
+  {
+   "sheet": "vprops",
+   "fr": [
+    233,
+    1
+   ],
+   "w": 36,
+   "h": 47,
+   "solid": [
+    6,
+    12
+   ],
+   "key": "v_tree_big"
+  },
+  {
+   "sheet": "vprops",
+   "fr": [
+    270,
+    1
+   ],
+   "w": 15,
+   "h": 14,
+   "lowProp": true,
+   "key": "v_bush_org"
+  },
+  {
+   "sheet": "vprops",
+   "fr": [
+    286,
+    1
+   ],
+   "w": 15,
+   "h": 14,
+   "lowProp": true,
+   "key": "v_bush_blue"
+  },
+  {
+   "sheet": "vprops",
+   "fr": [
+    302,
+    1
+   ],
+   "w": 15,
+   "h": 14,
+   "lowProp": true,
+   "key": "v_bush_pink"
+  },
+  {
+   "sheet": "vprops",
+   "fr": [
+    318,
+    1
+   ],
+   "w": 9,
+   "h": 11,
+   "lowProp": true,
+   "key": "v_sprout"
+  },
+  {
+   "sheet": "vprops",
+   "fr": [
+    328,
+    1
+   ],
+   "w": 37,
+   "h": 15,
+   "solid": [
+    37,
+    14
+   ],
+   "key": "v_fence_h"
+  },
+  {
+   "sheet": "vprops",
+   "fr": [
+    366,
+    1
+   ],
+   "w": 9,
+   "h": 46,
+   "solid": [
+    9,
+    44
+   ],
+   "key": "v_fence_v"
+  },
+  {
+   "sheet": "vprops",
+   "fr": [
+    376,
+    1
+   ],
+   "w": 15,
+   "h": 14,
+   "solid": [
+    15,
+    13
+   ],
+   "key": "v_fence_end"
+  },
+  {
+   "sheet": "vprops",
+   "fr": [
+    392,
+    1
+   ],
+   "w": 39,
+   "h": 15,
+   "solid": [
+    39,
+    14
+   ],
+   "key": "v_rail_h"
+  },
+  {
+   "sheet": "vprops",
+   "fr": [
+    432,
+    1
+   ],
+   "w": 7,
+   "h": 47,
+   "solid": [
+    7,
+    45
+   ],
+   "key": "v_rail_v"
+  },
+  {
+   "sheet": "vprops",
+   "fr": [
+    440,
+    1
+   ],
+   "w": 7,
+   "h": 15,
+   "solid": [
+    7,
+    14
+   ],
+   "key": "v_rail_end"
+  },
+  {
+   "sheet": "vprops",
+   "fr": [
+    448,
+    1
+   ],
+   "w": 37,
+   "h": 15,
+   "solid": [
+    37,
+    14
+   ],
+   "key": "v_fence_h2"
+  },
+  {
+   "sheet": "vprops",
+   "fr": [
+    486,
+    1
+   ],
+   "w": 9,
+   "h": 46,
+   "solid": [
+    9,
+    44
+   ],
+   "key": "v_fence_v2"
+  },
+  {
+   "sheet": "vprops",
+   "fr": [
+    496,
+    1
+   ],
+   "w": 15,
+   "h": 14,
+   "solid": [
+    15,
+    13
+   ],
+   "key": "v_fence_end2"
+  },
+  {
+   "sheet": "vprops",
+   "fr": [
+    512,
+    1
+   ],
+   "w": 39,
+   "h": 15,
+   "solid": [
+    39,
+    14
+   ],
+   "key": "v_rail_h2"
+  },
+  {
+   "sheet": "vprops",
+   "fr": [
+    552,
+    1
+   ],
+   "w": 7,
+   "h": 47,
+   "solid": [
+    7,
+    45
+   ],
+   "key": "v_rail_v2"
+  },
+  {
+   "sheet": "vprops",
+   "fr": [
+    560,
+    1
+   ],
+   "w": 7,
+   "h": 15,
+   "solid": [
+    7,
+    14
+   ],
+   "key": "v_rail_end2"
+  },
+  {
+   "sheet": "vfall",
+   "fr": [
+    0,
+    0
+   ],
+   "w": 48,
+   "h": 80,
+   "anim": [
+    18,
+    9
+   ],
+   "solid": [
+    46,
+    74
+   ],
+   "key": "v_lavafall"
+  },
+  {
+   "sheet": "vbub",
+   "fr": [
+    0,
+    0
+   ],
+   "w": 16,
+   "h": 16,
+   "anim": [
+    11,
+    7
+   ],
+   "lowProp": true,
+   "key": "v_lava_bub"
+  },
+  {
+   "sheet": "vcastle",
+   "fr": [
+    0,
+    0
+   ],
+   "w": 91,
+   "h": 139,
+   "solid": [
+    30,
+    120
+   ],
+   "key": "v_castle"
+  }
+ ]
+}

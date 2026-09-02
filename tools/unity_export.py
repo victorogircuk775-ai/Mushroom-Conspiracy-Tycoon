@@ -102,6 +102,35 @@ def convert_map(src, dst):
 GENERATED = ("Art", "Data", "Fonts", "Audio", "Tiles")
 
 
+# ── герой і човен ───────────────────────────────────────────────────────
+# Аркуш Хани — 4 колонки по 16 px; рядки: 0 право, 1 ліво, 2 вниз, 3 вгору
+# (спокій), 4..7 те саме в ходьбі, 8..11 удар. Ряд 0 — це вигляд ЗБОКУ,
+# анфас лежить у ряду 2, тому «спокій вниз» — саме (0, 2).
+#
+# Точка опори. Гра малює кадр у (x-8, y-15), тобто вузол персонажа сидить
+# у пікселі (8, 15) від лівого верхнього кута. У Unity точка рахується від
+# НИЗУ й у частках: (8/16, (16-15)/16) = (0.5, 0.0625). Човен малюється від
+# центра, тож у нього (0.5, 0.5).
+CHAR_ROWS = 12
+CHAR_PIVOT = [0.5, 1.0 / 16.0]
+BOAT_FRAME = 64
+
+
+def actor_sprites():
+    out = []
+    for row in range(CHAR_ROWS):
+        for col in range(4):
+            out.append({"sheet": "hana", "name": "hana_%d_%d" % (row, col),
+                        "x": col * 16, "y": row * 16, "w": 16, "h": 16,
+                        "pivot": CHAR_PIVOT, "folder": "Sheets"})
+    for i in range(4):                       # up, right, down, left
+        out.append({"sheet": "boat", "name": "boat_%d" % i,
+                    "x": i * BOAT_FRAME, "y": 0,
+                    "w": BOAT_FRAME, "h": BOAT_FRAME,
+                    "pivot": [0.5, 0.5], "folder": "Sheets"})
+    return out
+
+
 def wipe():
     for d in GENERATED:
         p = os.path.join(ROOT, d)
@@ -150,6 +179,7 @@ def export(dump):
                         "pivot": [0.5, 0.0], "folder": "Sheets"})
 
     sprites += terrain_sprites()
+    sprites += actor_sprites()
 
     data = dict(dump["data"])
     data["SPRITES"] = sprites

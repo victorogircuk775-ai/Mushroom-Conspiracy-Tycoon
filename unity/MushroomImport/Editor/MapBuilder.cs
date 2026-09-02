@@ -53,7 +53,8 @@ public static class MapBuilder
     [System.Serializable] class PathDef { public int index; public string name, sheet; public bool solid; }
     [System.Serializable] class WallDef { public int index; public string name, sheet; }
     [System.Serializable] class GroundDef { public int index; public string name, sheet, water; }
-    [System.Serializable] class ObjDef  { public string key, sheet, name; public int w, h; }
+    [System.Serializable] class ObjDef  { public string key, sheet, name; public int w, h;
+                                      public int[] solid; public bool mask, noHit; }
 
     [System.Serializable] class PathList   { public PathDef[]   items; }
     [System.Serializable] class WallList   { public WallDef[]   items; }
@@ -273,6 +274,17 @@ public static class MapBuilder
         foreach (var l in pathLayer.Values) l.Flush();
         foreach (var l in wallLayer.Values) l.Flush();
 
+        // ── те, з чим герой стикається ───────────────────────────────────
+        var data = root.AddComponent<MapData>();
+        data.width  = m.w;
+        data.height = m.h;
+        data.ground = m.ground;
+        BakeCollision(m, objDef, data);
+
+        var spawn = SpawnPoint(c, m);
+        bool hasBoat = BoatPoint(c, data, m, spawn, out var boat);
+        SpawnTraveller(root, data, spawn, boat, hasBoat);
+
         Selection.activeGameObject = root;
         Debug.Log($"Мапа «{mapName}» {m.w}x{m.h}: земля {nGround}, вода {nWater}, " +
                   $"підлога {nFloor}, стежка {nPath}, верх стін {nWallTop}, " +
@@ -333,6 +345,180 @@ public static class MapBuilder
             if (lands.TryGetValue(gv(x + i, y + j), out var k) && k.water != "water")
                 return k.water;
         return "water";
+    }
+
+
+    // ── зіткнення ────────────────────────────────────────────────────────
+    /// <summary>
+    /// Запікає в мапу те, з чим герой стикається.
+    ///
+    /// Дві різні речі, і обидві з гри. Дерево чи бочку описує коробка
+    /// solid біля основи. Будинок коробкою не опишеш — або пускало б крізь
+    /// ґанок, або впиралося б у порожнє небо над дахом; тому для будівель
+    /// беремо сам малюнок і питаємо його альфа-канал попіксельно.
+    ///
+    /// PNG читаємо з диска й розпаковуємо у тимчасову текстуру, а не
+    /// вмикаємо Read/Write на ассеті: інакше кожна картинка гри назавжди
+    /// займала б удвічі більше пам'яті заради разової операції.
+    /// </summary>
+    static void BakeCollision(MapFile m, Dictionary<string, ObjDef> objDef, MapData data)
+    {
+        var defs   = new List<MapData.MaskDef>();
+        var byKey  = new Dictionary<string, int>();
+
+        if (m.objects == null) return;
+        foreach (var o in m.objects)
+        {
+            if (string.IsNullOrEmpty(o.key)) continue;
+            if (!objDef.TryGetValue(o.key, out var def) || def.noHit) continue;
+
+            float cx = (o.x + 0.5f) * TILE;      // центр по X
+            float by = (o.y + 1f)   * TILE;      // низ, там де річ стоїть
+
+            if (def.mask)
+            {
+                if (!byKey.TryGetValue(o.key, out int idx))
+                {
+                    idx = MakeMask(o.key, def, defs);
+                    byKey[o.key] = idx;
+                }
+                if (idx >= 0)
+                {
+                    data.maskUses.Add(new MapData.MaskUse { def = idx, cx = cx, by = by });
+                    continue;
+                }
+            }
+
+            if (def.solid != null && def.solid.Length == 2)
+                data.solids.Add(new MapData.SolidBox
+                { cx = cx, by = by, sw = def.solid[0], sh = def.solid[1] });
+        }
+        data.maskDefs = defs.ToArray();
+    }
+
+    static int MakeMask(string key, ObjDef def, List<MapData.MaskDef> defs)
+    {
+        if (!_sprites.TryGetValue(key, out var sp)) return -1;
+
+        string path = AssetDatabase.GetAssetPath(sp);
+        if (string.IsNullOrEmpty(path)) return -1;
+
+        var tex = new Texture2D(2, 2, TextureFormat.RGBA32, false);
+        if (!tex.LoadImage(File.ReadAllBytes(path))) { Object.DestroyImmediate(tex); return -1; }
+
+        var r = sp.textureRect;
+        int w = Mathf.RoundToInt(r.width), h = Mathf.RoundToInt(r.height);
+        int x0 = Mathf.RoundToInt(r.x),    y0 = Mathf.RoundToInt(r.y);
+
+        var bits = new byte[(w * h + 7) / 8];
+        var px = tex.GetPixels(x0, y0, w, h);
+        for (int j = 0; j < h; j++)
+        for (int i = 0; i < w; i++)
+        {
+            // у текстурі рядки знизу вгору, у масці — згори вниз, як у грі
+            if (px[(h - 1 - j) * w + i].a <= 0.5f) continue;
+            int bit = j * w + i;
+            bits[bit >> 3] |= (byte)(1 << (bit & 7));
+        }
+        Object.DestroyImmediate(tex);
+
+        defs.Add(new MapData.MaskDef { w = w, h = h, bits = bits });
+        return defs.Count - 1;
+    }
+
+    // ── де почати ────────────────────────────────────────────────────────
+    /// Найближча до середини клітинка, на якій можна стояти.
+    static Vector2 SpawnPoint(Cells c, MapFile m)
+    {
+        int cx = m.w / 2, cy = m.h / 2;
+        for (int r = 0; r < Mathf.Max(m.w, m.h); r++)
+        for (int j = -r; j <= r; j++)
+        for (int i = -r; i <= r; i++)
+        {
+            if (Mathf.Abs(i) != r && Mathf.Abs(j) != r) continue;   // тільки обід
+            int x = cx + i, y = cy + j;
+            if (c.IsLand(x, y) && c.IsLand(x - 1, y) && c.IsLand(x + 1, y) &&
+                c.IsLand(x, y - 1) && c.IsLand(x, y + 1))
+                return new Vector2((x + 0.5f) * TILE, (y + 1f) * TILE - 1f);
+        }
+        return new Vector2(cx * TILE, cy * TILE);
+    }
+
+    /// <summary>
+    /// Де поставити човен.
+    ///
+    /// Просто «найближча вода» не годиться: човен довгий — 17 пікселів
+    /// уздовж курсу, — і біля самого берега його коробка одразу впирається
+    /// в сушу. Тоді він стоїть намертво і здається зламаним. Тому шукаємо
+    /// воду, де він справді поміститься, причому в обох поворотах: інакше
+    /// відпливти можна було б лише в один бік.
+    ///
+    /// Якщо відкритої води на мапі немає (данжеон), човна не буде зовсім.
+    /// </summary>
+    static bool BoatPoint(Cells c, MapData data, MapFile m, Vector2 spawn, out Vector2 spot)
+    {
+        int sx = Mathf.FloorToInt(spawn.x / TILE), sy = Mathf.FloorToInt(spawn.y / TILE);
+        for (int r = 1; r < Mathf.Max(m.w, m.h); r++)
+        for (int j = -r; j <= r; j++)
+        for (int i = -r; i <= r; i++)
+        {
+            if (Mathf.Abs(i) != r && Mathf.Abs(j) != r) continue;
+            int x = sx + i, y = sy + j;
+            if (x < 0 || y < 0 || x >= m.w || y >= m.h) continue;
+            if (c.IsLand(x, y)) continue;
+
+            float px = (x + 0.5f) * TILE, py = (y + 0.5f) * TILE;
+            if (data.BoatBlocked(px, py, true) || data.BoatBlocked(px, py, false)) continue;
+            spot = new Vector2(px, py);
+            return true;
+        }
+        spot = spawn;
+        return false;
+    }
+
+    static void SpawnTraveller(GameObject root, MapData data, Vector2 spawn,
+                               Vector2 boat, bool hasBoat)
+    {
+        var go = new GameObject("Traveller");
+        go.transform.SetParent(root.transform);
+
+        var body = new GameObject("Body").AddComponent<SpriteRenderer>();
+        body.transform.SetParent(go.transform);
+        SpriteRenderer boatGo = null;
+        if (hasBoat)
+        {
+            boatGo = new GameObject("Boat").AddComponent<SpriteRenderer>();
+            boatGo.transform.SetParent(go.transform);
+        }
+
+        var t = go.AddComponent<Traveller>();
+        t.map = data;
+        t.bodyRenderer = body;
+        t.boatRenderer = boatGo;
+        t.px = spawn.x; t.py = spawn.y;
+        t.bx = boat.x;  t.by = boat.y;
+
+        // 12 рядів по 4 кадри: 0..3 спокій, 4..7 хода, 8..11 удар
+        t.charFrames = new Sprite[48];
+        for (int row = 0; row < 12; row++)
+        for (int col = 0; col < 4; col++)
+            _sprites.TryGetValue($"hana_{row}_{col}", out t.charFrames[row * 4 + col]);
+
+        if (hasBoat)
+        {
+            t.boatFrames = new Sprite[4];
+            for (int i = 0; i < 4; i++) _sprites.TryGetValue($"boat_{i}", out t.boatFrames[i]);
+        }
+
+        var cam = Camera.main;
+        if (cam != null)
+        {
+            var f = cam.GetComponent<PixelFollowCamera>() ?? cam.gameObject.AddComponent<PixelFollowCamera>();
+            f.target = go.transform;
+            f.pixelsPerUnit = PPU;
+            var p = MapData.ToWorld(spawn.x, spawn.y);
+            cam.transform.position = new Vector3(p.x, p.y, cam.transform.position.z);
+        }
     }
 
     // ── допоміжне ────────────────────────────────────────────────────────

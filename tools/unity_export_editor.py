@@ -66,6 +66,13 @@ def run(dump):
     sprites = load("sprites.json")["items"]
     known = {s["name"] for s in sprites}
 
+    # Коробки зіткнень (solid) є тільки в ігровій таблиці: у редакторі вони
+    # ні до чого, там нічим не ходять. Тому перед тим, як перезаписати
+    # objects.json списком редактора, запам'ятовуємо їх і повертаємо назад —
+    # інакше в Unity можна було б проходити крізь дерева й будинки.
+    game_solid = {o["key"]: o["solid"] for o in load("objects.json")["items"]
+                  if o.get("solid")}
+
     # ── предмети редактора: їх 695 проти 244 ігрових ────────────────────
     # Селяни й моби не мають sheet: вони беруть кадр зі свого аркуша.
     # Аркуш 4 колонки по 16 px; ряд 0 — вигляд ЗБОКУ, анфас лежить у ряду 2,
@@ -78,6 +85,7 @@ def run(dump):
             who = o.get("npc") or o.get("mob")
             folder = "Npc" if o.get("npc") else "Mobs"
             d = dict(o); d["key"] = key; d["sheet"] = who
+            if key in game_solid: d["solid"] = game_solid[key]
             objs.append(d)
             if key not in known:
                 sprites.append(rect(who, key, NPC_IDLE[0], NPC_IDLE[1],
@@ -91,6 +99,7 @@ def run(dump):
             continue
         d = dict(o); d["key"] = key; d["fr"] = list(fr)
         d.pop("frames", None)
+        if key in game_solid: d["solid"] = game_solid[key]
         objs.append(d)
         if key not in known:
             sprites.append(rect(o["sheet"], key, fr[0], fr[1],

@@ -198,7 +198,9 @@ def export(dump):
     dump_items(os.path.join(dd, "sprites.json"), data["SPRITES"])
     dump_items(os.path.join(dd, "places.json"), data["PLACES"])
 
-    for m in ("village", "dungeon", "village_mockup"):
+    # village_mockup сюди не кладемо: це моя чернетка, зчитана зі скріншота,
+    # і поруч зі справжнім селом вона тільки збиває з пантелику.
+    for m in ("village", "dungeon"):
         src = "maps/%s.json" % m
         if os.path.exists(src):
             convert_map(src, os.path.join(dd, "Maps", m + ".json"))

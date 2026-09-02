@@ -101,6 +101,16 @@ def run(dump):
         d.pop("frames", None)
         if key in game_solid: d["solid"] = game_solid[key]
         objs.append(d)
+
+        # Бічний вигляд: паркани й лавки мають окремий спрайт для повороту
+        # на 90°, а не крутяться. Крутити їх не можна — паркан, повернутий
+        # як картинка, стає лежачим парканом, а не парканом, що йде вглиб.
+        v = o.get("vert")
+        if v and len(v) == 4:
+            n = key + "__v"
+            if n not in known:
+                sprites.append(rect(o["sheet"], n, v[0], v[1], v[2], v[3], (0.5, 0.0)))
+                known.add(n)
         if key not in known:
             sprites.append(rect(o["sheet"], key, fr[0], fr[1],
                                 o["w"], o["h"], (0.5, 0.0)))

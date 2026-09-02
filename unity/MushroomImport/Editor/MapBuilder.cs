@@ -54,7 +54,8 @@ public static class MapBuilder
     [System.Serializable] class WallDef { public int index; public string name, sheet; }
     [System.Serializable] class GroundDef { public int index; public string name, sheet, water; }
     [System.Serializable] class ObjDef  { public string key, sheet, name; public int w, h;
-                                      public int[] solid; public bool mask, noHit; }
+                                      public int[] solid; public bool mask, noHit;
+                                      public int[] vert; public int vrep; }
 
     [System.Serializable] class PathList   { public PathDef[]   items; }
     [System.Serializable] class WallList   { public WallDef[]   items; }
@@ -338,6 +339,34 @@ public static class MapBuilder
 
                 objDef.TryGetValue(o.key, out var def);
                 float inset = WallInset(c.Wall(o.x, o.y), c.WallH(o.x, o.y), def != null ? def.h : 0);
+
+                // Бічний вигляд. Паркан, повернутий як картинка, стає
+                // ЛЕЖАЧИМ парканом, а не парканом, що йде вглиб. Тому для
+                // повороту на 90° у паку є окремий спрайт, і його треба
+                // взяти, а не крутити горизонтальний. Прогін короткий —
+                // 16 px, тобто одна клітинка, — тож повторюємо його vrep
+                // разів, щоб укрити ті самі дві клітинки, що й лежачий.
+                bool side = (o.rot == 90 || o.rot == 270)
+                            && def != null && def.vert != null && def.vert.Length == 4
+                            && _sprites.TryGetValue(o.key + "__v", out var vsp);
+                if (side)
+                {
+                    _sprites.TryGetValue(o.key + "__v", out sp);
+                    int rep = Mathf.Max(1, def.vrep);
+                    float step = def.vert[3] / (float)TILE;
+                    for (int k = 0; k < rep; k++)
+                    {
+                        var vgo = new GameObject(o.key);
+                        vgo.transform.SetParent(objRoot.transform);
+                        vgo.transform.localPosition = new Vector3(
+                            o.x + 0.5f, -o.y - 1f - inset / TILE + k * step, 0f);
+                        var vsr = vgo.AddComponent<SpriteRenderer>();
+                        vsr.sprite = sp;
+                        vsr.sortingOrder = (o.y + 1) * PPU;
+                    }
+                    nObj++;
+                    continue;
+                }
 
                 var go = new GameObject(o.key);
                 go.transform.SetParent(objRoot.transform);

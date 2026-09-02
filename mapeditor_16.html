@@ -444,11 +444,11 @@ const OBJECTS = {
   vo_board:   { name:"Дошка оголош.", sheet:"vobj", frames:[[160,232]],w:47, h:39, cat:"decor" },
   vo_crates:  { name:"Ящики",         sheet:"vobj", frames:[[129,208]],w:15, h:48, cat:"decor" },
   vo_fence_white:{ name:"Паркан білий",  sheet:"vobj", frames:[[149,208]], w:38, h:15,
-                   vert:[197,160,6,32],  rotatable:true, cat:"decor" },
+                   vert:[197,209,6,16], vrep:2, rotatable:true, cat:"decor" },
   vo_fence_wood: { name:"Паркан дерев.", sheet:"vobj", frames:[[324,209]], w:39, h:15,
-                   vert:[372,161,7,32],  rotatable:true, cat:"decor" },
+                   vert:[372,209,7,16], vrep:2, rotatable:true, cat:"decor" },
   vo_fence_rope: { name:"Паркан мотуз.", sheet:"vobj", frames:[[388,208]], w:40, h:14,
-                   vert:[436,160,8,32],  rotatable:true, cat:"decor" },
+                   vert:[436,208,8,16], vrep:2, rotatable:true, cat:"decor" },
   vo_fence_big:  { name:"Паркан високий",sheet:"vobj", frames:[[149,160]], w:39, h:47,
                    vert:[197,160,6,47],  rotatable:true, cat:"decor" },
   vo_fence_rope_big:{ name:"Паркан мотуз. вис.", sheet:"vobj", frames:[[388,160]], w:40, h:46,
@@ -1040,14 +1040,20 @@ function makeObj(id,rot,flip){ return (!rot && !flip) ? id : {id, rot:rot||0, fl
 // (лавка має власний бічний спрайт; паркани просто повертаються)
 function objFrame(def, rot){
   rot = ((rot||0)%360+360)%360;
+  // Бічний вигляд. У паку вертикальний прогін паркана намальований однією
+  // клітинкою заввишки 16 px, а вздовж горизонталі паркан ставлять через
+  // дві клітинки — тому шматок ПОВТОРЮЄМО (vrep), а не ріжемо чужий,
+  // вищий. Раніше короткі паркани брали верхні 32 px високого: чужий
+  // стиль, ще й розрізаний посеред стовпа.
   if(def.vert && (rot===90 || rot===270))
-    return { fr:def.vert, w:def.vert[2], h:def.vert[3], rot:0 };
+    return { fr:def.vert, w:def.vert[2], h:def.vert[3], rot:0,
+             rep:def.vrep||1 };
   const fr = def.frames ? def.frames[0] : [0,0];      // люди/предмети малюються окремо
-  return { fr:[fr[0], fr[1], def.w, def.h], w:def.w, h:def.h, rot };
+  return { fr:[fr[0], fr[1], def.w, def.h], w:def.w, h:def.h, rot, rep:1 };
 }
 function objSize(def, rot){
-  const f = objFrame(def, rot), swap = (f.rot%180)!==0;
-  return { w: swap?f.h:f.w, h: swap?f.w:f.h };
+  const f = objFrame(def, rot), swap = (f.rot%180)!==0, rep = f.rep||1;
+  return { w: swap?f.h:f.w, h: (swap?f.w:f.h)*rep };
 }
 
 // Наскільки опустити річ, покладену на стіну.
@@ -1091,7 +1097,10 @@ function drawObject(id, tx, ty, scale, rot, flip){
     ctx.drawImage(extra[def.icon], 0, 0, 16, 16, ox, oy, dw, dh);
   } else {
     const fr = (def.animMs && !def.vert) ? def.frames[fireFrame % def.frames.length] : f.fr;
-    ctx.drawImage(sheets[def.sheet], fr[0], fr[1], f.w, f.h, ox, oy, dw, dh);
+    const rep = f.rep||1, H = dh*rep;
+    for(let k=0;k<rep;k++)
+      ctx.drawImage(sheets[def.sheet], fr[0], fr[1], f.w, f.h,
+                    ox, -H/2 + k*dh, dw, dh);
   }
   ctx.restore();
 }

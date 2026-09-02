@@ -1349,11 +1349,11 @@ const EOBJ = {
   vo_board:   { name:"Дошка оголош.", sheet:"vobj", frames:[[160,232]],w:47, h:39, cat:"decor" },
   vo_crates:  { name:"Ящики",         sheet:"vobj", frames:[[129,208]],w:15, h:48, cat:"decor" },
   vo_fence_white:{ name:"Паркан білий",  sheet:"vobj", frames:[[149,208]], w:38, h:15,
-                   vert:[197,160,6,32],  rotatable:true, cat:"decor" },
+                   vert:[197,209,6,16], vrep:2, rotatable:true, cat:"decor" },
   vo_fence_wood: { name:"Паркан дерев.", sheet:"vobj", frames:[[324,209]], w:39, h:15,
-                   vert:[372,161,7,32],  rotatable:true, cat:"decor" },
+                   vert:[372,209,7,16], vrep:2, rotatable:true, cat:"decor" },
   vo_fence_rope: { name:"Паркан мотуз.", sheet:"vobj", frames:[[388,208]], w:40, h:14,
-                   vert:[436,160,8,32],  rotatable:true, cat:"decor" },
+                   vert:[436,208,8,16], vrep:2, rotatable:true, cat:"decor" },
   vo_fence_big:  { name:"Паркан високий",sheet:"vobj", frames:[[149,160]], w:39, h:47,
                    vert:[197,160,6,47],  rotatable:true, cat:"decor" },
   vo_fence_rope_big:{ name:"Паркан мотуз. вис.", sheet:"vobj", frames:[[388,160]], w:40, h:46,
@@ -1753,19 +1753,21 @@ const VMASK={};
 function vMask(o){
   const def=o.def;
   const f=vFrame(o);
-  const key=o.id+"|"+f.rot+"|"+(f.fr[0])+(o.flip?"|f":"");
+  const key=o.id+"|"+f.rot+"|"+(f.fr[0])+"|"+(f.rep||1)+(o.flip?"|f":"");
   if(key in VMASK) return VMASK[key];
   let m=null;
   try{
-    const swap=(f.rot%180)!==0;
-    const w=swap?f.h:f.w, h=swap?f.w:f.h;
+    const swap=(f.rot%180)!==0, rep=f.rep||1;
+    const w=swap?f.h:f.w, h=(swap?f.w:f.h)*rep;
     const cv=document.createElement("canvas"); cv.width=w; cv.height=h;
     const c=cv.getContext("2d",{willReadFrequently:true});
     c.imageSmoothingEnabled=false;
     c.translate(w/2,h/2);
     if(f.rot) c.rotate(f.rot*Math.PI/180);
     if(o.flip) c.scale(-1,1);
-    c.drawImage(sheets[def.sheet], f.fr[0],f.fr[1],f.w,f.h, -f.w/2,-f.h/2,f.w,f.h);
+    for(let k=0;k<rep;k++)
+      c.drawImage(sheets[def.sheet], f.fr[0],f.fr[1],f.w,f.h,
+                  -f.w/2, -h/2 + k*f.h, f.w, f.h);
     c.setTransform(1,0,0,1,0,0);
     const px=c.getImageData(0,0,w,h).data;
     m={ w,h, a:new Uint8Array(w*h) };
@@ -1783,18 +1785,23 @@ function animFrame(anim, offset){
 }
 function vFrame(o){
   const rot=((((o.rot||0)%360)+360)%360);
+  // Бічний вигляд. У паку вертикальний прогін намальований однією
+  // клітинкою заввишки 16 px, а вздовж горизонталі паркан ставлять через
+  // дві клітинки — тому шматок повторюємо (vrep), а не розтягуємо і не
+  // ріжемо чужий, вищий.
   if(o.def.vert && (rot===90||rot===270))
-    return { fr:o.def.vert, w:o.def.vert[2], h:o.def.vert[3], rot:0 };
+    return { fr:o.def.vert, w:o.def.vert[2], h:o.def.vert[3], rot:0,
+             rep:o.def.vrep||1 };
   const fr = o.def.fr || [0,0];
   // рухомий тайл (лавоспад, бульбашка): кадри смужкою праворуч, зсув від
   // місця — щоб сусідні не булькали в такт
   let fx = fr[0];
   if(o.def.anim) fx += o.def.w*animFrame(o.def.anim, o.x*0.2 + o.y*0.3);
-  return { fr:[fx,fr[1],o.def.w,o.def.h], w:o.def.w, h:o.def.h, rot };
+  return { fr:[fx,fr[1],o.def.w,o.def.h], w:o.def.w, h:o.def.h, rot, rep:1 };
 }
 function vSize(o){
-  const f=vFrame(o), swap=(f.rot%180)!==0;
-  return { w: swap?f.h:f.w, h: swap?f.w:f.h };
+  const f=vFrame(o), swap=(f.rot%180)!==0, rep=f.rep||1;
+  return { w: swap?f.h:f.w, h: (swap?f.w:f.h)*rep };
 }
 
 
@@ -5175,8 +5182,10 @@ function draw(){
       if(bsw) ctx.transform(1, 0, -bsw/f.h, 1, bsw*ZOOM/2, 0);
       if(f.rot) ctx.rotate(f.rot*Math.PI/180);
       if(o.flip) ctx.scale(-1,1);
-      ctx.drawImage(sheets[o.def.sheet], f.fr[0],f.fr[1],f.w,f.h,
-        -f.w*ZOOM/2, -f.h*ZOOM/2, f.w*ZOOM, f.h*ZOOM);
+      const brep=f.rep||1, bH=f.h*brep;
+      for(let k=0;k<brep;k++)
+        ctx.drawImage(sheets[o.def.sheet], f.fr[0],f.fr[1],f.w,f.h,
+          -f.w*ZOOM/2, (-bH/2 + k*f.h)*ZOOM, f.w*ZOOM, f.h*ZOOM);
       ctx.restore();
       continue;
     }

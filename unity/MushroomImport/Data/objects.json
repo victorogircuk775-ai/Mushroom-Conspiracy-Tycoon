@@ -894,10 +894,11 @@
    "h": 15,
    "vert": [
     197,
-    160,
+    209,
     6,
-    32
+    16
    ],
+   "vrep": 2,
    "rotatable": true,
    "cat": "decor",
    "mask": true,
@@ -914,10 +915,11 @@
    "h": 15,
    "vert": [
     372,
-    161,
+    209,
     7,
-    32
+    16
    ],
+   "vrep": 2,
    "rotatable": true,
    "cat": "decor",
    "mask": true,
@@ -934,10 +936,11 @@
    "h": 14,
    "vert": [
     436,
-    160,
+    208,
     8,
-    32
+    16
    ],
+   "vrep": 2,
    "rotatable": true,
    "cat": "decor",
    "mask": true,

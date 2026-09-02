@@ -183,15 +183,30 @@ def render(src, dst, pad=2):
 
     drawn = miss = 0
     for (x, y, key, rot, flip) in sorted(m["objs"], key=lambda o: o[1]):
+        d = a.obj.get(key) or {}
+        cx = (x + 0.5) * TILE
+
+        # Бічний вигляд. Паркан, повернутий як картинка, стає ЛЕЖАЧИМ
+        # парканом, а не парканом, що йде вглиб. Для повороту на 90° у паку
+        # є окремий спрайт; прогін у ньому — одна клітинка, тому його
+        # повторюємо vrep разів.
+        if rot in (90, 270) and d.get("vert"):
+            vim = a.crop(key + "__v")
+            if vim is not None:
+                vh = d["vert"][3]
+                base = (y + 1) * TILE + inset(x, y, d.get("h", vh))
+                for k in range(max(1, d.get("vrep", 1))):
+                    put(vim, cx - vim.size[0] / 2, base - k * vh - vim.size[1])
+                drawn += 1
+                continue
+
         im = a.crop(key)
         if im is None:
             miss += 1
             continue
-        d = a.obj.get(key) or {}
         w, h = im.size
         if flip:
             im = im.transpose(Image.FLIP_LEFT_RIGHT)
-        cx = (x + 0.5) * TILE
         cy = (y + 1) * TILE + inset(x, y, d.get("h", h)) - h / 2      # центр речі
         if rot:
             im = im.rotate(-rot, expand=True, resample=Image.NEAREST)

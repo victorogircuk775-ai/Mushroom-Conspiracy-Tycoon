@@ -5982,6 +5982,19 @@
   },
   {
    "sheet": "vobj",
+   "name": "vo_bench__v",
+   "x": 144,
+   "y": 96,
+   "w": 15,
+   "h": 32,
+   "pivot": [
+    0.5,
+    0.0
+   ],
+   "folder": "Sheets"
+  },
+  {
+   "sheet": "vobj",
    "name": "vo_bench",
    "x": 162,
    "y": 97,
@@ -6034,11 +6047,37 @@
   },
   {
    "sheet": "vobj",
+   "name": "vo_fence_white__v",
+   "x": 197,
+   "y": 209,
+   "w": 6,
+   "h": 16,
+   "pivot": [
+    0.5,
+    0.0
+   ],
+   "folder": "Sheets"
+  },
+  {
+   "sheet": "vobj",
    "name": "vo_fence_white",
    "x": 149,
    "y": 208,
    "w": 38,
    "h": 15,
+   "pivot": [
+    0.5,
+    0.0
+   ],
+   "folder": "Sheets"
+  },
+  {
+   "sheet": "vobj",
+   "name": "vo_fence_wood__v",
+   "x": 372,
+   "y": 209,
+   "w": 7,
+   "h": 16,
    "pivot": [
     0.5,
     0.0
@@ -6060,11 +6099,37 @@
   },
   {
    "sheet": "vobj",
+   "name": "vo_fence_rope__v",
+   "x": 436,
+   "y": 208,
+   "w": 8,
+   "h": 16,
+   "pivot": [
+    0.5,
+    0.0
+   ],
+   "folder": "Sheets"
+  },
+  {
+   "sheet": "vobj",
    "name": "vo_fence_rope",
    "x": 388,
    "y": 208,
    "w": 40,
    "h": 14,
+   "pivot": [
+    0.5,
+    0.0
+   ],
+   "folder": "Sheets"
+  },
+  {
+   "sheet": "vobj",
+   "name": "vo_fence_big__v",
+   "x": 197,
+   "y": 160,
+   "w": 6,
+   "h": 47,
    "pivot": [
     0.5,
     0.0
@@ -6086,11 +6151,37 @@
   },
   {
    "sheet": "vobj",
+   "name": "vo_fence_rope_big__v",
+   "x": 436,
+   "y": 160,
+   "w": 8,
+   "h": 45,
+   "pivot": [
+    0.5,
+    0.0
+   ],
+   "folder": "Sheets"
+  },
+  {
+   "sheet": "vobj",
    "name": "vo_fence_rope_big",
    "x": 388,
    "y": 160,
    "w": 40,
    "h": 46,
+   "pivot": [
+    0.5,
+    0.0
+   ],
+   "folder": "Sheets"
+  },
+  {
+   "sheet": "vobj",
+   "name": "vo_fence_wood_big__v",
+   "x": 372,
+   "y": 161,
+   "w": 7,
+   "h": 47,
    "pivot": [
     0.5,
     0.0

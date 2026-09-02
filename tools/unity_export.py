@@ -48,11 +48,13 @@ def terrain_sprites():
     for sheet, tab in TERRAIN:
         for key, (x, y) in tab.items():
             out.append({"sheet": sheet, "name": sheet + "_" + key,
-                        "x": x, "y": y, "w": 16, "h": 16, "pivot": [0.5, 0.5]})
+                        "x": x, "y": y, "w": 16, "h": 16,
+                        "pivot": [0.5, 0.5], "folder": "Sheets"})
     for sheet in ("water", "water_des", "water_volc"):
         for i, (x, y) in enumerate(WATER):
             out.append({"sheet": sheet, "name": "%s_%d" % (sheet, i),
-                        "x": x, "y": y, "w": 16, "h": 16, "pivot": [0.5, 0.5]})
+                        "x": x, "y": y, "w": 16, "h": 16,
+                        "pivot": [0.5, 0.5], "folder": "Sheets"})
     return out
 
 
@@ -94,9 +96,17 @@ def convert_map(src, dst):
     return len(objs)
 
 
+# Теки, які експорт складає сам і тому може чистити. Editor і Scripts у
+# цьому списку НЕМАЄ навмисно: там лежить написаний руками код на C#, і
+# один необережний rmtree колись уже стер його разом з ассетами.
+GENERATED = ("Art", "Data", "Fonts", "Audio", "Tiles")
+
+
 def wipe():
-    if os.path.isdir(ROOT):
-        shutil.rmtree(ROOT)
+    for d in GENERATED:
+        p = os.path.join(ROOT, d)
+        if os.path.isdir(p):
+            shutil.rmtree(p)
     for d in ("Art", "Data", "Data/Maps", "Editor", "Scripts", "Fonts", "Audio"):
         os.makedirs(os.path.join(ROOT, d), exist_ok=True)
 
@@ -137,7 +147,7 @@ def export(dump):
                         "x": o["fr"][0], "y": o["fr"][1],
                         "w": o["w"], "h": o["h"],
                         # гра ставить річ основою на клітинку
-                        "pivot": [0.5, 0.0]})
+                        "pivot": [0.5, 0.0], "folder": "Sheets"})
 
     sprites += terrain_sprites()
 

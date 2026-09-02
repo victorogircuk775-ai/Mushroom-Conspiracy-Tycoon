@@ -1,3218 +1,9336 @@
 {
  "items": [
   {
-   "sheet": "iceprops",
+   "name": "Хата мала",
+   "sheet": "dvill",
+   "w": 63,
+   "h": 74,
+   "cat": "village",
+   "mask": true,
+   "key": "dv_house1",
    "fr": [
-    0,
-    0
-   ],
-   "w": 30,
-   "h": 32,
-   "solid": [
-    11,
-    5
-   ],
-   "key": "i_tree"
+    1,
+    1
+   ]
   },
   {
-   "sheet": "iceprops",
+   "name": "Хата висока",
+   "sheet": "dvill",
+   "w": 87,
+   "h": 112,
+   "cat": "village",
+   "mask": true,
+   "key": "dv_house2",
    "fr": [
-    31,
-    0
-   ],
-   "w": 16,
-   "h": 15,
-   "solid": [
-    11,
-    5
-   ],
-   "key": "i_bush"
+    65,
+    1
+   ]
   },
   {
-   "sheet": "iceprops",
+   "name": "Хата широка",
+   "sheet": "dvill",
+   "w": 111,
+   "h": 96,
+   "cat": "village",
+   "mask": true,
+   "key": "dv_house3",
    "fr": [
-    48,
-    0
-   ],
-   "w": 8,
-   "h": 14,
-   "solid": null,
-   "key": "i_flower"
+    153,
+    1
+   ]
   },
   {
-   "sheet": "iceprops",
+   "name": "Хата велика",
+   "sheet": "dvill",
+   "w": 119,
+   "h": 105,
+   "cat": "village",
+   "mask": true,
+   "key": "dv_house4",
    "fr": [
-    0,
-    33
-   ],
-   "w": 58,
-   "h": 34,
-   "solid": [
-    28,
-    34
-   ],
-   "key": "i_berg"
+    265,
+    1
+   ]
   },
   {
+   "name": "Пергола",
+   "sheet": "dvill",
+   "w": 32,
+   "h": 51,
+   "cat": "village",
+   "mask": true,
+   "key": "dv_pergola",
+   "fr": [
+    385,
+    1
+   ]
+  },
+  {
+   "name": "Храм",
+   "sheet": "dvill",
+   "w": 115,
+   "h": 124,
+   "cat": "village",
+   "mask": true,
+   "key": "dv_temple",
+   "fr": [
+    418,
+    1
+   ]
+  },
+  {
+   "name": "Обеліск",
+   "sheet": "dvill",
+   "w": 21,
+   "h": 66,
+   "cat": "village",
+   "mask": true,
+   "key": "dv_obelisk",
+   "fr": [
+    534,
+    1
+   ]
+  },
+  {
+   "name": "Обеліск 2",
+   "sheet": "dvill",
+   "w": 21,
+   "h": 66,
+   "cat": "village",
+   "mask": true,
+   "key": "dv_obelisk2",
+   "fr": [
+    556,
+    1
+   ]
+  },
+  {
+   "name": "Обеліск малий",
+   "sheet": "dvill",
+   "w": 15,
+   "h": 26,
+   "cat": "village",
+   "mask": true,
+   "key": "dv_obelisk_sm",
+   "fr": [
+    578,
+    1
+   ]
+  },
+  {
+   "name": "Намет",
+   "sheet": "dvill",
+   "w": 48,
+   "h": 49,
+   "cat": "village",
+   "mask": true,
+   "key": "dv_tent",
+   "fr": [
+    594,
+    1
+   ]
+  },
+  {
+   "name": "Ятка",
+   "sheet": "dvill",
+   "w": 28,
+   "h": 49,
+   "cat": "village",
+   "mask": true,
+   "key": "dv_stall",
+   "fr": [
+    643,
+    1
+   ]
+  },
+  {
+   "name": "Велике дерево",
    "sheet": "trees",
+   "w": 34,
+   "h": 61,
+   "cat": "obj",
+   "key": "tree_big",
    "fr": [
     36,
     3
-   ],
-   "w": 34,
-   "h": 61,
-   "solid": [
-    12,
-    5
-   ],
-   "key": "tree_big"
+   ]
   },
   {
+   "name": "Мале дерево",
    "sheet": "trees",
+   "w": 22,
+   "h": 32,
+   "cat": "obj",
+   "key": "tree_small",
    "fr": [
     5,
     16
-   ],
-   "w": 22,
-   "h": 32,
-   "solid": [
-    10,
-    5
-   ],
-   "key": "tree_small"
+   ]
   },
   {
+   "name": "Великий камінь",
    "sheet": "details",
+   "w": 17,
+   "h": 14,
+   "cat": "obj",
+   "key": "rock_big",
    "fr": [
     9,
     13
-   ],
-   "w": 17,
-   "h": 14,
-   "solid": [
-    14,
-    6
-   ],
-   "key": "rock_big"
+   ]
   },
   {
+   "name": "Камінь",
    "sheet": "details",
-   "fr": [
-    88,
-    13
-   ],
-   "w": 13,
-   "h": 16,
-   "solid": [
-    11,
-    5
-   ],
-   "key": "bush"
-  },
-  {
-   "sheet": "details",
-   "fr": [
-    44,
-    6
-   ],
-   "w": 12,
-   "h": 25,
-   "solid": [
-    7,
-    4
-   ],
-   "key": "bamboo"
-  },
-  {
-   "sheet": "details",
-   "fr": [
-    73,
-    9
-   ],
-   "w": 13,
-   "h": 21,
-   "solid": [
-    7,
-    4
-   ],
-   "key": "magic"
-  },
-  {
-   "sheet": "details",
+   "w": 9,
+   "h": 9,
+   "cat": "obj",
+   "key": "rock_1",
    "fr": [
     31,
     10
-   ],
-   "w": 9,
-   "h": 9,
-   "solid": [
-    7,
-    4
-   ],
-   "key": "rock_1"
+   ]
   },
   {
+   "name": "Камінь 2",
    "sheet": "details",
+   "w": 12,
+   "h": 9,
+   "cat": "obj",
+   "key": "rock_2",
    "fr": [
     29,
     22
-   ],
-   "w": 12,
-   "h": 9,
-   "solid": [
-    8,
-    4
-   ],
-   "key": "rock_2"
+   ]
   },
   {
+   "name": "Білі квіти",
    "sheet": "details",
+   "w": 12,
+   "h": 25,
+   "cat": "obj",
+   "key": "bamboo",
+   "fr": [
+    44,
+    6
+   ]
+  },
+  {
+   "name": "Фіолет. квітка",
+   "sheet": "details",
+   "w": 7,
+   "h": 9,
+   "cat": "obj",
+   "key": "flower_p",
    "fr": [
     61,
     9
-   ],
-   "w": 7,
-   "h": 9,
-   "solid": null,
-   "key": "flower_p"
+   ]
   },
   {
+   "name": "Червона квітка",
    "sheet": "details",
+   "w": 7,
+   "h": 9,
+   "cat": "obj",
+   "key": "flower_r",
    "fr": [
     61,
     21
-   ],
-   "w": 7,
-   "h": 9,
-   "solid": null,
-   "key": "flower_r"
+   ]
   },
   {
-   "sheet": "vbuild",
+   "name": "Магічний гриб",
+   "sheet": "details",
+   "w": 13,
+   "h": 21,
+   "cat": "obj",
+   "key": "magic",
    "fr": [
-    17,
-    177
-   ],
-   "w": 190,
+    73,
+    9
+   ]
+  },
+  {
+   "name": "Кущ з ягодами",
+   "sheet": "details",
+   "w": 13,
+   "h": 16,
+   "cat": "obj",
+   "key": "bush",
+   "fr": [
+    88,
+    13
+   ]
+  },
+  {
+   "name": "Багаття",
+   "sheet": "fire",
+   "w": 19,
+   "h": 21,
+   "animMs": 180,
+   "cat": "obj",
+   "key": "fire",
+   "fr": [
+    4,
+    3
+   ]
+  },
+  {
+   "name": "Пеньок",
+   "sheet": "trees",
+   "w": 22,
+   "h": 14,
+   "cat": "obj",
+   "key": "stump_big",
+   "fr": [
+    42,
+    50
+   ]
+  },
+  {
+   "name": "Пеньок малий",
+   "sheet": "trees",
+   "w": 16,
+   "h": 8,
+   "cat": "obj",
+   "key": "stump_small",
+   "fr": [
+    9,
+    40
+   ]
+  },
+  {
+   "name": "Хата синя",
+   "sheet": "vbuild",
+   "w": 94,
    "h": 127,
-   "boxes": [
-    [
-     7,
-     182,
-     -2,
-     30
-    ]
-   ],
-   "key": "house_big"
-  },
-  {
-   "sheet": "vbuild",
-   "fr": [
-    17,
-    333
-   ],
-   "w": 158,
-   "h": 131,
-   "boxes": [
-    [
-     7,
-     86,
-     -2,
-     32
-    ],
-    [
-     94,
-     150,
-     42,
-     56
-    ]
-   ],
-   "key": "house_mid"
-  },
-  {
-   "sheet": "vbuild",
+   "cat": "village",
+   "mask": true,
+   "key": "vb_house1",
    "fr": [
     17,
     33
-   ],
-   "w": 94,
-   "h": 127,
-   "boxes": [
-    [
-     7,
-     86,
-     -2,
-     32
-    ]
-   ],
-   "key": "house_small"
+   ]
   },
   {
+   "name": "Каплиця",
+   "sheet": "vbuild",
+   "w": 94,
+   "h": 138,
+   "cat": "village",
+   "mask": true,
+   "key": "vb_house2",
+   "fr": [
+    145,
+    22
+   ]
+  },
+  {
+   "name": "Хата жовта",
+   "sheet": "vbuild",
+   "w": 94,
+   "h": 125,
+   "cat": "village",
+   "mask": true,
+   "key": "vb_house3",
+   "fr": [
+    273,
+    35
+   ]
+  },
+  {
+   "name": "Хата зелена",
+   "sheet": "vbuild",
+   "w": 94,
+   "h": 127,
+   "cat": "village",
+   "mask": true,
+   "key": "vb_house4",
+   "fr": [
+    401,
+    33
+   ]
+  },
+  {
+   "name": "Хата червона",
+   "sheet": "vbuild",
+   "w": 94,
+   "h": 127,
+   "cat": "village",
+   "mask": true,
+   "key": "vb_house5",
+   "fr": [
+    529,
+    33
+   ]
+  },
+  {
+   "name": "Хата солом'яна",
+   "sheet": "vbuild",
+   "w": 94,
+   "h": 125,
+   "cat": "village",
+   "mask": true,
+   "key": "vb_house6",
+   "fr": [
+    657,
+    35
+   ]
+  },
+  {
+   "name": "Хата біла",
+   "sheet": "vbuild",
+   "w": 94,
+   "h": 127,
+   "cat": "village",
+   "mask": true,
+   "key": "vb_house7",
+   "fr": [
+    785,
+    33
+   ]
+  },
+  {
+   "name": "Хата сіра",
+   "sheet": "vbuild",
+   "w": 94,
+   "h": 123,
+   "cat": "village",
+   "mask": true,
+   "key": "vb_house8",
+   "fr": [
+    913,
+    37
+   ]
+  },
+  {
+   "name": "Дім великий",
+   "sheet": "vbuild",
+   "w": 190,
+   "h": 127,
+   "cat": "village",
+   "mask": true,
+   "key": "vb_big1",
+   "fr": [
+    17,
+    177
+   ]
+  },
+  {
+   "name": "Дім блакитний",
+   "sheet": "vbuild",
+   "w": 190,
+   "h": 127,
+   "cat": "village",
+   "mask": true,
+   "key": "vb_big2",
+   "fr": [
+    433,
+    177
+   ]
+  },
+  {
+   "name": "Дім солом'яний",
+   "sheet": "vbuild",
+   "w": 190,
+   "h": 125,
+   "cat": "village",
+   "mask": true,
+   "key": "vb_big3",
+   "fr": [
+    641,
+    179
+   ]
+  },
+  {
+   "name": "Дім з прибуд.",
+   "sheet": "vbuild",
+   "w": 158,
+   "h": 131,
+   "cat": "village",
+   "mask": true,
+   "key": "vb_shed1",
+   "fr": [
+    17,
+    333
+   ]
+  },
+  {
+   "name": "Дім з прибуд.2",
+   "sheet": "vbuild",
+   "w": 158,
+   "h": 131,
+   "cat": "village",
+   "mask": true,
+   "key": "vb_shed2",
+   "fr": [
+    401,
+    333
+   ]
+  },
+  {
+   "name": "Дім з прибуд.3",
+   "sheet": "vbuild",
+   "w": 160,
+   "h": 131,
+   "cat": "village",
+   "mask": true,
+   "key": "vb_shed3",
+   "fr": [
+    592,
+    333
+   ]
+  },
+  {
+   "name": "Дім з прибуд.4",
+   "sheet": "vbuild",
+   "w": 158,
+   "h": 131,
+   "cat": "village",
+   "mask": true,
+   "key": "vb_shed4",
+   "fr": [
+    785,
+    333
+   ]
+  },
+  {
+   "name": "Таверна",
+   "sheet": "vbuild",
+   "w": 206,
+   "h": 147,
+   "cat": "village",
+   "mask": true,
+   "key": "vb_inn1",
+   "fr": [
+    17,
+    493
+   ]
+  },
+  {
+   "name": "Таверна 2",
+   "sheet": "vbuild",
+   "w": 206,
+   "h": 147,
+   "cat": "village",
+   "mask": true,
+   "key": "vb_inn2",
+   "fr": [
+    257,
+    493
+   ]
+  },
+  {
+   "name": "Маєток",
+   "sheet": "vbuild",
+   "w": 206,
+   "h": 154,
+   "cat": "village",
+   "mask": true,
+   "key": "vb_manor1",
+   "fr": [
+    497,
+    486
+   ]
+  },
+  {
+   "name": "Маєток 2",
+   "sheet": "vbuild",
+   "w": 206,
+   "h": 154,
+   "cat": "village",
+   "mask": true,
+   "key": "vb_manor2",
+   "fr": [
+    737,
+    486
+   ]
+  },
+  {
+   "name": "Довгий дім",
+   "sheet": "vbuild",
+   "w": 158,
+   "h": 83,
+   "cat": "village",
+   "mask": true,
+   "key": "vb_long1",
+   "fr": [
+    17,
+    669
+   ]
+  },
+  {
+   "name": "Довгий дім 2",
+   "sheet": "vbuild",
+   "w": 158,
+   "h": 83,
+   "cat": "village",
+   "mask": true,
+   "key": "vb_long2",
+   "fr": [
+    209,
+    669
+   ]
+  },
+  {
+   "name": "Довгий дім 3",
+   "sheet": "vbuild",
+   "w": 158,
+   "h": 92,
+   "cat": "village",
+   "mask": true,
+   "key": "vb_long3",
+   "fr": [
+    401,
+    660
+   ]
+  },
+  {
+   "name": "Довгий дім 4",
+   "sheet": "vbuild",
+   "w": 160,
+   "h": 83,
+   "cat": "village",
+   "mask": true,
+   "key": "vb_long4",
+   "fr": [
+    592,
+    669
+   ]
+  },
+  {
+   "name": "Довгий дім 5",
+   "sheet": "vbuild",
+   "w": 158,
+   "h": 83,
+   "cat": "village",
+   "mask": true,
+   "key": "vb_long5",
+   "fr": [
+    785,
+    669
+   ]
+  },
+  {
+   "name": "Кам'яна хата",
+   "sheet": "vbuild",
+   "w": 94,
+   "h": 127,
+   "cat": "village",
+   "mask": true,
+   "key": "vb_stone1",
+   "fr": [
+    17,
+    769
+   ]
+  },
+  {
+   "name": "Кам'яна хата 2",
+   "sheet": "vbuild",
+   "w": 94,
+   "h": 127,
+   "cat": "village",
+   "mask": true,
+   "key": "vb_stone2",
+   "fr": [
+    145,
+    769
+   ]
+  },
+  {
+   "name": "Комора",
+   "sheet": "vbuild",
+   "w": 190,
+   "h": 127,
+   "cat": "village",
+   "mask": true,
+   "key": "vb_barn",
+   "fr": [
+    273,
+    769
+   ]
+  },
+  {
+   "name": "Ратуша",
+   "sheet": "vbuild",
+   "w": 206,
+   "h": 154,
+   "cat": "village",
+   "mask": true,
+   "key": "vb_hall",
+   "fr": [
+    497,
+    774
+   ]
+  },
+  {
+   "name": "Стайня",
+   "sheet": "vbuild",
+   "w": 153,
+   "h": 91,
+   "cat": "village",
+   "mask": true,
+   "key": "vb_stable",
+   "fr": [
+    737,
+    805
+   ]
+  },
+  {
+   "name": "Дерево велике",
    "sheet": "vobj",
+   "w": 59,
+   "h": 76,
+   "cat": "decor",
+   "solid": [
+    18,
+    6
+   ],
+   "key": "vo_tree",
    "fr": [
     259,
     4
-   ],
-   "w": 59,
-   "h": 76,
-   "solid": [
-    13,
-    6
-   ],
-   "key": "v_tree"
+   ]
   },
   {
+   "name": "Дерево",
    "sheet": "vobj",
+   "w": 38,
+   "h": 62,
+   "cat": "decor",
+   "solid": [
+    11,
+    6
+   ],
+   "key": "vo_tree2",
+   "fr": [
+    325,
+    2
+   ]
+  },
+  {
+   "name": "Дерева купкою",
+   "sheet": "vobj",
+   "w": 48,
+   "h": 63,
+   "cat": "decor",
+   "solid": [
+    14,
+    6
+   ],
+   "key": "vo_tree3",
+   "fr": [
+    320,
+    65
+   ]
+  },
+  {
+   "name": "Кущ",
+   "sheet": "vobj",
+   "w": 30,
+   "h": 28,
+   "cat": "decor",
+   "solid": [
+    9,
+    6
+   ],
+   "key": "vo_bush",
    "fr": [
     321,
     131
-   ],
-   "w": 30,
+   ]
+  },
+  {
+   "name": "Кущ 2",
+   "sheet": "vobj",
+   "w": 28,
    "h": 28,
+   "cat": "decor",
    "solid": [
-    12,
-    5
+    8,
+    6
    ],
-   "key": "v_bush"
-  },
-  {
-   "sheet": "vobj",
+   "key": "vo_bush2",
    "fr": [
-    162,
-    97
-   ],
-   "w": 28,
-   "h": 24,
-   "solid": [
-    13,
-    4
-   ],
-   "key": "v_bench"
-  },
-  {
-   "sheet": "vobj",
-   "fr": [
-    211,
-    215
-   ],
-   "w": 28,
-   "h": 18,
-   "solid": [
-    13,
-    4
-   ],
-   "key": "v_wood"
-  },
-  {
-   "sheet": "vobj",
-   "fr": [
-    0,
+    354,
     131
-   ],
-   "w": 80,
-   "h": 17,
-   "solid": [
-    34,
-    4
-   ],
-   "key": "v_flowers"
+   ]
   },
   {
+   "name": "Ліхтар",
    "sheet": "vobj",
+   "w": 13,
+   "h": 48,
+   "cat": "decor",
+   "mask": true,
+   "key": "vo_lamp",
    "fr": [
     81,
     96
-   ],
-   "w": 13,
-   "h": 48,
-   "solid": [
-    4,
-    3
-   ],
-   "key": "v_lamp"
+   ]
   },
   {
+   "name": "Колодязь",
    "sheet": "vobj",
+   "w": 32,
+   "h": 60,
+   "cat": "decor",
+   "mask": true,
+   "key": "vo_well",
+   "fr": [
+    224,
+    99
+   ]
+  },
+  {
+   "name": "Фонтан",
+   "sheet": "vobj",
+   "w": 44,
+   "h": 47,
+   "cat": "decor",
+   "mask": true,
+   "key": "vo_fount",
+   "fr": [
+    82,
+    145
+   ]
+  },
+  {
+   "name": "Лавка",
+   "sheet": "vobj",
+   "w": 28,
+   "h": 24,
+   "vert": [
+    144,
+    96,
+    15,
+    32
+   ],
+   "rotatable": true,
+   "cat": "decor",
+   "mask": true,
+   "key": "vo_bench",
+   "fr": [
+    162,
+    97
+   ]
+  },
+  {
+   "name": "Ятка",
+   "sheet": "vobj",
+   "w": 48,
+   "h": 95,
+   "cat": "decor",
+   "mask": true,
+   "key": "vo_stall",
+   "fr": [
+    96,
+    160
+   ]
+  },
+  {
+   "name": "Дошка оголош.",
+   "sheet": "vobj",
+   "w": 47,
+   "h": 39,
+   "cat": "decor",
+   "mask": true,
+   "key": "vo_board",
+   "fr": [
+    160,
+    232
+   ]
+  },
+  {
+   "name": "Ящики",
+   "sheet": "vobj",
+   "w": 15,
+   "h": 48,
+   "cat": "decor",
+   "mask": true,
+   "key": "vo_crates",
+   "fr": [
+    129,
+    208
+   ]
+  },
+  {
+   "name": "Паркан білий",
+   "sheet": "vobj",
+   "w": 38,
+   "h": 15,
+   "vert": [
+    197,
+    160,
+    6,
+    32
+   ],
+   "rotatable": true,
+   "cat": "decor",
+   "mask": true,
+   "key": "vo_fence_white",
+   "fr": [
+    149,
+    208
+   ]
+  },
+  {
+   "name": "Паркан дерев.",
+   "sheet": "vobj",
+   "w": 39,
+   "h": 15,
+   "vert": [
+    372,
+    161,
+    7,
+    32
+   ],
+   "rotatable": true,
+   "cat": "decor",
+   "mask": true,
+   "key": "vo_fence_wood",
+   "fr": [
+    324,
+    209
+   ]
+  },
+  {
+   "name": "Паркан мотуз.",
+   "sheet": "vobj",
+   "w": 40,
+   "h": 14,
+   "vert": [
+    436,
+    160,
+    8,
+    32
+   ],
+   "rotatable": true,
+   "cat": "decor",
+   "mask": true,
+   "key": "vo_fence_rope",
+   "fr": [
+    388,
+    208
+   ]
+  },
+  {
+   "name": "Паркан високий",
+   "sheet": "vobj",
+   "w": 39,
+   "h": 47,
+   "vert": [
+    197,
+    160,
+    6,
+    47
+   ],
+   "rotatable": true,
+   "cat": "decor",
+   "mask": true,
+   "key": "vo_fence_big",
+   "fr": [
+    149,
+    160
+   ]
+  },
+  {
+   "name": "Паркан мотуз. вис.",
+   "sheet": "vobj",
+   "w": 40,
+   "h": 46,
+   "vert": [
+    436,
+    160,
+    8,
+    45
+   ],
+   "rotatable": true,
+   "cat": "decor",
+   "mask": true,
+   "key": "vo_fence_rope_big",
+   "fr": [
+    388,
+    160
+   ]
+  },
+  {
+   "name": "Паркан дерев. вис.",
+   "sheet": "vobj",
+   "w": 39,
+   "h": 47,
+   "vert": [
+    372,
+    161,
+    7,
+    47
+   ],
+   "rotatable": true,
+   "cat": "decor",
+   "mask": true,
+   "key": "vo_fence_wood_big",
+   "fr": [
+    324,
+    161
+   ]
+  },
+  {
+   "name": "Стовп",
+   "sheet": "vobj",
+   "w": 16,
+   "h": 48,
+   "cat": "decor",
+   "mask": true,
+   "key": "vo_post",
+   "fr": [
+    224,
+    160
+   ]
+  },
+  {
+   "name": "Мур",
+   "sheet": "vobj",
+   "w": 51,
+   "h": 79,
+   "cat": "decor",
+   "mask": true,
+   "key": "vo_wall",
+   "fr": [
+    391,
+    256
+   ]
+  },
+  {
+   "name": "Вивіска INN",
+   "sheet": "vobj",
+   "w": 21,
+   "h": 16,
+   "cat": "decor",
+   "noHit": true,
+   "key": "vo_signinn",
    "fr": [
     37,
     6
-   ],
-   "w": 21,
-   "h": 16,
-   "solid": [
-    9,
-    3
-   ],
-   "key": "sign_inn"
+   ]
   },
   {
+   "name": "Квіти в горщ.",
    "sheet": "vobj",
+   "w": 14,
+   "h": 16,
+   "cat": "decor",
+   "mask": true,
+   "key": "vo_pot1",
+   "fr": [
+    1,
+    224
+   ]
+  },
+  {
+   "name": "Ліхтар настінний",
+   "sheet": "vobj",
+   "w": 14,
+   "h": 31,
+   "cat": "decor",
+   "mask": true,
+   "key": "vo_lantern",
+   "fr": [
+    97,
+    96
+   ]
+  },
+  {
+   "name": "Скринька",
+   "sheet": "vobj",
+   "w": 12,
+   "h": 23,
+   "cat": "decor",
+   "mask": true,
+   "key": "vo_mailbox",
+   "fr": [
+    115,
+    96
+   ]
+  },
+  {
+   "name": "Скринька 2",
+   "sheet": "vobj",
+   "w": 10,
+   "h": 22,
+   "cat": "decor",
+   "mask": true,
+   "key": "vo_mailbox2",
+   "fr": [
+    131,
+    97
+   ]
+  },
+  {
+   "name": "Вказівник",
+   "sheet": "vobj",
+   "w": 28,
+   "h": 47,
+   "cat": "decor",
+   "noHit": true,
+   "key": "vo_signpost",
+   "fr": [
+    4,
+    32
+   ]
+  },
+  {
+   "name": "Полиця",
+   "sheet": "vobj",
+   "w": 22,
+   "h": 7,
+   "cat": "decor",
+   "noHit": true,
+   "key": "vo_shelf",
+   "fr": [
+    4,
+    81
+   ]
+  },
+  {
+   "name": "Полиця 2",
+   "sheet": "vobj",
+   "w": 22,
+   "h": 7,
+   "cat": "decor",
+   "noHit": true,
+   "key": "vo_shelf2",
+   "fr": [
+    102,
+    129
+   ]
+  },
+  {
+   "name": "Перила",
+   "sheet": "vobj",
+   "w": 78,
+   "h": 19,
+   "cat": "decor",
+   "mask": true,
+   "key": "vo_rail",
+   "fr": [
+    128,
+    129
+   ]
+  },
+  {
+   "name": "Клумба біла",
+   "sheet": "vobj",
+   "w": 16,
+   "h": 16,
+   "cat": "decor",
+   "mask": true,
+   "key": "vo_flow_w",
+   "fr": [
+    0,
+    100
+   ]
+  },
+  {
+   "name": "Клумба рожева",
+   "sheet": "vobj",
+   "w": 16,
+   "h": 17,
+   "cat": "decor",
+   "mask": true,
+   "key": "vo_flow_p",
+   "fr": [
+    0,
+    131
+   ]
+  },
+  {
+   "name": "Клумба червона",
+   "sheet": "vobj",
+   "w": 16,
+   "h": 16,
+   "cat": "decor",
+   "mask": true,
+   "key": "vo_flow_r",
+   "fr": [
+    0,
+    164
+   ]
+  },
+  {
+   "name": "Клумба довга",
+   "sheet": "vobj",
+   "w": 80,
+   "h": 16,
+   "cat": "decor",
+   "mask": true,
+   "key": "vo_flowbox_w",
+   "fr": [
+    0,
+    100
+   ]
+  },
+  {
+   "name": "Клумба довга 2",
+   "sheet": "vobj",
+   "w": 80,
+   "h": 17,
+   "cat": "decor",
+   "mask": true,
+   "key": "vo_flowbox_p",
+   "fr": [
+    0,
+    131
+   ]
+  },
+  {
+   "name": "Клумба довга 3",
+   "sheet": "vobj",
+   "w": 80,
+   "h": 16,
+   "cat": "decor",
+   "mask": true,
+   "key": "vo_flowbox_r",
+   "fr": [
+    0,
+    164
+   ]
+  },
+  {
+   "name": "Кущ у горщику",
+   "sheet": "vobj",
+   "w": 16,
+   "h": 16,
+   "cat": "decor",
+   "mask": true,
+   "key": "vo_pot2",
+   "fr": [
+    16,
+    224
+   ]
+  },
+  {
+   "name": "Кошик",
+   "sheet": "vobj",
+   "w": 12,
+   "h": 13,
+   "cat": "decor",
+   "mask": true,
+   "key": "vo_basket",
+   "fr": [
+    34,
+    227
+   ]
+  },
+  {
+   "name": "Квіти в горщ. 2",
+   "sheet": "vobj",
+   "w": 14,
+   "h": 16,
+   "cat": "decor",
+   "mask": true,
+   "key": "vo_pot3",
+   "fr": [
+    49,
+    224
+   ]
+  },
+  {
+   "name": "Відро",
+   "sheet": "vobj",
+   "w": 10,
+   "h": 15,
+   "cat": "decor",
+   "mask": true,
+   "key": "vo_bucket",
+   "fr": [
+    51,
+    241
+   ]
+  },
+  {
+   "name": "Відро 2",
+   "sheet": "vobj",
+   "w": 10,
+   "h": 15,
+   "cat": "decor",
+   "mask": true,
+   "key": "vo_bucket2",
+   "fr": [
+    67,
+    241
+   ]
+  },
+  {
+   "name": "Ящик",
+   "sheet": "vobj",
+   "w": 15,
+   "h": 25,
+   "cat": "decor",
+   "mask": true,
+   "key": "vo_crate",
+   "fr": [
+    145,
+    231
+   ]
+  },
+  {
+   "name": "Надгробок",
+   "sheet": "vobj",
+   "w": 14,
+   "h": 14,
+   "cat": "decor",
+   "mask": true,
+   "key": "vo_grave1",
+   "fr": [
+    208,
+    97
+   ]
+  },
+  {
+   "name": "Надгробок 2",
+   "sheet": "vobj",
+   "w": 14,
+   "h": 14,
+   "cat": "decor",
+   "mask": true,
+   "key": "vo_grave2",
+   "fr": [
+    208,
+    113
+   ]
+  },
+  {
+   "name": "Надгробок 3",
+   "sheet": "vobj",
+   "w": 14,
+   "h": 14,
+   "cat": "decor",
+   "mask": true,
+   "key": "vo_grave3",
+   "fr": [
+    208,
+    129
+   ]
+  },
+  {
+   "name": "Надгробок 4",
+   "sheet": "vobj",
+   "w": 14,
+   "h": 14,
+   "cat": "decor",
+   "mask": true,
+   "key": "vo_grave4",
+   "fr": [
+    192,
+    145
+   ]
+  },
+  {
+   "name": "Надгробок 5",
+   "sheet": "vobj",
+   "w": 14,
+   "h": 14,
+   "cat": "decor",
+   "mask": true,
+   "key": "vo_grave5",
+   "fr": [
+    208,
+    145
+   ]
+  },
+  {
+   "name": "Ятка",
+   "sheet": "vobj",
+   "w": 41,
+   "h": 93,
+   "cat": "decor",
+   "mask": true,
+   "key": "vo_stall1",
+   "fr": [
+    4,
+    242
+   ]
+  },
+  {
+   "name": "Ятка 2",
+   "sheet": "vobj",
+   "w": 41,
+   "h": 78,
+   "cat": "decor",
+   "mask": true,
+   "key": "vo_stall2",
+   "fr": [
+    51,
+    257
+   ]
+  },
+  {
+   "name": "Ятка 3",
+   "sheet": "vobj",
+   "w": 40,
+   "h": 63,
+   "cat": "decor",
+   "mask": true,
+   "key": "vo_stall3",
+   "fr": [
+    100,
+    272
+   ]
+  },
+  {
+   "name": "Ятка 4",
+   "sheet": "vobj",
+   "w": 40,
+   "h": 63,
+   "cat": "decor",
+   "mask": true,
+   "key": "vo_stall4",
+   "fr": [
+    148,
+    272
+   ]
+  },
+  {
+   "name": "Ятка велика",
+   "sheet": "vobj",
+   "w": 64,
+   "h": 64,
+   "cat": "decor",
+   "mask": true,
+   "key": "vo_stall5",
+   "fr": [
+    192,
+    272
+   ]
+  },
+  {
+   "name": "Вітрина",
+   "sheet": "vobj",
+   "w": 55,
+   "h": 79,
+   "cat": "decor",
+   "solid": [
+    30,
+    6
+   ],
+   "key": "vo_shopwin",
+   "fr": [
+    326,
+    256
+   ]
+  },
+  {
+   "name": "Вивіска 1",
+   "sheet": "vobj",
+   "w": 21,
+   "h": 16,
+   "cat": "decor",
+   "noHit": true,
+   "key": "vo_sign1",
+   "fr": [
+    5,
+    6
+   ]
+  },
+  {
+   "name": "Вивіска 2",
+   "sheet": "vobj",
+   "w": 21,
+   "h": 16,
+   "cat": "decor",
+   "noHit": true,
+   "key": "vo_sign2",
    "fr": [
     69,
     6
-   ],
-   "w": 21,
-   "h": 16,
-   "solid": [
-    9,
-    3
-   ],
-   "key": "sign_smith"
+   ]
   },
   {
+   "name": "Вивіска 3",
    "sheet": "vobj",
+   "w": 21,
+   "h": 16,
+   "cat": "decor",
+   "noHit": true,
+   "key": "vo_sign3",
+   "fr": [
+    100,
+    6
+   ]
+  },
+  {
+   "name": "Вивіска 4",
+   "sheet": "vobj",
+   "w": 21,
+   "h": 16,
+   "cat": "decor",
+   "noHit": true,
+   "key": "vo_sign4",
+   "fr": [
+    133,
+    6
+   ]
+  },
+  {
+   "name": "Вивіска 5",
+   "sheet": "vobj",
+   "w": 21,
+   "h": 16,
+   "cat": "decor",
+   "noHit": true,
+   "key": "vo_sign5",
+   "fr": [
+    166,
+    6
+   ]
+  },
+  {
+   "name": "Вивіска 6",
+   "sheet": "vobj",
+   "w": 21,
+   "h": 16,
+   "cat": "decor",
+   "noHit": true,
+   "key": "vo_sign6",
+   "fr": [
+    197,
+    6
+   ]
+  },
+  {
+   "name": "Вивіска 7",
+   "sheet": "vobj",
+   "w": 21,
+   "h": 16,
+   "cat": "decor",
+   "noHit": true,
+   "key": "vo_sign7",
+   "fr": [
+    230,
+    6
+   ]
+  },
+  {
+   "name": "Вивіска 8",
+   "sheet": "vobj",
+   "w": 21,
+   "h": 16,
+   "cat": "decor",
+   "noHit": true,
+   "key": "vo_sign8",
+   "fr": [
+    37,
+    38
+   ]
+  },
+  {
+   "name": "Вивіска 9",
+   "sheet": "vobj",
+   "w": 21,
+   "h": 16,
+   "cat": "decor",
+   "noHit": true,
+   "key": "vo_sign9",
+   "fr": [
+    69,
+    38
+   ]
+  },
+  {
+   "name": "Вивіска 10",
+   "sheet": "vobj",
+   "w": 21,
+   "h": 16,
+   "cat": "decor",
+   "noHit": true,
+   "key": "vo_sign10",
+   "fr": [
+    101,
+    38
+   ]
+  },
+  {
+   "name": "Вивіска 11",
+   "sheet": "vobj",
+   "w": 21,
+   "h": 16,
+   "cat": "decor",
+   "noHit": true,
+   "key": "vo_sign11",
+   "fr": [
+    133,
+    38
+   ]
+  },
+  {
+   "name": "Вивіска 12",
+   "sheet": "vobj",
+   "w": 21,
+   "h": 16,
+   "cat": "decor",
+   "noHit": true,
+   "key": "vo_sign12",
+   "fr": [
+    165,
+    38
+   ]
+  },
+  {
+   "name": "Вивіска 13",
+   "sheet": "vobj",
+   "w": 21,
+   "h": 16,
+   "cat": "decor",
+   "noHit": true,
+   "key": "vo_sign13",
+   "fr": [
+    197,
+    38
+   ]
+  },
+  {
+   "name": "Вивіска 14",
+   "sheet": "vobj",
+   "w": 21,
+   "h": 16,
+   "cat": "decor",
+   "noHit": true,
+   "key": "vo_sign14",
+   "fr": [
+    229,
+    38
+   ]
+  },
+  {
+   "name": "Вивіска 15",
+   "sheet": "vobj",
+   "w": 21,
+   "h": 16,
+   "cat": "decor",
+   "noHit": true,
+   "key": "vo_sign15",
+   "fr": [
+    37,
+    70
+   ]
+  },
+  {
+   "name": "Вивіска 16",
+   "sheet": "vobj",
+   "w": 21,
+   "h": 16,
+   "cat": "decor",
+   "noHit": true,
+   "key": "vo_sign16",
+   "fr": [
+    69,
+    70
+   ]
+  },
+  {
+   "name": "Вивіска 17",
+   "sheet": "vobj",
+   "w": 21,
+   "h": 16,
+   "cat": "decor",
+   "noHit": true,
+   "key": "vo_sign17",
+   "fr": [
+    101,
+    70
+   ]
+  },
+  {
+   "name": "Вивіска 18",
+   "sheet": "vobj",
+   "w": 21,
+   "h": 16,
+   "cat": "decor",
+   "noHit": true,
+   "key": "vo_sign18",
+   "fr": [
+    133,
+    70
+   ]
+  },
+  {
+   "name": "Вивіска 19",
+   "sheet": "vobj",
+   "w": 21,
+   "h": 16,
+   "cat": "decor",
+   "noHit": true,
+   "key": "vo_sign19",
    "fr": [
     165,
     70
-   ],
-   "w": 21,
-   "h": 16,
-   "solid": [
-    9,
-    3
-   ],
-   "key": "sign_fish"
+   ]
   },
   {
+   "name": "Вивіска 20",
+   "sheet": "vobj",
+   "w": 21,
+   "h": 16,
+   "cat": "decor",
+   "noHit": true,
+   "key": "vo_sign20",
+   "fr": [
+    197,
+    70
+   ]
+  },
+  {
+   "name": "Вивіска 21",
+   "sheet": "vobj",
+   "w": 21,
+   "h": 16,
+   "cat": "decor",
+   "noHit": true,
+   "key": "vo_sign21",
+   "fr": [
+    229,
+    70
+   ]
+  },
+  {
+   "name": "Хана",
+   "npc": "hana",
+   "cat": "npc",
+   "w": 16,
+   "h": 16,
+   "key": "npc_hana",
+   "sheet": "hana"
+  },
+  {
+   "name": "Серек",
+   "npc": "serek",
+   "cat": "npc",
+   "w": 16,
+   "h": 16,
+   "key": "npc_serek",
+   "sheet": "serek"
+  },
+  {
+   "name": "Янік",
+   "npc": "janik",
+   "cat": "npc",
+   "w": 16,
+   "h": 16,
+   "key": "npc_janik",
+   "sheet": "janik"
+  },
+  {
+   "name": "Грим",
+   "npc": "grym",
+   "cat": "npc",
+   "w": 16,
+   "h": 16,
+   "key": "npc_grym",
+   "sheet": "grym"
+  },
+  {
+   "name": "Ніро",
+   "npc": "nyro",
+   "cat": "npc",
+   "w": 16,
+   "h": 16,
+   "key": "npc_nyro",
+   "sheet": "nyro"
+  },
+  {
+   "name": "Калі",
+   "npc": "khali",
+   "cat": "npc",
+   "w": 16,
+   "h": 16,
+   "key": "npc_khali",
+   "sheet": "khali"
+  },
+  {
+   "name": "Джулз",
+   "npc": "julz",
+   "cat": "npc",
+   "w": 16,
+   "h": 16,
+   "key": "npc_julz",
+   "sheet": "julz"
+  },
+  {
+   "name": "Меза",
+   "npc": "meza",
+   "cat": "npc",
+   "w": 16,
+   "h": 16,
+   "key": "npc_meza",
+   "sheet": "meza"
+  },
+  {
+   "name": "Стражник",
+   "npc": "guard",
+   "cat": "npc",
+   "w": 16,
+   "h": 16,
+   "key": "npc_guard",
+   "sheet": "guard"
+  },
+  {
+   "name": "Воїн",
+   "npc": "warrior",
+   "cat": "npc",
+   "w": 16,
+   "h": 16,
+   "key": "npc_warrior",
+   "sheet": "warrior"
+  },
+  {
+   "name": "Дюна (пустеля)",
+   "npc": "dune",
+   "cat": "npc",
+   "w": 16,
+   "h": 16,
+   "key": "npc_dune",
+   "sheet": "dune"
+  },
+  {
+   "name": "Сабра (пустеля)",
+   "npc": "sabra",
+   "cat": "npc",
+   "w": 16,
+   "h": 16,
+   "key": "npc_sabra",
+   "sheet": "sabra"
+  },
+  {
+   "name": "Фараон",
+   "npc": "pharaoh",
+   "cat": "npc",
+   "w": 16,
+   "h": 16,
+   "key": "npc_pharaoh",
+   "sheet": "pharaoh"
+  },
+  {
+   "name": "Зафір (мідник)",
+   "npc": "zafir",
+   "cat": "npc",
+   "w": 16,
+   "h": 16,
+   "key": "npc_zafir",
+   "sheet": "zafir"
+  },
+  {
+   "name": "Лейла (їжа)",
+   "npc": "leyla",
+   "cat": "npc",
+   "w": 16,
+   "h": 16,
+   "key": "npc_leyla",
+   "sheet": "leyla"
+  },
+  {
+   "name": "Кефр",
+   "npc": "kefr",
+   "cat": "npc",
+   "w": 16,
+   "h": 16,
+   "key": "npc_kefr",
+   "sheet": "kefr"
+  },
+  {
+   "name": "Хамса",
+   "npc": "hamsa",
+   "cat": "npc",
+   "w": 16,
+   "h": 16,
+   "key": "npc_hamsa",
+   "sheet": "hamsa"
+  },
+  {
+   "name": "Кактус",
    "sheet": "dprops",
+   "w": 11,
+   "h": 26,
+   "cat": "desert",
+   "key": "d_cactus1",
    "fr": [
     1,
     1
-   ],
-   "w": 11,
-   "h": 26,
-   "solid": [
-    5,
-    13
-   ],
-   "key": "d_cactus1"
+   ]
   },
   {
+   "name": "Кактус 2",
    "sheet": "dprops",
+   "w": 13,
+   "h": 26,
+   "cat": "desert",
+   "key": "d_cactus2",
    "fr": [
     13,
     1
-   ],
-   "w": 13,
-   "h": 26,
-   "solid": [
-    5,
-    13
-   ],
-   "key": "d_cactus2"
+   ]
   },
   {
+   "name": "Кактус 3",
    "sheet": "dprops",
+   "w": 17,
+   "h": 26,
+   "cat": "desert",
+   "key": "d_cactus3",
    "fr": [
     27,
     1
-   ],
-   "w": 17,
-   "h": 26,
-   "solid": [
-    6,
-    13
-   ],
-   "key": "d_cactus3"
+   ]
   },
   {
+   "name": "Кактус із квіткою",
    "sheet": "dprops",
+   "w": 15,
+   "h": 27,
+   "cat": "desert",
+   "key": "d_cactus_flo",
    "fr": [
     45,
     1
-   ],
-   "w": 15,
-   "h": 27,
-   "solid": [
-    5,
-    13
-   ],
-   "key": "d_cactus_flo"
+   ]
   },
   {
+   "name": "Кущ",
    "sheet": "dprops",
+   "w": 17,
+   "h": 24,
+   "cat": "desert",
+   "key": "d_bush_big",
    "fr": [
     61,
     1
-   ],
-   "w": 17,
-   "h": 24,
-   "solid": [
-    7,
-    14
-   ],
-   "key": "d_bush_big"
+   ]
   },
   {
+   "name": "Кущ із квітами",
    "sheet": "dprops",
+   "w": 17,
+   "h": 23,
+   "cat": "desert",
+   "key": "d_bush_flo",
    "fr": [
     79,
     1
-   ],
-   "w": 17,
-   "h": 23,
-   "solid": [
-    7,
-    14
-   ],
-   "key": "d_bush_flo"
+   ]
   },
   {
+   "name": "Кущик",
    "sheet": "dprops",
+   "w": 14,
+   "h": 15,
+   "cat": "desert",
+   "key": "d_bush_sm",
    "fr": [
     97,
     1
-   ],
-   "w": 14,
-   "h": 15,
-   "solid": [
-    6,
-    12
-   ],
-   "key": "d_bush_sm"
+   ]
   },
   {
+   "name": "Пальма",
    "sheet": "dprops",
+   "w": 39,
+   "h": 49,
+   "cat": "desert",
+   "key": "d_palm1",
    "fr": [
     112,
     1
-   ],
-   "w": 39,
-   "h": 49,
-   "solid": [
-    5,
-    13
-   ],
-   "key": "d_palm1"
+   ]
   },
   {
+   "name": "Пальма 2",
    "sheet": "dprops",
+   "w": 39,
+   "h": 35,
+   "cat": "desert",
+   "key": "d_palm2",
    "fr": [
     152,
     1
-   ],
-   "w": 39,
-   "h": 35,
-   "solid": [
-    5,
-    13
-   ],
-   "key": "d_palm2"
+   ]
   },
   {
+   "name": "Сухе дерево",
    "sheet": "dprops",
+   "w": 36,
+   "h": 57,
+   "cat": "desert",
+   "key": "d_dead_tree",
    "fr": [
     192,
     1
-   ],
-   "w": 36,
-   "h": 57,
-   "solid": [
-    7,
-    13
-   ],
-   "key": "d_dead_tree"
+   ]
   },
   {
+   "name": "Напівсухе дерево",
    "sheet": "dprops",
+   "w": 39,
+   "h": 58,
+   "cat": "desert",
+   "key": "d_half_tree",
    "fr": [
     229,
     1
-   ],
-   "w": 39,
-   "h": 58,
-   "solid": [
-    7,
-    13
-   ],
-   "key": "d_half_tree"
+   ]
   },
   {
+   "name": "Сухий кущ",
    "sheet": "dprops",
+   "w": 11,
+   "h": 11,
+   "cat": "desert",
+   "key": "d_dry_bush1",
    "fr": [
     269,
     1
-   ],
-   "w": 11,
-   "h": 11,
-   "lowProp": true,
-   "key": "d_dry_bush1"
+   ]
   },
   {
+   "name": "Сухий кущ 2",
    "sheet": "dprops",
+   "w": 13,
+   "h": 15,
+   "cat": "desert",
+   "key": "d_dry_bush2",
    "fr": [
     281,
     1
-   ],
-   "w": 13,
-   "h": 15,
-   "lowProp": true,
-   "key": "d_dry_bush2"
+   ]
   },
   {
+   "name": "Камінь",
    "sheet": "dprops",
+   "w": 11,
+   "h": 10,
+   "cat": "desert",
+   "key": "d_rock1",
    "fr": [
     295,
     1
-   ],
-   "w": 11,
-   "h": 10,
-   "solid": [
-    5,
-    11
-   ],
-   "key": "d_rock1"
+   ]
   },
   {
+   "name": "Камінь 2",
    "sheet": "dprops",
+   "w": 10,
+   "h": 9,
+   "cat": "desert",
+   "key": "d_rock2",
    "fr": [
     307,
     1
-   ],
-   "w": 10,
-   "h": 9,
-   "solid": [
-    5,
-    10
-   ],
-   "key": "d_rock2"
+   ]
   },
   {
+   "name": "Великий камінь",
    "sheet": "dprops",
+   "w": 20,
+   "h": 19,
+   "cat": "desert",
+   "key": "d_rock_big",
    "fr": [
     318,
     1
-   ],
-   "w": 20,
-   "h": 19,
-   "solid": [
-    8,
-    16
-   ],
-   "key": "d_rock_big"
+   ]
   },
   {
+   "name": "Купа каміння",
    "sheet": "dprops",
+   "w": 16,
+   "h": 15,
+   "cat": "desert",
+   "key": "d_rock_pile",
    "fr": [
     339,
     1
-   ],
-   "w": 16,
-   "h": 15,
-   "solid": [
-    7,
-    14
-   ],
-   "key": "d_rock_pile"
+   ]
   },
   {
+   "name": "Ребро",
    "sheet": "dprops",
+   "w": 20,
+   "h": 19,
+   "cat": "desert",
+   "key": "d_bones",
    "fr": [
     356,
     1
-   ],
-   "w": 20,
-   "h": 19,
-   "solid": [
-    6,
-    12
-   ],
-   "key": "d_bones"
+   ]
   },
   {
+   "name": "Череп",
    "sheet": "dprops",
+   "w": 31,
+   "h": 39,
+   "cat": "desert",
+   "key": "d_skull",
    "fr": [
     377,
     1
-   ],
-   "w": 31,
-   "h": 39,
-   "solid": [
-    9,
-    14
-   ],
-   "key": "d_skull"
+   ]
   },
   {
-   "sheet": "dall",
+   "name": "Данжеон 305·65",
+   "sheet": "dg_obj",
+   "w": 15,
+   "h": 11,
+   "cat": "dungeon",
+   "mask": true,
+   "gen": true,
+   "key": "dg_305_65",
    "fr": [
-    1,
-    1
-   ],
-   "w": 115,
-   "h": 124,
-   "solid": [
-    14,
-    13
-   ],
-   "key": "dd_temple1"
+    305,
+    65
+   ]
   },
   {
-   "sheet": "dall",
+   "name": "Данжеон 309·53",
+   "sheet": "dg_obj",
+   "w": 11,
+   "h": 8,
+   "cat": "dungeon",
+   "mask": true,
+   "gen": true,
+   "key": "dg_309_53",
    "fr": [
-    117,
-    1
-   ],
-   "w": 160,
-   "h": 117,
-   "solid": [
-    20,
-    13
-   ],
-   "key": "dd_tempin1"
+    309,
+    53
+   ]
   },
   {
-   "sheet": "dall",
+   "name": "Данжеон 304·34",
+   "sheet": "dg_obj",
+   "w": 16,
+   "h": 9,
+   "cat": "dungeon",
+   "mask": true,
+   "gen": true,
+   "key": "dg_304_34",
    "fr": [
-    278,
-    1
-   ],
-   "w": 87,
-   "h": 112,
-   "solid": [
-    10,
-    13
-   ],
-   "key": "dd_house21"
+    304,
+    34
+   ]
   },
   {
-   "sheet": "dall",
+   "name": "Данжеон 305·6",
+   "sheet": "dg_obj",
+   "w": 14,
+   "h": 24,
+   "cat": "dungeon",
+   "mask": true,
+   "gen": true,
+   "key": "dg_305_6",
    "fr": [
-    366,
-    1
-   ],
-   "w": 87,
-   "h": 112,
-   "solid": [
-    10,
-    13
-   ],
-   "key": "dd_house22"
+    305,
+    6
+   ]
   },
   {
-   "sheet": "dall",
-   "fr": [
-    454,
-    1
-   ],
-   "w": 87,
-   "h": 112,
-   "solid": [
-    10,
-    13
-   ],
-   "key": "dd_house23"
-  },
-  {
-   "sheet": "dall",
-   "fr": [
-    542,
-    1
-   ],
-   "w": 87,
-   "h": 112,
-   "solid": [
-    10,
-    13
-   ],
-   "key": "dd_house24"
-  },
-  {
-   "sheet": "dall",
-   "fr": [
-    630,
-    1
-   ],
-   "w": 119,
-   "h": 105,
-   "solid": [
-    14,
-    13
-   ],
-   "key": "dd_house41"
-  },
-  {
-   "sheet": "dall",
-   "fr": [
-    750,
-    1
-   ],
-   "w": 119,
-   "h": 105,
-   "solid": [
-    14,
-    13
-   ],
-   "key": "dd_house42"
-  },
-  {
-   "sheet": "dall",
-   "fr": [
-    870,
-    1
-   ],
-   "w": 119,
-   "h": 105,
-   "solid": [
-    14,
-    13
-   ],
-   "key": "dd_house43"
-  },
-  {
-   "sheet": "dall",
-   "fr": [
-    1,
-    126
-   ],
-   "w": 119,
-   "h": 105,
-   "solid": [
-    14,
-    13
-   ],
-   "key": "dd_house44"
-  },
-  {
-   "sheet": "dall",
-   "fr": [
-    121,
-    126
-   ],
-   "w": 41,
-   "h": 96,
-   "lowProp": true,
-   "key": "dd_rug1"
-  },
-  {
-   "sheet": "dall",
-   "fr": [
-    163,
-    126
-   ],
-   "w": 41,
-   "h": 96,
-   "lowProp": true,
-   "key": "dd_rug2"
-  },
-  {
-   "sheet": "dall",
-   "fr": [
-    205,
-    126
-   ],
-   "w": 111,
-   "h": 96,
-   "solid": [
-    13,
-    13
-   ],
-   "key": "dd_house31"
-  },
-  {
-   "sheet": "dall",
-   "fr": [
-    317,
-    126
-   ],
-   "w": 111,
-   "h": 96,
-   "solid": [
-    13,
-    13
-   ],
-   "key": "dd_house32"
-  },
-  {
-   "sheet": "dall",
-   "fr": [
-    429,
-    126
-   ],
-   "w": 111,
-   "h": 96,
-   "solid": [
-    13,
-    13
-   ],
-   "key": "dd_house33"
-  },
-  {
-   "sheet": "dall",
-   "fr": [
-    541,
-    126
-   ],
-   "w": 111,
-   "h": 96,
-   "solid": [
-    13,
-    13
-   ],
-   "key": "dd_house34"
-  },
-  {
-   "sheet": "dall",
-   "fr": [
-    653,
-    126
-   ],
-   "w": 63,
-   "h": 74,
-   "solid": [
-    7,
-    13
-   ],
-   "key": "dd_house11"
-  },
-  {
-   "sheet": "dall",
-   "fr": [
-    717,
-    126
-   ],
-   "w": 63,
-   "h": 74,
-   "solid": [
-    7,
-    13
-   ],
-   "key": "dd_house12"
-  },
-  {
-   "sheet": "dall",
-   "fr": [
-    781,
-    126
-   ],
-   "w": 63,
-   "h": 74,
-   "solid": [
-    7,
-    13
-   ],
-   "key": "dd_house13"
-  },
-  {
-   "sheet": "dall",
-   "fr": [
-    845,
-    126
-   ],
-   "w": 63,
-   "h": 74,
-   "solid": [
-    7,
-    13
-   ],
-   "key": "dd_house14"
-  },
-  {
-   "sheet": "dall",
-   "fr": [
-    909,
-    126
-   ],
-   "w": 21,
-   "h": 66,
-   "solid": [
-    4,
-    13
-   ],
-   "key": "dd_obel1"
-  },
-  {
-   "sheet": "dall",
-   "fr": [
-    931,
-    126
-   ],
-   "w": 21,
-   "h": 66,
-   "solid": [
-    4,
-    13
-   ],
-   "key": "dd_obel2"
-  },
-  {
-   "sheet": "dall",
-   "fr": [
-    953,
-    126
-   ],
-   "w": 65,
-   "h": 59,
-   "solid": [
-    8,
-    13
-   ],
-   "key": "dd_acacia1"
-  },
-  {
-   "sheet": "dall",
-   "fr": [
-    1,
-    232
-   ],
-   "w": 39,
-   "h": 58,
-   "solid": [
-    4,
-    13
-   ],
-   "key": "dd_htree1"
-  },
-  {
-   "sheet": "dall",
-   "fr": [
-    41,
-    232
-   ],
-   "w": 36,
-   "h": 57,
-   "solid": [
-    4,
-    13
-   ],
-   "key": "dd_dtree1"
-  },
-  {
-   "sheet": "dall",
-   "fr": [
-    78,
-    232
-   ],
+   "name": "Данжеон 272·32",
+   "sheet": "dg_obj",
    "w": 32,
-   "h": 51,
-   "solid": [
-    4,
-    13
-   ],
-   "key": "dd_pergola1"
-  },
-  {
-   "sheet": "dall",
-   "fr": [
-    111,
-    232
-   ],
-   "w": 39,
-   "h": 49,
-   "solid": [
-    4,
-    13
-   ],
-   "key": "dd_palm1"
-  },
-  {
-   "sheet": "dall",
-   "fr": [
-    151,
-    232
-   ],
-   "w": 16,
-   "h": 48,
-   "solid": [
-    4,
-    13
-   ],
-   "key": "dd_ladder1"
-  },
-  {
-   "sheet": "dall",
-   "fr": [
-    168,
-    232
-   ],
-   "w": 41,
-   "h": 47,
-   "solid": [
-    5,
-    13
-   ],
-   "key": "dd_fence3"
-  },
-  {
-   "sheet": "dall",
-   "fr": [
-    210,
-    232
-   ],
-   "w": 9,
-   "h": 46,
-   "solid": [
-    4,
-    13
-   ],
-   "key": "dd_fence1"
-  },
-  {
-   "sheet": "dall",
-   "fr": [
-    220,
-    232
-   ],
-   "w": 29,
-   "h": 43,
-   "solid": [
-    4,
-    13
-   ],
-   "key": "dd_palm_b1"
-  },
-  {
-   "sheet": "dall",
-   "fr": [
-    250,
-    232
-   ],
-   "w": 65,
-   "h": 40,
-   "solid": [
-    8,
-    13
-   ],
-   "key": "dd_acacia2"
-  },
-  {
-   "sheet": "dall",
-   "fr": [
-    316,
-    232
-   ],
-   "w": 31,
-   "h": 39,
-   "solid": [
-    10,
-    16
-   ],
-   "key": "dd_bones9"
-  },
-  {
-   "sheet": "dall",
-   "fr": [
-    348,
-    232
-   ],
-   "w": 39,
-   "h": 35,
-   "solid": [
-    13,
-    16
-   ],
-   "key": "dd_palm2"
-  },
-  {
-   "sheet": "dall",
-   "fr": [
-    388,
-    232
-   ],
-   "w": 28,
-   "h": 30,
-   "solid": [
-    9,
-    16
-   ],
-   "key": "dd_palm_b2"
-  },
-  {
-   "sheet": "dall",
-   "fr": [
-    417,
-    232
-   ],
-   "w": 25,
-   "h": 28,
-   "solid": [
-    8,
-    16
-   ],
-   "key": "dd_bones16"
-  },
-  {
-   "sheet": "dall",
-   "fr": [
-    443,
-    232
-   ],
-   "w": 11,
-   "h": 27,
-   "solid": [
-    4,
-    16
-   ],
-   "key": "dd_cactus19"
-  },
-  {
-   "sheet": "dall",
-   "fr": [
-    455,
-    232
-   ],
-   "w": 13,
-   "h": 27,
-   "solid": [
-    4,
-    16
-   ],
-   "key": "dd_cactus20"
-  },
-  {
-   "sheet": "dall",
-   "fr": [
-    469,
-    232
-   ],
-   "w": 13,
-   "h": 27,
-   "solid": [
-    4,
-    16
-   ],
-   "key": "dd_cactus21"
-  },
-  {
-   "sheet": "dall",
-   "fr": [
-    483,
-    232
-   ],
-   "w": 15,
-   "h": 27,
-   "solid": [
-    5,
-    16
-   ],
-   "key": "dd_cactus22"
-  },
-  {
-   "sheet": "dall",
-   "fr": [
-    499,
-    232
-   ],
-   "w": 16,
-   "h": 27,
-   "solid": [
-    5,
-    16
-   ],
-   "key": "dd_cactus23"
-  },
-  {
-   "sheet": "dall",
-   "fr": [
-    516,
-    232
-   ],
-   "w": 11,
-   "h": 27,
-   "solid": [
-    4,
-    16
-   ],
-   "key": "dd_cactus31"
-  },
-  {
-   "sheet": "dall",
-   "fr": [
-    528,
-    232
-   ],
-   "w": 13,
-   "h": 27,
-   "solid": [
-    4,
-    16
-   ],
-   "key": "dd_cactus32"
-  },
-  {
-   "sheet": "dall",
-   "fr": [
-    542,
-    232
-   ],
-   "w": 13,
-   "h": 27,
-   "solid": [
-    4,
-    16
-   ],
-   "key": "dd_cactus33"
-  },
-  {
-   "sheet": "dall",
-   "fr": [
-    556,
-    232
-   ],
-   "w": 15,
-   "h": 27,
-   "solid": [
-    5,
-    16
-   ],
-   "key": "dd_cactus34"
-  },
-  {
-   "sheet": "dall",
-   "fr": [
-    572,
-    232
-   ],
-   "w": 16,
-   "h": 27,
-   "solid": [
-    5,
-    16
-   ],
-   "key": "dd_cactus35"
-  },
-  {
-   "sheet": "dall",
-   "fr": [
-    589,
-    232
-   ],
-   "w": 11,
-   "h": 27,
-   "solid": [
-    4,
-    16
-   ],
-   "key": "dd_cactus45"
-  },
-  {
-   "sheet": "dall",
-   "fr": [
-    601,
-    232
-   ],
-   "w": 13,
-   "h": 27,
-   "solid": [
-    4,
-    16
-   ],
-   "key": "dd_cactus46"
-  },
-  {
-   "sheet": "dall",
-   "fr": [
-    615,
-    232
-   ],
-   "w": 13,
-   "h": 27,
-   "solid": [
-    4,
-    16
-   ],
-   "key": "dd_cactus47"
-  },
-  {
-   "sheet": "dall",
-   "fr": [
-    629,
-    232
-   ],
-   "w": 15,
-   "h": 27,
-   "solid": [
-    5,
-    16
-   ],
-   "key": "dd_cactus48"
-  },
-  {
-   "sheet": "dall",
-   "fr": [
-    645,
-    232
-   ],
-   "w": 16,
-   "h": 27,
-   "solid": [
-    5,
-    16
-   ],
-   "key": "dd_cactus49"
-  },
-  {
-   "sheet": "dall",
-   "fr": [
-    662,
-    232
-   ],
-   "w": 11,
-   "h": 26,
-   "solid": [
-    4,
-    16
-   ],
-   "key": "dd_cactus1"
-  },
-  {
-   "sheet": "dall",
-   "fr": [
-    674,
-    232
-   ],
-   "w": 13,
-   "h": 26,
-   "solid": [
-    4,
-    16
-   ],
-   "key": "dd_cactus2"
-  },
-  {
-   "sheet": "dall",
-   "fr": [
-    688,
-    232
-   ],
-   "w": 13,
-   "h": 26,
-   "solid": [
-    4,
-    16
-   ],
-   "key": "dd_cactus3"
-  },
-  {
-   "sheet": "dall",
-   "fr": [
-    702,
-    232
-   ],
-   "w": 15,
-   "h": 26,
-   "solid": [
-    5,
-    16
-   ],
-   "key": "dd_cactus4"
-  },
-  {
-   "sheet": "dall",
-   "fr": [
-    718,
-    232
-   ],
-   "w": 16,
-   "h": 26,
-   "solid": [
-    5,
-    16
-   ],
-   "key": "dd_cactus5"
-  },
-  {
-   "sheet": "dall",
-   "fr": [
-    735,
-    232
-   ],
-   "w": 13,
-   "h": 26,
-   "solid": [
-    4,
-    16
-   ],
-   "key": "dd_cactus10"
-  },
-  {
-   "sheet": "dall",
-   "fr": [
-    749,
-    232
-   ],
-   "w": 17,
-   "h": 26,
-   "solid": [
-    5,
-    16
-   ],
-   "key": "dd_cactus11"
-  },
-  {
-   "sheet": "dall",
-   "fr": [
-    767,
-    232
-   ],
-   "w": 17,
-   "h": 26,
-   "solid": [
-    5,
-    16
-   ],
-   "key": "dd_cactus12"
-  },
-  {
-   "sheet": "dall",
-   "fr": [
-    785,
-    232
-   ],
-   "w": 21,
-   "h": 26,
-   "solid": [
-    7,
-    16
-   ],
-   "key": "dd_cactus13"
-  },
-  {
-   "sheet": "dall",
-   "fr": [
-    807,
-    232
-   ],
-   "w": 19,
-   "h": 26,
-   "solid": [
-    6,
-    16
-   ],
-   "key": "dd_cactus14"
-  },
-  {
-   "sheet": "dall",
-   "fr": [
-    827,
-    232
-   ],
-   "w": 13,
-   "h": 26,
-   "solid": [
-    4,
-    16
-   ],
-   "key": "dd_cactus25"
-  },
-  {
-   "sheet": "dall",
-   "fr": [
-    841,
-    232
-   ],
-   "w": 17,
-   "h": 26,
-   "solid": [
-    5,
-    16
-   ],
-   "key": "dd_cactus26"
-  },
-  {
-   "sheet": "dall",
-   "fr": [
-    859,
-    232
-   ],
-   "w": 17,
-   "h": 26,
-   "solid": [
-    5,
-    16
-   ],
-   "key": "dd_cactus27"
-  },
-  {
-   "sheet": "dall",
-   "fr": [
-    877,
-    232
-   ],
-   "w": 21,
-   "h": 26,
-   "solid": [
-    7,
-    16
-   ],
-   "key": "dd_cactus28"
-  },
-  {
-   "sheet": "dall",
-   "fr": [
-    899,
-    232
-   ],
-   "w": 19,
-   "h": 26,
-   "solid": [
-    6,
-    16
-   ],
-   "key": "dd_cactus29"
-  },
-  {
-   "sheet": "dall",
-   "fr": [
-    919,
-    232
-   ],
-   "w": 13,
-   "h": 26,
-   "solid": [
-    4,
-    16
-   ],
-   "key": "dd_cactus38"
-  },
-  {
-   "sheet": "dall",
-   "fr": [
-    933,
-    232
-   ],
-   "w": 17,
-   "h": 26,
-   "solid": [
-    5,
-    16
-   ],
-   "key": "dd_cactus39"
-  },
-  {
-   "sheet": "dall",
-   "fr": [
-    951,
-    232
-   ],
-   "w": 17,
-   "h": 26,
-   "solid": [
-    5,
-    16
-   ],
-   "key": "dd_cactus40"
-  },
-  {
-   "sheet": "dall",
-   "fr": [
-    969,
-    232
-   ],
-   "w": 21,
-   "h": 26,
-   "solid": [
-    7,
-    16
-   ],
-   "key": "dd_cactus41"
-  },
-  {
-   "sheet": "dall",
-   "fr": [
-    991,
-    232
-   ],
-   "w": 19,
-   "h": 26,
-   "solid": [
-    6,
-    16
-   ],
-   "key": "dd_cactus42"
-  },
-  {
-   "sheet": "dall",
-   "fr": [
-    1,
-    291
-   ],
-   "w": 13,
-   "h": 26,
-   "solid": [
-    4,
-    16
-   ],
-   "key": "dd_cactus52"
-  },
-  {
-   "sheet": "dall",
-   "fr": [
-    15,
-    291
-   ],
-   "w": 17,
-   "h": 26,
-   "solid": [
-    5,
-    16
-   ],
-   "key": "dd_cactus53"
-  },
-  {
-   "sheet": "dall",
-   "fr": [
-    33,
-    291
-   ],
-   "w": 17,
-   "h": 26,
-   "solid": [
-    5,
-    16
-   ],
-   "key": "dd_cactus54"
-  },
-  {
-   "sheet": "dall",
-   "fr": [
-    51,
-    291
-   ],
-   "w": 21,
-   "h": 26,
-   "solid": [
-    7,
-    16
-   ],
-   "key": "dd_cactus55"
-  },
-  {
-   "sheet": "dall",
-   "fr": [
-    73,
-    291
-   ],
-   "w": 19,
-   "h": 26,
-   "solid": [
-    6,
-    16
-   ],
-   "key": "dd_cactus56"
-  },
-  {
-   "sheet": "dall",
-   "fr": [
-    93,
-    291
-   ],
-   "w": 15,
-   "h": 26,
-   "solid": [
-    5,
-    16
-   ],
-   "key": "dd_obels1"
-  },
-  {
-   "sheet": "dall",
-   "fr": [
-    109,
-    291
-   ],
-   "w": 15,
-   "h": 26,
-   "solid": [
-    5,
-    16
-   ],
-   "key": "dd_obels2"
-  },
-  {
-   "sheet": "dall",
-   "fr": [
-    125,
-    291
-   ],
-   "w": 20,
-   "h": 25,
-   "solid": [
-    6,
-    16
-   ],
-   "key": "dd_bones11"
-  },
-  {
-   "sheet": "dall",
-   "fr": [
-    146,
-    291
-   ],
-   "w": 17,
-   "h": 24,
-   "solid": [
-    5,
-    16
-   ],
-   "key": "dd_cactus36"
-  },
-  {
-   "sheet": "dall",
-   "fr": [
-    164,
-    291
-   ],
-   "w": 17,
-   "h": 24,
-   "solid": [
-    5,
-    16
-   ],
-   "key": "dd_cactus43"
-  },
-  {
-   "sheet": "dall",
-   "fr": [
-    182,
-    291
-   ],
-   "w": 17,
-   "h": 24,
-   "solid": [
-    5,
-    16
-   ],
-   "key": "dd_cactus50"
-  },
-  {
-   "sheet": "dall",
-   "fr": [
-    200,
-    291
-   ],
-   "w": 17,
-   "h": 23,
-   "solid": [
-    5,
-    16
-   ],
-   "key": "dd_cactus37"
-  },
-  {
-   "sheet": "dall",
-   "fr": [
-    218,
-    291
-   ],
-   "w": 17,
-   "h": 23,
-   "solid": [
-    5,
-    16
-   ],
-   "key": "dd_cactus44"
-  },
-  {
-   "sheet": "dall",
-   "fr": [
-    236,
-    291
-   ],
-   "w": 17,
-   "h": 23,
-   "solid": [
-    5,
-    16
-   ],
-   "key": "dd_cactus51"
-  },
-  {
-   "sheet": "dall",
-   "fr": [
-    254,
-    291
-   ],
-   "w": 19,
-   "h": 22,
-   "lowProp": true,
-   "key": "dd_leaves1"
-  },
-  {
-   "sheet": "dall",
-   "fr": [
-    274,
-    291
-   ],
-   "w": 19,
-   "h": 22,
-   "lowProp": true,
-   "key": "dd_leavesd1"
-  },
-  {
-   "sheet": "dall",
-   "fr": [
-    294,
-    291
-   ],
-   "w": 15,
-   "h": 21,
-   "solid": [
-    5,
-    16
-   ],
-   "key": "dd_cactus24"
-  },
-  {
-   "sheet": "dall",
-   "fr": [
-    310,
-    291
-   ],
-   "w": 14,
-   "h": 21,
-   "solid": [
-    4,
-    16
-   ],
-   "key": "dd_cactus30"
-  },
-  {
-   "sheet": "dall",
-   "fr": [
-    325,
-    291
-   ],
-   "w": 15,
-   "h": 21,
-   "solid": [
-    5,
-    16
-   ],
-   "key": "dd_bones1"
-  },
-  {
-   "sheet": "dall",
-   "fr": [
-    341,
-    291
-   ],
-   "w": 15,
-   "h": 21,
-   "solid": [
-    5,
-    16
-   ],
-   "key": "dd_bones3"
-  },
-  {
-   "sheet": "dall",
-   "fr": [
-    357,
-    291
-   ],
-   "w": 15,
-   "h": 21,
-   "solid": [
-    5,
-    16
-   ],
-   "key": "dd_bones5"
-  },
-  {
-   "sheet": "dall",
-   "fr": [
-    373,
-    291
-   ],
-   "w": 11,
-   "h": 21,
-   "solid": [
-    4,
-    16
-   ],
-   "key": "dd_bones7"
-  },
-  {
-   "sheet": "dall",
-   "fr": [
-    385,
-    291
-   ],
-   "w": 11,
-   "h": 21,
-   "solid": [
-    4,
-    16
-   ],
-   "key": "dd_bones8"
-  },
-  {
-   "sheet": "dall",
-   "fr": [
-    397,
-    291
-   ],
-   "w": 20,
-   "h": 19,
-   "solid": [
-    6,
-    16
-   ],
-   "key": "dd_rock3"
-  },
-  {
-   "sheet": "dall",
-   "fr": [
-    418,
-    291
-   ],
-   "w": 23,
-   "h": 19,
-   "solid": [
-    7,
-    16
-   ],
-   "key": "dd_rock7"
-  },
-  {
-   "sheet": "dall",
-   "fr": [
-    442,
-    291
-   ],
-   "w": 7,
-   "h": 16,
-   "lowProp": true,
-   "key": "dd_bones2"
-  },
-  {
-   "sheet": "dall",
-   "fr": [
-    450,
-    291
-   ],
-   "w": 7,
-   "h": 16,
-   "lowProp": true,
-   "key": "dd_bones4"
-  },
-  {
-   "sheet": "dall",
-   "fr": [
-    458,
-    291
-   ],
-   "w": 7,
-   "h": 16,
-   "lowProp": true,
-   "key": "dd_bones6"
-  },
-  {
-   "sheet": "dall",
-   "fr": [
-    466,
-    291
-   ],
-   "w": 7,
-   "h": 16,
-   "lowProp": true,
-   "key": "dd_bones14"
-  },
-  {
-   "sheet": "dall",
-   "fr": [
-    474,
-    291
-   ],
-   "w": 8,
-   "h": 16,
-   "lowProp": true,
-   "key": "dd_bones17"
-  },
-  {
-   "sheet": "dall",
-   "fr": [
-    483,
-    291
-   ],
-   "w": 20,
-   "h": 16,
-   "lowProp": true,
-   "key": "dd_bones19"
-  },
-  {
-   "sheet": "dall",
-   "fr": [
-    504,
-    291
-   ],
-   "w": 8,
-   "h": 16,
-   "lowProp": true,
-   "key": "dd_bones20"
-  },
-  {
-   "sheet": "dall",
-   "fr": [
-    513,
-    291
-   ],
-   "w": 8,
-   "h": 16,
-   "lowProp": true,
-   "key": "dd_bones21"
-  },
-  {
-   "sheet": "dall",
-   "fr": [
-    522,
-    291
-   ],
-   "w": 14,
-   "h": 16,
-   "lowProp": true,
-   "key": "dd_pot1"
-  },
-  {
-   "sheet": "dall",
-   "fr": [
-    537,
-    291
-   ],
-   "w": 10,
-   "h": 16,
-   "lowProp": true,
-   "key": "dd_pot4"
-  },
-  {
-   "sheet": "dall",
-   "fr": [
-    548,
-    291
-   ],
-   "w": 16,
-   "h": 16,
-   "lowProp": true,
-   "key": "dd_wsack1"
-  },
-  {
-   "sheet": "dall",
-   "fr": [
-    565,
-    291
-   ],
-   "w": 14,
-   "h": 15,
-   "lowProp": true,
-   "key": "dd_cactus7"
-  },
-  {
-   "sheet": "dall",
-   "fr": [
-    580,
-    291
-   ],
-   "w": 14,
-   "h": 15,
-   "lowProp": true,
-   "key": "dd_cactus9"
-  },
-  {
-   "sheet": "dall",
-   "fr": [
-    595,
-    291
-   ],
-   "w": 14,
-   "h": 15,
-   "lowProp": true,
-   "key": "dd_cactus16"
-  },
-  {
-   "sheet": "dall",
-   "fr": [
-    610,
-    291
-   ],
-   "w": 14,
-   "h": 15,
-   "lowProp": true,
-   "key": "dd_cactus18"
-  },
-  {
-   "sheet": "dall",
-   "fr": [
-    625,
-    291
-   ],
-   "w": 13,
-   "h": 15,
-   "lowProp": true,
-   "key": "dd_dbush2"
-  },
-  {
-   "sheet": "dall",
-   "fr": [
-    639,
-    291
-   ],
-   "w": 20,
-   "h": 15,
-   "lowProp": true,
-   "key": "dd_rock9"
-  },
-  {
-   "sheet": "dall",
-   "fr": [
-    660,
-    291
-   ],
-   "w": 16,
-   "h": 15,
-   "lowProp": true,
-   "key": "dd_rock10"
-  },
-  {
-   "sheet": "dall",
-   "fr": [
-    677,
-    291
-   ],
-   "w": 13,
-   "h": 15,
-   "lowProp": true,
-   "key": "dd_rock12"
-  },
-  {
-   "sheet": "dall",
-   "fr": [
-    691,
-    291
-   ],
-   "w": 15,
-   "h": 15,
-   "lowProp": true,
-   "key": "dd_rock13"
-  },
-  {
-   "sheet": "dall",
-   "fr": [
-    707,
-    291
-   ],
-   "w": 37,
-   "h": 15,
-   "solid": [
-    12,
-    13
-   ],
-   "key": "dd_fence2"
-  },
-  {
-   "sheet": "dall",
-   "fr": [
-    745,
-    291
-   ],
-   "w": 17,
-   "h": 14,
-   "lowProp": true,
-   "key": "dd_acacia3"
-  },
-  {
-   "sheet": "dall",
-   "fr": [
-    763,
-    291
-   ],
-   "w": 12,
-   "h": 14,
-   "lowProp": true,
-   "key": "dd_amba1"
-  },
-  {
-   "sheet": "dall",
-   "fr": [
-    776,
-    291
-   ],
-   "w": 13,
-   "h": 14,
-   "lowProp": true,
-   "key": "dd_amba3"
-  },
-  {
-   "sheet": "dall",
-   "fr": [
-    790,
-    291
-   ],
-   "w": 15,
-   "h": 14,
-   "lowProp": true,
-   "key": "dd_fern1"
-  },
-  {
-   "sheet": "dall",
-   "fr": [
-    806,
-    291
-   ],
-   "w": 15,
-   "h": 14,
-   "lowProp": true,
-   "key": "dd_fernd1"
-  },
-  {
-   "sheet": "dall",
-   "fr": [
-    822,
-    291
-   ],
-   "w": 15,
-   "h": 14,
-   "lowProp": true,
-   "key": "dd_fence4"
-  },
-  {
-   "sheet": "dall",
-   "fr": [
-    838,
-    291
-   ],
-   "w": 13,
-   "h": 14,
-   "lowProp": true,
-   "key": "dd_pot2"
-  },
-  {
-   "sheet": "dall",
-   "fr": [
-    852,
-    291
-   ],
-   "w": 12,
-   "h": 14,
-   "lowProp": true,
-   "key": "dd_pot3"
-  },
-  {
-   "sheet": "dall",
-   "fr": [
-    865,
-    291
-   ],
-   "w": 12,
-   "h": 13,
-   "lowProp": true,
-   "key": "dd_cactus6"
-  },
-  {
-   "sheet": "dall",
-   "fr": [
-    878,
-    291
-   ],
-   "w": 12,
-   "h": 13,
-   "lowProp": true,
-   "key": "dd_cactus8"
-  },
-  {
-   "sheet": "dall",
-   "fr": [
-    891,
-    291
-   ],
-   "w": 12,
-   "h": 13,
-   "lowProp": true,
-   "key": "dd_cactus15"
-  },
-  {
-   "sheet": "dall",
-   "fr": [
-    904,
-    291
-   ],
-   "w": 12,
-   "h": 13,
-   "lowProp": true,
-   "key": "dd_cactus17"
-  },
-  {
-   "sheet": "dall",
-   "fr": [
-    917,
-    291
-   ],
-   "w": 12,
-   "h": 13,
-   "lowProp": true,
-   "key": "dd_amba2"
-  },
-  {
-   "sheet": "dall",
-   "fr": [
-    930,
-    291
-   ],
-   "w": 7,
-   "h": 13,
-   "lowProp": true,
-   "key": "dd_bones15"
-  },
-  {
-   "sheet": "dall",
-   "fr": [
-    938,
-    291
-   ],
-   "w": 8,
-   "h": 13,
-   "lowProp": true,
-   "key": "dd_bones18"
-  },
-  {
-   "sheet": "dall",
-   "fr": [
-    947,
-    291
-   ],
-   "w": 8,
-   "h": 13,
-   "lowProp": true,
-   "key": "dd_bones23"
-  },
-  {
-   "sheet": "dall",
-   "fr": [
-    956,
-    291
-   ],
-   "w": 8,
-   "h": 13,
-   "lowProp": true,
-   "key": "dd_bones24"
-  },
-  {
-   "sheet": "dall",
-   "fr": [
-    965,
-    291
-   ],
-   "w": 8,
-   "h": 13,
-   "lowProp": true,
-   "key": "dd_bones25"
-  },
-  {
-   "sheet": "dall",
-   "fr": [
-    974,
-    291
-   ],
-   "w": 8,
-   "h": 13,
-   "lowProp": true,
-   "key": "dd_bones26"
-  },
-  {
-   "sheet": "dall",
-   "fr": [
-    983,
-    291
-   ],
-   "w": 13,
-   "h": 12,
-   "lowProp": true,
-   "key": "dd_rock11"
-  },
-  {
-   "sheet": "dall",
-   "fr": [
-    997,
-    291
-   ],
-   "w": 15,
-   "h": 12,
-   "lowProp": true,
-   "key": "dd_rock14"
-  },
-  {
-   "sheet": "dall",
-   "fr": [
-    1,
-    318
-   ],
-   "w": 20,
-   "h": 12,
-   "lowProp": true,
-   "key": "dd_mat1"
-  },
-  {
-   "sheet": "dall",
-   "fr": [
-    22,
-    318
-   ],
-   "w": 9,
-   "h": 11,
-   "lowProp": true,
-   "key": "dd_palm3"
-  },
-  {
-   "sheet": "dall",
-   "fr": [
-    32,
-    318
-   ],
-   "w": 11,
-   "h": 11,
-   "lowProp": true,
-   "key": "dd_dbush1"
-  },
-  {
-   "sheet": "dall",
-   "fr": [
-    44,
-    318
-   ],
-   "w": 7,
-   "h": 11,
-   "lowProp": true,
-   "key": "dd_gpot1"
-  },
-  {
-   "sheet": "dall",
-   "fr": [
-    52,
-    318
-   ],
-   "w": 13,
-   "h": 11,
-   "lowProp": true,
-   "key": "dd_gpot2"
-  },
-  {
-   "sheet": "dall",
-   "fr": [
-    66,
-    318
-   ],
-   "w": 8,
-   "h": 11,
-   "lowProp": true,
-   "key": "dd_gpot3"
-  },
-  {
-   "sheet": "dall",
-   "fr": [
-    75,
-    318
-   ],
-   "w": 9,
-   "h": 10,
-   "lowProp": true,
-   "key": "dd_palm_b3"
-  },
-  {
-   "sheet": "dall",
-   "fr": [
-    85,
-    318
-   ],
-   "w": 11,
-   "h": 10,
-   "lowProp": true,
-   "key": "dd_rock1"
-  },
-  {
-   "sheet": "dall",
-   "fr": [
-    97,
-    318
-   ],
-   "w": 9,
-   "h": 10,
-   "lowProp": true,
-   "key": "dd_rock4"
-  },
-  {
-   "sheet": "dall",
-   "fr": [
-    107,
-    318
-   ],
-   "w": 13,
-   "h": 10,
-   "lowProp": true,
-   "key": "dd_rock5"
-  },
-  {
-   "sheet": "dall",
-   "fr": [
-    121,
-    318
-   ],
-   "w": 11,
-   "h": 10,
-   "lowProp": true,
-   "key": "dd_rock8"
-  },
-  {
-   "sheet": "dall",
-   "fr": [
-    133,
-    318
-   ],
-   "w": 6,
-   "h": 10,
-   "lowProp": true,
-   "key": "dd_bones10"
-  },
-  {
-   "sheet": "dall",
-   "fr": [
-    140,
-    318
-   ],
-   "w": 6,
-   "h": 10,
-   "lowProp": true,
-   "key": "dd_bones12"
-  },
-  {
-   "sheet": "dall",
-   "fr": [
-    147,
-    318
-   ],
-   "w": 6,
-   "h": 10,
-   "lowProp": true,
-   "key": "dd_bones13"
-  },
-  {
-   "sheet": "dall",
-   "fr": [
-    154,
-    318
-   ],
-   "w": 6,
-   "h": 10,
-   "lowProp": true,
-   "key": "dd_bones22"
-  },
-  {
-   "sheet": "dall",
-   "fr": [
-    161,
-    318
-   ],
-   "w": 6,
-   "h": 10,
-   "lowProp": true,
-   "key": "dd_bones27"
-  },
-  {
-   "sheet": "dall",
-   "fr": [
-    168,
-    318
-   ],
-   "w": 6,
-   "h": 10,
-   "lowProp": true,
-   "key": "dd_bones28"
-  },
-  {
-   "sheet": "dall",
-   "fr": [
-    175,
-    318
-   ],
-   "w": 6,
-   "h": 10,
-   "lowProp": true,
-   "key": "dd_bones29"
-  },
-  {
-   "sheet": "dall",
-   "fr": [
-    182,
-    318
-   ],
-   "w": 10,
-   "h": 9,
-   "lowProp": true,
-   "key": "dd_rock2"
-  },
-  {
-   "sheet": "dall",
-   "fr": [
-    193,
-    318
-   ],
-   "w": 12,
-   "h": 9,
-   "lowProp": true,
-   "key": "dd_rock6"
-  },
-  {
-   "sheet": "dall",
-   "fr": [
-    206,
-    318
-   ],
-   "w": 11,
-   "h": 9,
-   "lowProp": true,
-   "key": "dd_pot5"
-  },
-  {
-   "sheet": "dall",
-   "fr": [
-    218,
-    318
-   ],
-   "w": 4,
-   "h": 4,
-   "lowProp": true,
-   "key": "dd_grass1"
-  },
-  {
-   "sheet": "dall",
-   "fr": [
-    223,
-    318
-   ],
-   "w": 5,
-   "h": 4,
-   "lowProp": true,
-   "key": "dd_grass2"
-  },
-  {
-   "sheet": "dall",
-   "fr": [
-    229,
-    318
-   ],
-   "w": 4,
-   "h": 4,
-   "lowProp": true,
-   "key": "dd_grass3"
-  },
-  {
-   "sheet": "dall",
-   "fr": [
-    234,
-    318
-   ],
-   "w": 5,
-   "h": 4,
-   "lowProp": true,
-   "key": "dd_grass4"
-  },
-  {
-   "sheet": "dall",
-   "fr": [
-    1,
-    331
-   ],
-   "w": 16,
-   "h": 16,
-   "solid": [
-    6,
-    12
-   ],
-   "anim": [
-    6,
-    8
-   ],
-   "key": "dd_campfire"
-  },
-  {
-   "sheet": "dall",
-   "fr": [
-    1,
-    348
-   ],
-   "w": 16,
-   "h": 16,
-   "solid": [
-    7,
-    10
-   ],
-   "anim": [
-    7,
-    8
-   ],
-   "key": "dd_firepit"
-  },
-  {
-   "sheet": "dall",
-   "fr": [
-    1,
-    365
-   ],
-   "w": 16,
-   "h": 16,
-   "lowProp": true,
-   "anim": [
-    36,
-    12
-   ],
-   "key": "dd_flies"
-  },
-  {
-   "sheet": "dall",
-   "fr": [
-    1,
-    382
-   ],
-   "w": 16,
-   "h": 16,
-   "lowProp": true,
-   "anim": [
-    8,
-    6
-   ],
-   "key": "dd_agrass1"
-  },
-  {
-   "sheet": "dall",
-   "fr": [
-    1,
-    399
-   ],
-   "w": 16,
-   "h": 16,
-   "lowProp": true,
-   "anim": [
-    8,
-    6
-   ],
-   "key": "dd_agrass2"
-  },
-  {
-   "sheet": "dall",
-   "fr": [
-    1,
-    416
-   ],
-   "w": 16,
-   "h": 16,
-   "lowProp": true,
-   "anim": [
-    8,
-    6
-   ],
-   "key": "dd_agrass3"
-  },
-  {
-   "sheet": "vprops",
-   "fr": [
-    1,
-    1
-   ],
-   "w": 13,
-   "h": 16,
-   "solid": [
-    5,
-    12
-   ],
-   "key": "v_spike1"
-  },
-  {
-   "sheet": "vprops",
-   "fr": [
-    15,
-    1
-   ],
-   "w": 8,
-   "h": 16,
-   "solid": [
-    5,
-    12
-   ],
-   "key": "v_spike2"
-  },
-  {
-   "sheet": "vprops",
-   "fr": [
-    24,
-    1
-   ],
-   "w": 10,
-   "h": 12,
-   "solid": [
-    5,
-    12
-   ],
-   "key": "v_spike3"
-  },
-  {
-   "sheet": "vprops",
-   "fr": [
-    35,
-    1
-   ],
-   "w": 14,
-   "h": 16,
-   "solid": [
-    5,
-    12
-   ],
-   "key": "v_spike_hot"
-  },
-  {
-   "sheet": "vprops",
-   "fr": [
-    50,
-    1
-   ],
+   "h": 44,
+   "cat": "dungeon",
+   "mask": true,
+   "gen": true,
+   "key": "dg_272_32",
+   "fr": [
+    272,
+    32
+   ]
+  },
+  {
+   "name": "Данжеон 272·0",
+   "sheet": "dg_obj",
    "w": 32,
-   "h": 30,
-   "solid": [
-    9,
-    15
-   ],
-   "key": "v_crystals"
-  },
-  {
-   "sheet": "vprops",
-   "fr": [
-    83,
-    1
-   ],
-   "w": 47,
    "h": 32,
-   "solid": [
-    12,
-    16
-   ],
-   "key": "v_crys_hot"
+   "cat": "dungeon",
+   "mask": true,
+   "gen": true,
+   "key": "dg_272_0",
+   "fr": [
+    272,
+    0
+   ]
   },
   {
-   "sheet": "vprops",
+   "name": "Данжеон 258·49",
+   "sheet": "dg_obj",
+   "w": 14,
+   "h": 21,
+   "cat": "dungeon",
+   "mask": true,
+   "gen": true,
+   "key": "dg_258_49",
    "fr": [
-    131,
-    1
-   ],
-   "w": 32,
-   "h": 30,
-   "solid": [
-    10,
-    15
-   ],
-   "key": "v_boulder"
+    258,
+    49
+   ]
   },
   {
-   "sheet": "vprops",
+   "name": "Данжеон 256·0",
+   "sheet": "dg_obj",
+   "w": 16,
+   "h": 10,
+   "cat": "dungeon",
+   "mask": true,
+   "gen": true,
+   "key": "dg_256_0",
    "fr": [
-    164,
-    1
-   ],
-   "w": 21,
-   "h": 18,
-   "solid": [
-    10,
-    14
-   ],
-   "key": "v_vent"
+    256,
+    0
+   ]
   },
   {
-   "sheet": "vprops",
-   "fr": [
-    186,
-    1
-   ],
-   "w": 21,
-   "h": 18,
-   "solid": [
-    10,
-    14
-   ],
-   "key": "v_vent_hot"
-  },
-  {
-   "sheet": "vprops",
-   "fr": [
-    208,
-    1
-   ],
-   "w": 24,
-   "h": 37,
-   "solid": [
-    5,
-    12
-   ],
-   "key": "v_tree_fire"
-  },
-  {
-   "sheet": "vprops",
-   "fr": [
-    233,
-    1
-   ],
-   "w": 36,
-   "h": 47,
-   "solid": [
-    6,
-    12
-   ],
-   "key": "v_tree_big"
-  },
-  {
-   "sheet": "vprops",
-   "fr": [
-    270,
-    1
-   ],
-   "w": 15,
-   "h": 14,
-   "lowProp": true,
-   "key": "v_bush_org"
-  },
-  {
-   "sheet": "vprops",
-   "fr": [
-    286,
-    1
-   ],
-   "w": 15,
-   "h": 14,
-   "lowProp": true,
-   "key": "v_bush_blue"
-  },
-  {
-   "sheet": "vprops",
-   "fr": [
-    302,
-    1
-   ],
-   "w": 15,
-   "h": 14,
-   "lowProp": true,
-   "key": "v_bush_pink"
-  },
-  {
-   "sheet": "vprops",
-   "fr": [
-    318,
-    1
-   ],
-   "w": 9,
-   "h": 11,
-   "lowProp": true,
-   "key": "v_sprout"
-  },
-  {
-   "sheet": "vprops",
-   "fr": [
-    328,
-    1
-   ],
-   "w": 37,
-   "h": 15,
-   "solid": [
-    37,
-    14
-   ],
-   "key": "v_fence_h"
-  },
-  {
-   "sheet": "vprops",
-   "fr": [
-    366,
-    1
-   ],
-   "w": 9,
+   "name": "Данжеон 448·17",
+   "sheet": "dg_obj",
+   "w": 48,
    "h": 46,
-   "solid": [
-    9,
-    44
-   ],
-   "key": "v_fence_v"
+   "cat": "dungeon",
+   "mask": true,
+   "gen": true,
+   "key": "dg_448_17",
+   "fr": [
+    448,
+    17
+   ]
   },
   {
-   "sheet": "vprops",
-   "fr": [
-    376,
-    1
-   ],
-   "w": 15,
+   "name": "Данжеон 448·1",
+   "sheet": "dg_obj",
+   "w": 16,
    "h": 14,
-   "solid": [
-    15,
-    13
-   ],
-   "key": "v_fence_end"
-  },
-  {
-   "sheet": "vprops",
-   "fr": [
-    392,
-    1
-   ],
-   "w": 39,
-   "h": 15,
-   "solid": [
-    39,
-    14
-   ],
-   "key": "v_rail_h"
-  },
-  {
-   "sheet": "vprops",
-   "fr": [
-    432,
-    1
-   ],
-   "w": 7,
-   "h": 47,
-   "solid": [
-    7,
-    45
-   ],
-   "key": "v_rail_v"
-  },
-  {
-   "sheet": "vprops",
-   "fr": [
-    440,
-    1
-   ],
-   "w": 7,
-   "h": 15,
-   "solid": [
-    7,
-    14
-   ],
-   "key": "v_rail_end"
-  },
-  {
-   "sheet": "vprops",
+   "cat": "dungeon",
+   "mask": true,
+   "gen": true,
+   "key": "dg_448_1",
    "fr": [
     448,
     1
-   ],
-   "w": 37,
-   "h": 15,
-   "solid": [
-    37,
-    14
-   ],
-   "key": "v_fence_h2"
+   ]
   },
   {
-   "sheet": "vprops",
+   "name": "Данжеон 432·0",
+   "sheet": "dg_obj",
+   "w": 16,
+   "h": 64,
+   "cat": "dungeon",
+   "mask": true,
+   "gen": true,
+   "key": "dg_432_0",
    "fr": [
-    486,
-    1
-   ],
-   "w": 9,
-   "h": 46,
-   "solid": [
-    9,
-    44
-   ],
-   "key": "v_fence_v2"
+    432,
+    0
+   ]
   },
   {
-   "sheet": "vprops",
+   "name": "Данжеон 417·49",
+   "sheet": "dg_obj",
+   "w": 13,
+   "h": 13,
+   "cat": "dungeon",
+   "mask": true,
+   "gen": true,
+   "key": "dg_417_49",
+   "fr": [
+    417,
+    49
+   ]
+  },
+  {
+   "name": "Данжеон 417·33",
+   "sheet": "dg_obj",
+   "w": 13,
+   "h": 13,
+   "cat": "dungeon",
+   "mask": true,
+   "gen": true,
+   "key": "dg_417_33",
+   "fr": [
+    417,
+    33
+   ]
+  },
+  {
+   "name": "Данжеон 416·0",
+   "sheet": "dg_obj",
+   "w": 16,
+   "h": 32,
+   "cat": "dungeon",
+   "mask": true,
+   "gen": true,
+   "key": "dg_416_0",
+   "fr": [
+    416,
+    0
+   ]
+  },
+  {
+   "name": "Данжеон 401·49",
+   "sheet": "dg_obj",
+   "w": 13,
+   "h": 13,
+   "cat": "dungeon",
+   "mask": true,
+   "gen": true,
+   "key": "dg_401_49",
+   "fr": [
+    401,
+    49
+   ]
+  },
+  {
+   "name": "Данжеон 401·33",
+   "sheet": "dg_obj",
+   "w": 13,
+   "h": 13,
+   "cat": "dungeon",
+   "mask": true,
+   "gen": true,
+   "key": "dg_401_33",
+   "fr": [
+    401,
+    33
+   ]
+  },
+  {
+   "name": "Данжеон 400·0",
+   "sheet": "dg_obj",
+   "w": 16,
+   "h": 32,
+   "cat": "dungeon",
+   "mask": true,
+   "gen": true,
+   "key": "dg_400_0",
+   "fr": [
+    400,
+    0
+   ]
+  },
+  {
+   "name": "Данжеон 384·34",
+   "sheet": "dg_obj",
+   "w": 16,
+   "h": 66,
+   "cat": "dungeon",
+   "mask": true,
+   "gen": true,
+   "key": "dg_384_34",
+   "fr": [
+    384,
+    34
+   ]
+  },
+  {
+   "name": "Данжеон 384·0",
+   "sheet": "dg_obj",
+   "w": 16,
+   "h": 32,
+   "cat": "dungeon",
+   "mask": true,
+   "gen": true,
+   "key": "dg_384_0",
+   "fr": [
+    384,
+    0
+   ]
+  },
+  {
+   "name": "Данжеон 466·0",
+   "sheet": "dg_obj",
+   "w": 12,
+   "h": 16,
+   "cat": "dungeon",
+   "mask": true,
+   "gen": true,
+   "key": "dg_466_0",
+   "fr": [
+    466,
+    0
+   ]
+  },
+  {
+   "name": "Данжеон 482·0",
+   "sheet": "dg_obj",
+   "w": 12,
+   "h": 16,
+   "cat": "dungeon",
+   "mask": true,
+   "gen": true,
+   "key": "dg_482_0",
+   "fr": [
+    482,
+    0
+   ]
+  },
+  {
+   "name": "Данжеон 498·0",
+   "sheet": "dg_obj",
+   "w": 12,
+   "h": 32,
+   "cat": "dungeon",
+   "mask": true,
+   "gen": true,
+   "key": "dg_498_0",
+   "fr": [
+    498,
+    0
+   ]
+  },
+  {
+   "name": "Данжеон 4·1",
+   "sheet": "dg_obj",
+   "w": 7,
+   "h": 14,
+   "cat": "dungeon",
+   "mask": true,
+   "gen": true,
+   "key": "dg_4_1",
+   "fr": [
+    4,
+    1
+   ]
+  },
+  {
+   "name": "Данжеон 20·1",
+   "sheet": "dg_obj",
+   "w": 7,
+   "h": 14,
+   "cat": "dungeon",
+   "mask": true,
+   "gen": true,
+   "key": "dg_20_1",
+   "fr": [
+    20,
+    1
+   ]
+  },
+  {
+   "name": "Данжеон 35·1",
+   "sheet": "dg_obj",
+   "w": 9,
+   "h": 14,
+   "cat": "dungeon",
+   "mask": true,
+   "gen": true,
+   "key": "dg_35_1",
+   "fr": [
+    35,
+    1
+   ]
+  },
+  {
+   "name": "Данжеон 51·1",
+   "sheet": "dg_obj",
+   "w": 9,
+   "h": 14,
+   "cat": "dungeon",
+   "mask": true,
+   "gen": true,
+   "key": "dg_51_1",
+   "fr": [
+    51,
+    1
+   ]
+  },
+  {
+   "name": "Данжеон 321·6",
+   "sheet": "dg_obj",
+   "w": 14,
+   "h": 24,
+   "cat": "dungeon",
+   "mask": true,
+   "gen": true,
+   "key": "dg_321_6",
+   "fr": [
+    321,
+    6
+   ]
+  },
+  {
+   "name": "Данжеон 337·6",
+   "sheet": "dg_obj",
+   "w": 14,
+   "h": 24,
+   "cat": "dungeon",
+   "mask": true,
+   "gen": true,
+   "key": "dg_337_6",
+   "fr": [
+    337,
+    6
+   ]
+  },
+  {
+   "name": "Данжеон 353·6",
+   "sheet": "dg_obj",
+   "w": 14,
+   "h": 24,
+   "cat": "dungeon",
+   "mask": true,
+   "gen": true,
+   "key": "dg_353_6",
+   "fr": [
+    353,
+    6
+   ]
+  },
+  {
+   "name": "Данжеон 368·9",
+   "sheet": "dg_obj",
+   "w": 16,
+   "h": 23,
+   "cat": "dungeon",
+   "mask": true,
+   "gen": true,
+   "key": "dg_368_9",
+   "fr": [
+    368,
+    9
+   ]
+  },
+  {
+   "name": "Шафа",
+   "sheet": "dg_obj",
+   "w": 21,
+   "h": 21,
+   "cat": "dungeon",
+   "mask": true,
+   "gen": true,
+   "key": "dg_225_10",
+   "fr": [
+    225,
+    10
+   ]
+  },
+  {
+   "name": "Ящик 2",
+   "sheet": "dg_obj",
+   "w": 20,
+   "h": 20,
+   "cat": "dungeon",
+   "mask": true,
+   "gen": true,
+   "key": "dg_102_11",
+   "fr": [
+    102,
+    11
+   ]
+  },
+  {
+   "name": "Данжеон 132·11",
+   "sheet": "dg_obj",
+   "w": 25,
+   "h": 20,
+   "cat": "dungeon",
+   "mask": true,
+   "gen": true,
+   "key": "dg_132_11",
+   "fr": [
+    132,
+    11
+   ]
+  },
+  {
+   "name": "Данжеон 198·11",
+   "sheet": "dg_obj",
+   "w": 20,
+   "h": 20,
+   "cat": "dungeon",
+   "mask": true,
+   "gen": true,
+   "key": "dg_198_11",
+   "fr": [
+    198,
+    11
+   ]
+  },
+  {
+   "name": "Данжеон 70·12",
+   "sheet": "dg_obj",
+   "w": 20,
+   "h": 19,
+   "cat": "dungeon",
+   "mask": true,
+   "gen": true,
+   "key": "dg_70_12",
+   "fr": [
+    70,
+    12
+   ]
+  },
+  {
+   "name": "Данжеон 166·12",
+   "sheet": "dg_obj",
+   "w": 20,
+   "h": 19,
+   "cat": "dungeon",
+   "mask": true,
+   "gen": true,
+   "key": "dg_166_12",
+   "fr": [
+    166,
+    12
+   ]
+  },
+  {
+   "name": "Данжеон 20·17",
+   "sheet": "dg_obj",
+   "w": 8,
+   "h": 14,
+   "cat": "dungeon",
+   "mask": true,
+   "gen": true,
+   "key": "dg_20_17",
+   "fr": [
+    20,
+    17
+   ]
+  },
+  {
+   "name": "Камінь",
+   "sheet": "dg_obj",
+   "w": 10,
+   "h": 14,
+   "cat": "dungeon",
+   "mask": true,
+   "gen": true,
+   "key": "dg_51_17",
+   "fr": [
+    51,
+    17
+   ]
+  },
+  {
+   "name": "Данжеон 496·50",
+   "sheet": "dg_obj",
+   "w": 16,
+   "h": 12,
+   "cat": "dungeon",
+   "mask": true,
+   "gen": true,
+   "key": "dg_496_50",
    "fr": [
     496,
-    1
-   ],
+    50
+   ]
+  },
+  {
+   "name": "Данжеон 496·34",
+   "sheet": "dg_obj",
+   "w": 16,
+   "h": 12,
+   "cat": "dungeon",
+   "mask": true,
+   "gen": true,
+   "key": "dg_496_34",
+   "fr": [
+    496,
+    34
+   ]
+  },
+  {
+   "name": "Данжеон 498·17",
+   "sheet": "dg_obj",
+   "w": 12,
+   "h": 15,
+   "cat": "dungeon",
+   "mask": true,
+   "gen": true,
+   "key": "dg_498_17",
+   "fr": [
+    498,
+    17
+   ]
+  },
+  {
+   "name": "Данжеон 3·18",
+   "sheet": "dg_obj",
+   "w": 10,
+   "h": 13,
+   "cat": "dungeon",
+   "mask": true,
+   "gen": true,
+   "key": "dg_3_18",
+   "fr": [
+    3,
+    18
+   ]
+  },
+  {
+   "name": "Данжеон 35·18",
+   "sheet": "dg_obj",
+   "w": 10,
+   "h": 13,
+   "cat": "dungeon",
+   "mask": true,
+   "gen": true,
+   "key": "dg_35_18",
+   "fr": [
+    35,
+    18
+   ]
+  },
+  {
+   "name": "Уламки",
+   "sheet": "dg_obj",
+   "w": 16,
+   "h": 31,
+   "cat": "dungeon",
+   "mask": true,
+   "gen": true,
+   "key": "dg_64_32",
+   "fr": [
+    64,
+    32
+   ]
+  },
+  {
+   "name": "Ящик",
+   "sheet": "dg_obj",
+   "w": 29,
+   "h": 31,
+   "cat": "dungeon",
+   "mask": true,
+   "gen": true,
+   "key": "dg_97_32",
+   "fr": [
+    97,
+    32
+   ]
+  },
+  {
+   "name": "Данжеон 241·74",
+   "sheet": "dg_obj",
+   "w": 15,
+   "h": 21,
+   "cat": "dungeon",
+   "mask": true,
+   "gen": true,
+   "key": "dg_241_74",
+   "fr": [
+    241,
+    74
+   ]
+  },
+  {
+   "name": "Данжеон 225·65",
+   "sheet": "dg_obj",
    "w": 15,
    "h": 14,
-   "solid": [
-    15,
-    13
-   ],
-   "key": "v_fence_end2"
+   "cat": "dungeon",
+   "mask": true,
+   "gen": true,
+   "key": "dg_225_65",
+   "fr": [
+    225,
+    65
+   ]
   },
   {
-   "sheet": "vprops",
+   "name": "Стіл і стілець",
+   "sheet": "dg_obj",
+   "w": 32,
+   "h": 32,
+   "cat": "dungeon",
+   "mask": true,
+   "gen": true,
+   "key": "dg_224_32",
    "fr": [
-    512,
-    1
-   ],
-   "w": 39,
-   "h": 15,
-   "solid": [
-    39,
-    14
-   ],
-   "key": "v_rail_h2"
+    224,
+    32
+   ]
   },
   {
-   "sheet": "vprops",
-   "fr": [
-    552,
-    1
-   ],
-   "w": 7,
-   "h": 47,
-   "solid": [
-    7,
-    45
-   ],
-   "key": "v_rail_v2"
-  },
-  {
-   "sheet": "vprops",
-   "fr": [
-    560,
-    1
-   ],
-   "w": 7,
-   "h": 15,
-   "solid": [
-    7,
-    14
-   ],
-   "key": "v_rail_end2"
-  },
-  {
-   "sheet": "vfall",
-   "fr": [
-    0,
-    0
-   ],
+   "name": "Ящики 2",
+   "sheet": "dg_obj",
    "w": 48,
-   "h": 80,
-   "anim": [
-    18,
-    9
-   ],
-   "solid": [
-    46,
-    74
-   ],
-   "key": "v_lavafall"
+   "h": 37,
+   "cat": "dungeon",
+   "mask": true,
+   "gen": true,
+   "key": "dg_176_42",
+   "fr": [
+    176,
+    42
+   ]
   },
   {
-   "sheet": "vbub",
+   "name": "Данжеон 20·33",
+   "sheet": "dg_obj",
+   "w": 8,
+   "h": 14,
+   "cat": "dungeon",
+   "mask": true,
+   "gen": true,
+   "key": "dg_20_33",
    "fr": [
-    0,
-    0
-   ],
+    20,
+    33
+   ]
+  },
+  {
+   "name": "Данжеон 51·33",
+   "sheet": "dg_obj",
+   "w": 10,
+   "h": 14,
+   "cat": "dungeon",
+   "mask": true,
+   "gen": true,
+   "key": "dg_51_33",
+   "fr": [
+    51,
+    33
+   ]
+  },
+  {
+   "name": "Данжеон 321·33",
+   "sheet": "dg_obj",
+   "w": 15,
+   "h": 13,
+   "cat": "dungeon",
+   "mask": true,
+   "gen": true,
+   "key": "dg_321_33",
+   "fr": [
+    321,
+    33
+   ]
+  },
+  {
+   "name": "Данжеон 434·80",
+   "sheet": "dg_obj",
+   "w": 12,
+   "h": 20,
+   "cat": "dungeon",
+   "mask": true,
+   "gen": true,
+   "key": "dg_434_80",
+   "fr": [
+    434,
+    80
+   ]
+  },
+  {
+   "name": "Данжеон 432·65",
+   "sheet": "dg_obj",
+   "w": 16,
+   "h": 14,
+   "cat": "dungeon",
+   "mask": true,
+   "gen": true,
+   "key": "dg_432_65",
+   "fr": [
+    432,
+    65
+   ]
+  },
+  {
+   "name": "Данжеон 432·33",
+   "sheet": "dg_obj",
+   "w": 16,
+   "h": 31,
+   "cat": "dungeon",
+   "mask": true,
+   "gen": true,
+   "key": "dg_432_33",
+   "fr": [
+    432,
+    33
+   ]
+  },
+  {
+   "name": "Данжеон 417·80",
+   "sheet": "dg_obj",
+   "w": 14,
+   "h": 20,
+   "cat": "dungeon",
+   "mask": true,
+   "gen": true,
+   "key": "dg_417_80",
+   "fr": [
+    417,
+    80
+   ]
+  },
+  {
+   "name": "Данжеон 416·66",
+   "sheet": "dg_obj",
+   "w": 16,
+   "h": 12,
+   "cat": "dungeon",
+   "mask": true,
+   "gen": true,
+   "key": "dg_416_66",
+   "fr": [
+    416,
+    66
+   ]
+  },
+  {
+   "name": "Данжеон 401·80",
+   "sheet": "dg_obj",
+   "w": 14,
+   "h": 20,
+   "cat": "dungeon",
+   "mask": true,
+   "gen": true,
+   "key": "dg_401_80",
+   "fr": [
+    401,
+    80
+   ]
+  },
+  {
+   "name": "Данжеон 400·65",
+   "sheet": "dg_obj",
+   "w": 16,
+   "h": 14,
+   "cat": "dungeon",
+   "mask": true,
+   "gen": true,
+   "key": "dg_400_65",
+   "fr": [
+    400,
+    65
+   ]
+  },
+  {
+   "name": "Данжеон 370·73",
+   "sheet": "dg_obj",
+   "w": 12,
+   "h": 27,
+   "cat": "dungeon",
+   "mask": true,
+   "gen": true,
+   "key": "dg_370_73",
+   "fr": [
+    370,
+    73
+   ]
+  },
+  {
+   "name": "Данжеон 368·33",
+   "sheet": "dg_obj",
+   "w": 16,
+   "h": 31,
+   "cat": "dungeon",
+   "mask": true,
+   "gen": true,
+   "key": "dg_368_33",
+   "fr": [
+    368,
+    33
+   ]
+  },
+  {
+   "name": "Данжеон 3·34",
+   "sheet": "dg_obj",
+   "w": 10,
+   "h": 13,
+   "cat": "dungeon",
+   "mask": true,
+   "gen": true,
+   "key": "dg_3_34",
+   "fr": [
+    3,
+    34
+   ]
+  },
+  {
+   "name": "Данжеон 35·34",
+   "sheet": "dg_obj",
+   "w": 10,
+   "h": 13,
+   "cat": "dungeon",
+   "mask": true,
+   "gen": true,
+   "key": "dg_35_34",
+   "fr": [
+    35,
+    34
+   ]
+  },
+  {
+   "name": "Данжеон 341·34",
+   "sheet": "dg_obj",
+   "w": 6,
+   "h": 6,
+   "cat": "dungeon",
+   "mask": true,
+   "gen": true,
+   "key": "dg_341_34",
+   "fr": [
+    341,
+    34
+   ]
+  },
+  {
+   "name": "Данжеон 352·39",
+   "sheet": "dg_obj",
+   "w": 15,
+   "h": 20,
+   "cat": "dungeon",
+   "mask": true,
+   "gen": true,
+   "key": "dg_352_39",
+   "fr": [
+    352,
+    39
+   ]
+  },
+  {
+   "name": "Данжеон 81·42",
+   "sheet": "dg_obj",
+   "w": 15,
+   "h": 21,
+   "cat": "dungeon",
+   "mask": true,
+   "gen": true,
+   "key": "dg_81_42",
+   "fr": [
+    81,
+    42
+   ]
+  },
+  {
+   "name": "Ящики",
+   "sheet": "dg_obj",
+   "w": 46,
+   "h": 37,
+   "cat": "dungeon",
+   "mask": true,
+   "gen": true,
+   "key": "dg_129_43",
+   "fr": [
+    129,
+    43
+   ]
+  },
+  {
+   "name": "Данжеон 320·48",
+   "sheet": "dg_obj",
+   "w": 32,
+   "h": 16,
+   "cat": "dungeon",
+   "mask": true,
+   "gen": true,
+   "key": "dg_320_48",
+   "fr": [
+    320,
+    48
+   ]
+  },
+  {
+   "name": "Данжеон 2·51",
+   "sheet": "dg_obj",
+   "w": 12,
+   "h": 11,
+   "cat": "dungeon",
+   "mask": true,
+   "gen": true,
+   "key": "dg_2_51",
+   "fr": [
+    2,
+    51
+   ]
+  },
+  {
+   "name": "Данжеон 18·51",
+   "sheet": "dg_obj",
+   "w": 12,
+   "h": 11,
+   "cat": "dungeon",
+   "mask": true,
+   "gen": true,
+   "key": "dg_18_51",
+   "fr": [
+    18,
+    51
+   ]
+  },
+  {
+   "name": "Данжеон 34·51",
+   "sheet": "dg_obj",
+   "w": 12,
+   "h": 11,
+   "cat": "dungeon",
+   "mask": true,
+   "gen": true,
+   "key": "dg_34_51",
+   "fr": [
+    34,
+    51
+   ]
+  },
+  {
+   "name": "Данжеон 50·51",
+   "sheet": "dg_obj",
+   "w": 12,
+   "h": 11,
+   "cat": "dungeon",
+   "mask": true,
+   "gen": true,
+   "key": "dg_50_51",
+   "fr": [
+    50,
+    51
+   ]
+  },
+  {
+   "name": "Данжеон 322·64",
+   "sheet": "dg_obj",
+   "w": 13,
+   "h": 15,
+   "cat": "dungeon",
+   "mask": true,
+   "gen": true,
+   "key": "dg_322_64",
+   "fr": [
+    322,
+    64
+   ]
+  },
+  {
+   "name": "Данжеон 352·64",
+   "sheet": "dg_obj",
    "w": 16,
    "h": 16,
-   "anim": [
-    11,
-    7
-   ],
-   "lowProp": true,
-   "key": "v_lava_bub"
+   "cat": "dungeon",
+   "mask": true,
+   "gen": true,
+   "key": "dg_352_64",
+   "fr": [
+    352,
+    64
+   ]
   },
   {
-   "sheet": "vcastle",
+   "name": "Данжеон 67·65",
+   "sheet": "dg_obj",
+   "w": 11,
+   "h": 14,
+   "cat": "dungeon",
+   "mask": true,
+   "gen": true,
+   "key": "dg_67_65",
+   "fr": [
+    67,
+    65
+   ]
+  },
+  {
+   "name": "Данжеон 224·65",
+   "sheet": "dg_obj",
+   "w": 16,
+   "h": 31,
+   "cat": "dungeon",
+   "mask": true,
+   "gen": true,
+   "key": "dg_224_65",
+   "fr": [
+    224,
+    65
+   ]
+  },
+  {
+   "name": "Данжеон 305·80",
+   "sheet": "dg_obj",
+   "w": 14,
+   "h": 20,
+   "cat": "dungeon",
+   "mask": true,
+   "gen": true,
+   "key": "dg_305_80",
+   "fr": [
+    305,
+    80
+   ]
+  },
+  {
+   "name": "Данжеон 304·65",
+   "sheet": "dg_obj",
+   "w": 16,
+   "h": 15,
+   "cat": "dungeon",
+   "mask": true,
+   "gen": true,
+   "key": "dg_304_65",
+   "fr": [
+    304,
+    65
+   ]
+  },
+  {
+   "name": "Данжеон 465·65",
+   "sheet": "dg_obj",
+   "w": 13,
+   "h": 13,
+   "cat": "dungeon",
+   "mask": true,
+   "gen": true,
+   "key": "dg_465_65",
+   "fr": [
+    465,
+    65
+   ]
+  },
+  {
+   "name": "Данжеон 2·66",
+   "sheet": "dg_obj",
+   "w": 12,
+   "h": 11,
+   "cat": "dungeon",
+   "mask": true,
+   "gen": true,
+   "key": "dg_2_66",
+   "fr": [
+    2,
+    66
+   ]
+  },
+  {
+   "name": "Данжеон 18·66",
+   "sheet": "dg_obj",
+   "w": 12,
+   "h": 11,
+   "cat": "dungeon",
+   "mask": true,
+   "gen": true,
+   "key": "dg_18_66",
+   "fr": [
+    18,
+    66
+   ]
+  },
+  {
+   "name": "Данжеон 34·66",
+   "sheet": "dg_obj",
+   "w": 12,
+   "h": 11,
+   "cat": "dungeon",
+   "mask": true,
+   "gen": true,
+   "key": "dg_34_66",
+   "fr": [
+    34,
+    66
+   ]
+  },
+  {
+   "name": "Данжеон 480·66",
+   "sheet": "dg_obj",
+   "w": 32,
+   "h": 12,
+   "cat": "dungeon",
+   "mask": true,
+   "gen": true,
+   "key": "dg_480_66",
+   "fr": [
+    480,
+    66
+   ]
+  },
+  {
+   "name": "Данжеон 50·67",
+   "sheet": "dg_obj",
+   "w": 12,
+   "h": 11,
+   "cat": "dungeon",
+   "mask": true,
+   "gen": true,
+   "key": "dg_50_67",
+   "fr": [
+    50,
+    67
+   ]
+  },
+  {
+   "name": "Данжеон 337·80",
+   "sheet": "dg_obj",
+   "w": 14,
+   "h": 20,
+   "cat": "dungeon",
+   "mask": true,
+   "gen": true,
+   "key": "dg_337_80",
+   "fr": [
+    337,
+    80
+   ]
+  },
+  {
+   "name": "Данжеон 336·67",
+   "sheet": "dg_obj",
+   "w": 16,
+   "h": 13,
+   "cat": "dungeon",
+   "mask": true,
+   "gen": true,
+   "key": "dg_336_67",
+   "fr": [
+    336,
+    67
+   ]
+  },
+  {
+   "name": "Данжеон 92·68",
+   "sheet": "dg_obj",
+   "w": 25,
+   "h": 43,
+   "cat": "dungeon",
+   "mask": true,
+   "gen": true,
+   "key": "dg_92_68",
+   "fr": [
+    92,
+    68
+   ]
+  },
+  {
+   "name": "Данжеон 296·68",
+   "sheet": "dg_obj",
+   "w": 8,
+   "h": 8,
+   "cat": "dungeon",
+   "mask": true,
+   "gen": true,
+   "key": "dg_296_68",
+   "fr": [
+    296,
+    68
+   ]
+  },
+  {
+   "name": "Данжеон 450·73",
+   "sheet": "dg_obj",
+   "w": 12,
+   "h": 27,
+   "cat": "dungeon",
+   "mask": true,
+   "gen": true,
+   "key": "dg_450_73",
+   "fr": [
+    450,
+    73
+   ]
+  },
+  {
+   "name": "Данжеон 321·80",
+   "sheet": "dg_obj",
+   "w": 14,
+   "h": 20,
+   "cat": "dungeon",
+   "mask": true,
+   "gen": true,
+   "key": "dg_321_80",
+   "fr": [
+    321,
+    80
+   ]
+  },
+  {
+   "name": "Данжеон 354·80",
+   "sheet": "dg_obj",
+   "w": 12,
+   "h": 20,
+   "cat": "dungeon",
+   "mask": true,
+   "gen": true,
+   "key": "dg_354_80",
+   "fr": [
+    354,
+    80
+   ]
+  },
+  {
+   "name": "Данжеон 67·81",
+   "sheet": "dg_obj",
+   "w": 11,
+   "h": 14,
+   "cat": "dungeon",
+   "mask": true,
+   "gen": true,
+   "key": "dg_67_81",
+   "fr": [
+    67,
+    81
+   ]
+  },
+  {
+   "name": "Данжеон 258·81",
+   "sheet": "dg_obj",
+   "w": 13,
+   "h": 10,
+   "cat": "dungeon",
+   "mask": true,
+   "gen": true,
+   "key": "dg_258_81",
+   "fr": [
+    258,
+    81
+   ]
+  },
+  {
+   "name": "Данжеон 465·81",
+   "sheet": "dg_obj",
+   "w": 13,
+   "h": 13,
+   "cat": "dungeon",
+   "mask": true,
+   "gen": true,
+   "key": "dg_465_81",
+   "fr": [
+    465,
+    81
+   ]
+  },
+  {
+   "name": "Данжеон 2·82",
+   "sheet": "dg_obj",
+   "w": 12,
+   "h": 11,
+   "cat": "dungeon",
+   "mask": true,
+   "gen": true,
+   "key": "dg_2_82",
+   "fr": [
+    2,
+    82
+   ]
+  },
+  {
+   "name": "Данжеон 18·82",
+   "sheet": "dg_obj",
+   "w": 12,
+   "h": 11,
+   "cat": "dungeon",
+   "mask": true,
+   "gen": true,
+   "key": "dg_18_82",
+   "fr": [
+    18,
+    82
+   ]
+  },
+  {
+   "name": "Данжеон 34·82",
+   "sheet": "dg_obj",
+   "w": 12,
+   "h": 11,
+   "cat": "dungeon",
+   "mask": true,
+   "gen": true,
+   "key": "dg_34_82",
+   "fr": [
+    34,
+    82
+   ]
+  },
+  {
+   "name": "Данжеон 50·83",
+   "sheet": "dg_obj",
+   "w": 12,
+   "h": 11,
+   "cat": "dungeon",
+   "mask": true,
+   "gen": true,
+   "key": "dg_50_83",
+   "fr": [
+    50,
+    83
+   ]
+  },
+  {
+   "name": "Данжеон 281·83",
+   "sheet": "dg_obj",
+   "w": 7,
+   "h": 24,
+   "cat": "dungeon",
+   "mask": true,
+   "gen": true,
+   "key": "dg_281_83",
+   "fr": [
+    281,
+    83
+   ]
+  },
+  {
+   "name": "Данжеон 288·84",
+   "sheet": "dg_obj",
+   "w": 16,
+   "h": 23,
+   "cat": "dungeon",
+   "mask": true,
+   "gen": true,
+   "key": "dg_288_84",
+   "fr": [
+    288,
+    84
+   ]
+  },
+  {
+   "name": "Данжеон 243·144",
+   "sheet": "dg_obj",
+   "w": 13,
+   "h": 8,
+   "cat": "dungeon",
+   "mask": true,
+   "gen": true,
+   "key": "dg_243_144",
+   "fr": [
+    243,
+    144
+   ]
+  },
+  {
+   "name": "Кістки",
+   "sheet": "dg_obj",
+   "w": 14,
+   "h": 11,
+   "cat": "dungeon",
+   "mask": true,
+   "gen": true,
+   "key": "dg_241_132",
+   "fr": [
+    241,
+    132
+   ]
+  },
+  {
+   "name": "Данжеон 240·105",
+   "sheet": "dg_obj",
+   "w": 16,
+   "h": 21,
+   "cat": "dungeon",
+   "mask": true,
+   "gen": true,
+   "key": "dg_240_105",
+   "fr": [
+    240,
+    105
+   ]
+  },
+  {
+   "name": "Данжеон 241·90",
+   "sheet": "dg_obj",
+   "w": 15,
+   "h": 5,
+   "cat": "dungeon",
+   "mask": true,
+   "gen": true,
+   "key": "dg_241_90",
+   "fr": [
+    241,
+    90
+   ]
+  },
+  {
+   "name": "Данжеон 224·128",
+   "sheet": "dg_obj",
+   "w": 13,
+   "h": 16,
+   "cat": "dungeon",
+   "mask": true,
+   "gen": true,
+   "key": "dg_224_128",
+   "fr": [
+    224,
+    128
+   ]
+  },
+  {
+   "name": "Скелет",
+   "sheet": "dg_obj",
+   "w": 16,
+   "h": 30,
+   "cat": "dungeon",
+   "mask": true,
+   "gen": true,
+   "key": "dg_224_96",
+   "fr": [
+    224,
+    96
+   ]
+  },
+  {
+   "name": "Данжеон 224·90",
+   "sheet": "dg_obj",
+   "w": 15,
+   "h": 6,
+   "cat": "dungeon",
+   "mask": true,
+   "gen": true,
+   "key": "dg_224_90",
+   "fr": [
+    224,
+    90
+   ]
+  },
+  {
+   "name": "Статуя",
+   "sheet": "dg_obj",
+   "w": 14,
+   "h": 32,
+   "cat": "dungeon",
+   "mask": true,
+   "gen": true,
+   "key": "dg_209_144",
+   "fr": [
+    209,
+    144
+   ]
+  },
+  {
+   "name": "Данжеон 197·146",
+   "sheet": "dg_obj",
+   "w": 10,
+   "h": 6,
+   "cat": "dungeon",
+   "mask": true,
+   "gen": true,
+   "key": "dg_197_146",
+   "fr": [
+    197,
+    146
+   ]
+  },
+  {
+   "name": "Данжеон 192·128",
+   "sheet": "dg_obj",
+   "w": 16,
+   "h": 16,
+   "cat": "dungeon",
+   "mask": true,
+   "gen": true,
+   "key": "dg_192_128",
+   "fr": [
+    192,
+    128
+   ]
+  },
+  {
+   "name": "Данжеон 176·90",
+   "sheet": "dg_obj",
+   "w": 48,
+   "h": 37,
+   "cat": "dungeon",
+   "mask": true,
+   "gen": true,
+   "key": "dg_176_90",
+   "fr": [
+    176,
+    90
+   ]
+  },
+  {
+   "name": "Данжеон 161·144",
+   "sheet": "dg_obj",
+   "w": 14,
+   "h": 8,
+   "cat": "dungeon",
+   "mask": true,
+   "gen": true,
+   "key": "dg_161_144",
+   "fr": [
+    161,
+    144
+   ]
+  },
+  {
+   "name": "Данжеон 166·128",
+   "sheet": "dg_obj",
+   "w": 3,
+   "h": 16,
+   "cat": "dungeon",
+   "mask": true,
+   "gen": true,
+   "key": "dg_166_128",
+   "fr": [
+    166,
+    128
+   ]
+  },
+  {
+   "name": "Данжеон 131·128",
+   "sheet": "dg_obj",
+   "w": 29,
+   "h": 44,
+   "cat": "dungeon",
+   "mask": true,
+   "gen": true,
+   "key": "dg_131_128",
+   "fr": [
+    131,
+    128
+   ]
+  },
+  {
+   "name": "Данжеон 128·91",
+   "sheet": "dg_obj",
+   "w": 48,
+   "h": 37,
+   "cat": "dungeon",
+   "mask": true,
+   "gen": true,
+   "key": "dg_128_91",
+   "fr": [
+    128,
+    91
+   ]
+  },
+  {
+   "name": "Данжеон 480·93",
+   "sheet": "dg_obj",
+   "w": 32,
+   "h": 22,
+   "cat": "dungeon",
+   "mask": true,
+   "gen": true,
+   "key": "dg_480_93",
+   "fr": [
+    480,
+    93
+   ]
+  },
+  {
+   "name": "Данжеон 34·96",
+   "sheet": "dg_obj",
+   "w": 11,
+   "h": 15,
+   "cat": "dungeon",
+   "mask": true,
+   "gen": true,
+   "key": "dg_34_96",
+   "fr": [
+    34,
+    96
+   ]
+  },
+  {
+   "name": "Данжеон 18·97",
+   "sheet": "dg_obj",
+   "w": 10,
+   "h": 12,
+   "cat": "dungeon",
+   "mask": true,
+   "gen": true,
+   "key": "dg_18_97",
+   "fr": [
+    18,
+    97
+   ]
+  },
+  {
+   "name": "Данжеон 465·97",
+   "sheet": "dg_obj",
+   "w": 13,
+   "h": 13,
+   "cat": "dungeon",
+   "mask": true,
+   "gen": true,
+   "key": "dg_465_97",
+   "fr": [
+    465,
+    97
+   ]
+  },
+  {
+   "name": "Данжеон 2·98",
+   "sheet": "dg_obj",
+   "w": 10,
+   "h": 13,
+   "cat": "dungeon",
+   "mask": true,
+   "gen": true,
+   "key": "dg_2_98",
+   "fr": [
+    2,
+    98
+   ]
+  },
+  {
+   "name": "Данжеон 50·98",
+   "sheet": "dg_obj",
+   "w": 11,
+   "h": 11,
+   "cat": "dungeon",
+   "mask": true,
+   "gen": true,
+   "key": "dg_50_98",
+   "fr": [
+    50,
+    98
+   ]
+  },
+  {
+   "name": "Данжеон 67·98",
+   "sheet": "dg_obj",
+   "w": 11,
+   "h": 14,
+   "cat": "dungeon",
+   "mask": true,
+   "gen": true,
+   "key": "dg_67_98",
+   "fr": [
+    67,
+    98
+   ]
+  },
+  {
+   "name": "Данжеон 260·99",
+   "sheet": "dg_obj",
+   "w": 9,
+   "h": 11,
+   "cat": "dungeon",
+   "mask": true,
+   "gen": true,
+   "key": "dg_260_99",
+   "fr": [
+    260,
+    99
+   ]
+  },
+  {
+   "name": "Данжеон 97·128",
+   "sheet": "dg_obj",
+   "w": 14,
+   "h": 16,
+   "cat": "dungeon",
+   "mask": true,
+   "gen": true,
+   "key": "dg_97_128",
+   "fr": [
+    97,
+    128
+   ]
+  },
+  {
+   "name": "Данжеон 97·112",
+   "sheet": "dg_obj",
+   "w": 14,
+   "h": 16,
+   "cat": "dungeon",
+   "mask": true,
+   "gen": true,
+   "key": "dg_97_112",
+   "fr": [
+    97,
+    112
+   ]
+  },
+  {
+   "name": "Данжеон 113·128",
+   "sheet": "dg_obj",
+   "w": 14,
+   "h": 16,
+   "cat": "dungeon",
+   "mask": true,
+   "gen": true,
+   "key": "dg_113_128",
+   "fr": [
+    113,
+    128
+   ]
+  },
+  {
+   "name": "Данжеон 113·112",
+   "sheet": "dg_obj",
+   "w": 14,
+   "h": 16,
+   "cat": "dungeon",
+   "mask": true,
+   "gen": true,
+   "key": "dg_113_112",
+   "fr": [
+    113,
+    112
+   ]
+  },
+  {
+   "name": "Данжеон 258·112",
+   "sheet": "dg_obj",
+   "w": 12,
+   "h": 8,
+   "cat": "dungeon",
+   "mask": true,
+   "gen": true,
+   "key": "dg_258_112",
+   "fr": [
+    258,
+    112
+   ]
+  },
+  {
+   "name": "Данжеон 384·127",
+   "sheet": "dg_obj",
+   "w": 16,
+   "h": 32,
+   "cat": "dungeon",
+   "mask": true,
+   "gen": true,
+   "key": "dg_384_127",
+   "fr": [
+    384,
+    127
+   ]
+  },
+  {
+   "name": "Данжеон 368·112",
+   "sheet": "dg_obj",
+   "w": 16,
+   "h": 47,
+   "cat": "dungeon",
+   "mask": true,
+   "gen": true,
+   "key": "dg_368_112",
+   "fr": [
+    368,
+    112
+   ]
+  },
+  {
+   "name": "Данжеон 352·114",
+   "sheet": "dg_obj",
+   "w": 16,
+   "h": 40,
+   "cat": "dungeon",
+   "mask": true,
+   "gen": true,
+   "key": "dg_352_114",
+   "fr": [
+    352,
+    114
+   ]
+  },
+  {
+   "name": "Прапор зелений",
+   "sheet": "dg_obj",
+   "w": 16,
+   "h": 40,
+   "cat": "dungeon",
+   "mask": true,
+   "gen": true,
+   "key": "dg_336_114",
+   "fr": [
+    336,
+    114
+   ]
+  },
+  {
+   "name": "Прапор бірюзовий",
+   "sheet": "dg_obj",
+   "w": 16,
+   "h": 40,
+   "cat": "dungeon",
+   "mask": true,
+   "gen": true,
+   "key": "dg_320_114",
+   "fr": [
+    320,
+    114
+   ]
+  },
+  {
+   "name": "Прапор блакитний",
+   "sheet": "dg_obj",
+   "w": 16,
+   "h": 40,
+   "cat": "dungeon",
+   "mask": true,
+   "gen": true,
+   "key": "dg_304_114",
+   "fr": [
+    304,
+    114
+   ]
+  },
+  {
+   "name": "Прапор червоний",
+   "sheet": "dg_obj",
+   "w": 16,
+   "h": 40,
+   "cat": "dungeon",
+   "mask": true,
+   "gen": true,
+   "key": "dg_288_114",
+   "fr": [
+    288,
+    114
+   ]
+  },
+  {
+   "name": "Прапор синій",
+   "sheet": "dg_obj",
+   "w": 16,
+   "h": 40,
+   "cat": "dungeon",
+   "mask": true,
+   "gen": true,
+   "key": "dg_272_114",
+   "fr": [
+    272,
+    114
+   ]
+  },
+  {
+   "name": "Данжеон 401·112",
+   "sheet": "dg_obj",
+   "w": 14,
+   "h": 47,
+   "cat": "dungeon",
+   "mask": true,
+   "gen": true,
+   "key": "dg_401_112",
+   "fr": [
+    401,
+    112
+   ]
+  },
+  {
+   "name": "Данжеон 464·144",
+   "sheet": "dg_obj",
+   "w": 48,
+   "h": 44,
+   "cat": "dungeon",
+   "mask": true,
+   "gen": true,
+   "key": "dg_464_144",
+   "fr": [
+    464,
+    144
+   ]
+  },
+  {
+   "name": "Данжеон 449·176",
+   "sheet": "dg_obj",
+   "w": 14,
+   "h": 15,
+   "cat": "dungeon",
+   "mask": true,
+   "gen": true,
+   "key": "dg_449_176",
+   "fr": [
+    449,
+    176
+   ]
+  },
+  {
+   "name": "Данжеон 449·160",
+   "sheet": "dg_obj",
+   "w": 14,
+   "h": 15,
+   "cat": "dungeon",
+   "mask": true,
+   "gen": true,
+   "key": "dg_449_160",
+   "fr": [
+    449,
+    160
+   ]
+  },
+  {
+   "name": "Данжеон 449·144",
+   "sheet": "dg_obj",
+   "w": 14,
+   "h": 15,
+   "cat": "dungeon",
+   "mask": true,
+   "gen": true,
+   "key": "dg_449_144",
+   "fr": [
+    449,
+    144
+   ]
+  },
+  {
+   "name": "Данжеон 496·112",
+   "sheet": "dg_obj",
+   "w": 16,
+   "h": 3,
+   "cat": "dungeon",
+   "mask": true,
+   "gen": true,
+   "key": "dg_496_112",
+   "fr": [
+    496,
+    112
+   ]
+  },
+  {
+   "name": "Данжеон 480·112",
+   "sheet": "dg_obj",
+   "w": 16,
+   "h": 3,
+   "cat": "dungeon",
+   "mask": true,
+   "gen": true,
+   "key": "dg_480_112",
+   "fr": [
+    480,
+    112
+   ]
+  },
+  {
+   "name": "Данжеон 445·112",
+   "sheet": "dg_obj",
+   "w": 22,
+   "h": 32,
+   "cat": "dungeon",
+   "mask": true,
+   "gen": true,
+   "key": "dg_445_112",
+   "fr": [
+    445,
+    112
+   ]
+  },
+  {
+   "name": "Данжеон 17·113",
+   "sheet": "dg_obj",
+   "w": 13,
+   "h": 13,
+   "cat": "dungeon",
+   "mask": true,
+   "gen": true,
+   "key": "dg_17_113",
+   "fr": [
+    17,
+    113
+   ]
+  },
+  {
+   "name": "Данжеон 2·114",
+   "sheet": "dg_obj",
+   "w": 10,
+   "h": 12,
+   "cat": "dungeon",
+   "mask": true,
+   "gen": true,
+   "key": "dg_2_114",
+   "fr": [
+    2,
+    114
+   ]
+  },
+  {
+   "name": "Данжеон 36·114",
+   "sheet": "dg_obj",
+   "w": 9,
+   "h": 11,
+   "cat": "dungeon",
+   "mask": true,
+   "gen": true,
+   "key": "dg_36_114",
+   "fr": [
+    36,
+    114
+   ]
+  },
+  {
+   "name": "Данжеон 51·114",
+   "sheet": "dg_obj",
+   "w": 9,
+   "h": 11,
+   "cat": "dungeon",
+   "mask": true,
+   "gen": true,
+   "key": "dg_51_114",
+   "fr": [
+    51,
+    114
+   ]
+  },
+  {
+   "name": "Данжеон 66·114",
+   "sheet": "dg_obj",
+   "w": 13,
+   "h": 14,
+   "cat": "dungeon",
+   "mask": true,
+   "gen": true,
+   "key": "dg_66_114",
+   "fr": [
+    66,
+    114
+   ]
+  },
+  {
+   "name": "Данжеон 82·128",
+   "sheet": "dg_obj",
+   "w": 11,
+   "h": 15,
+   "cat": "dungeon",
+   "mask": true,
+   "gen": true,
+   "key": "dg_82_128",
+   "fr": [
+    82,
+    128
+   ]
+  },
+  {
+   "name": "Данжеон 82·114",
+   "sheet": "dg_obj",
+   "w": 13,
+   "h": 14,
+   "cat": "dungeon",
+   "mask": true,
+   "gen": true,
+   "key": "dg_82_114",
+   "fr": [
+    82,
+    114
+   ]
+  },
+  {
+   "name": "Данжеон 417·127",
+   "sheet": "dg_obj",
+   "w": 14,
+   "h": 32,
+   "cat": "dungeon",
+   "mask": true,
+   "gen": true,
+   "key": "dg_417_127",
+   "fr": [
+    417,
+    127
+   ]
+  },
+  {
+   "name": "Данжеон 208·129",
+   "sheet": "dg_obj",
+   "w": 15,
+   "h": 15,
+   "cat": "dungeon",
+   "mask": true,
+   "gen": true,
+   "key": "dg_208_129",
+   "fr": [
+    208,
+    129
+   ]
+  },
+  {
+   "name": "Данжеон 197·167",
+   "sheet": "dg_obj",
+   "w": 11,
+   "h": 7,
+   "cat": "dungeon",
+   "mask": true,
+   "gen": true,
+   "key": "dg_197_167",
+   "fr": [
+    197,
+    167
+   ]
+  },
+  {
+   "name": "Данжеон 195·146",
+   "sheet": "dg_obj",
+   "w": 12,
+   "h": 11,
+   "cat": "dungeon",
+   "mask": true,
+   "gen": true,
+   "key": "dg_195_146",
+   "fr": [
+    195,
+    146
+   ]
+  },
+  {
+   "name": "Данжеон 258·128",
+   "sheet": "dg_obj",
+   "w": 12,
+   "h": 8,
+   "cat": "dungeon",
+   "mask": true,
+   "gen": true,
+   "key": "dg_258_128",
+   "fr": [
+    258,
+    128
+   ]
+  },
+  {
+   "name": "Данжеон 33·130",
+   "sheet": "dg_obj",
+   "w": 13,
+   "h": 10,
+   "cat": "dungeon",
+   "mask": true,
+   "gen": true,
+   "key": "dg_33_130",
+   "fr": [
+    33,
+    130
+   ]
+  },
+  {
+   "name": "Данжеон 49·130",
+   "sheet": "dg_obj",
+   "w": 13,
+   "h": 11,
+   "cat": "dungeon",
+   "mask": true,
+   "gen": true,
+   "key": "dg_49_130",
+   "fr": [
+    49,
+    130
+   ]
+  },
+  {
+   "name": "Данжеон 3·131",
+   "sheet": "dg_obj",
+   "w": 12,
+   "h": 12,
+   "cat": "dungeon",
+   "mask": true,
+   "gen": true,
+   "key": "dg_3_131",
+   "fr": [
+    3,
+    131
+   ]
+  },
+  {
+   "name": "Данжеон 19·131",
+   "sheet": "dg_obj",
+   "w": 11,
+   "h": 12,
+   "cat": "dungeon",
+   "mask": true,
+   "gen": true,
+   "key": "dg_19_131",
+   "fr": [
+    19,
+    131
+   ]
+  },
+  {
+   "name": "Данжеон 65·131",
+   "sheet": "dg_obj",
+   "w": 15,
+   "h": 12,
+   "cat": "dungeon",
+   "mask": true,
+   "gen": true,
+   "key": "dg_65_131",
+   "fr": [
+    65,
+    131
+   ]
+  },
+  {
+   "name": "Данжеон 182·144",
+   "sheet": "dg_obj",
+   "w": 3,
+   "h": 16,
+   "cat": "dungeon",
+   "mask": true,
+   "gen": true,
+   "key": "dg_182_144",
+   "fr": [
+    182,
+    144
+   ]
+  },
+  {
+   "name": "Данжеон 96·144",
+   "sheet": "dg_obj",
+   "w": 32,
+   "h": 16,
+   "cat": "dungeon",
+   "mask": true,
+   "gen": true,
+   "key": "dg_96_144",
+   "fr": [
+    96,
+    144
+   ]
+  },
+  {
+   "name": "Данжеон 256·176",
+   "sheet": "dg_obj",
+   "w": 13,
+   "h": 7,
+   "cat": "dungeon",
+   "mask": true,
+   "gen": true,
+   "key": "dg_256_176",
+   "fr": [
+    256,
+    176
+   ]
+  },
+  {
+   "name": "Данжеон 258·165",
+   "sheet": "dg_obj",
+   "w": 12,
+   "h": 10,
+   "cat": "dungeon",
+   "mask": true,
+   "gen": true,
+   "key": "dg_258_165",
+   "fr": [
+    258,
+    165
+   ]
+  },
+  {
+   "name": "Данжеон 258·144",
+   "sheet": "dg_obj",
+   "w": 12,
+   "h": 8,
+   "cat": "dungeon",
+   "mask": true,
+   "gen": true,
+   "key": "dg_258_144",
+   "fr": [
+    258,
+    144
+   ]
+  },
+  {
+   "name": "Данжеон 224·144",
+   "sheet": "dg_obj",
+   "w": 32,
+   "h": 39,
+   "cat": "dungeon",
+   "mask": true,
+   "gen": true,
+   "key": "dg_224_144",
+   "fr": [
+    224,
+    144
+   ]
+  },
+  {
+   "name": "Данжеон 3·146",
+   "sheet": "dg_obj",
+   "w": 11,
+   "h": 11,
+   "cat": "dungeon",
+   "mask": true,
+   "gen": true,
+   "key": "dg_3_146",
+   "fr": [
+    3,
+    146
+   ]
+  },
+  {
+   "name": "Данжеон 34·146",
+   "sheet": "dg_obj",
+   "w": 12,
+   "h": 11,
+   "cat": "dungeon",
+   "mask": true,
+   "gen": true,
+   "key": "dg_34_146",
+   "fr": [
+    34,
+    146
+   ]
+  },
+  {
+   "name": "Данжеон 50·146",
+   "sheet": "dg_obj",
+   "w": 11,
+   "h": 10,
+   "cat": "dungeon",
+   "mask": true,
+   "gen": true,
+   "key": "dg_50_146",
+   "fr": [
+    50,
+    146
+   ]
+  },
+  {
+   "name": "Данжеон 19·147",
+   "sheet": "dg_obj",
+   "w": 11,
+   "h": 10,
+   "cat": "dungeon",
+   "mask": true,
+   "gen": true,
+   "key": "dg_19_147",
+   "fr": [
+    19,
+    147
+   ]
+  },
+  {
+   "name": "Данжеон 64·147",
+   "sheet": "dg_obj",
+   "w": 15,
+   "h": 12,
+   "cat": "dungeon",
+   "mask": true,
+   "gen": true,
+   "key": "dg_64_147",
+   "fr": [
+    64,
+    147
+   ]
+  },
+  {
+   "name": "Данжеон 82·147",
+   "sheet": "dg_obj",
+   "w": 11,
+   "h": 11,
+   "cat": "dungeon",
+   "mask": true,
+   "gen": true,
+   "key": "dg_82_147",
+   "fr": [
+    82,
+    147
+   ]
+  },
+  {
+   "name": "Данжеон 195·147",
+   "sheet": "dg_obj",
+   "w": 8,
+   "h": 10,
+   "cat": "dungeon",
+   "mask": true,
+   "gen": true,
+   "key": "dg_195_147",
+   "fr": [
+    195,
+    147
+   ]
+  },
+  {
+   "name": "Данжеон 33·160",
+   "sheet": "dg_obj",
+   "w": 14,
+   "h": 16,
+   "cat": "dungeon",
+   "mask": true,
+   "gen": true,
+   "key": "dg_33_160",
+   "fr": [
+    33,
+    160
+   ]
+  },
+  {
+   "name": "Данжеон 96·160",
+   "sheet": "dg_obj",
+   "w": 14,
+   "h": 16,
+   "cat": "dungeon",
+   "mask": true,
+   "gen": true,
+   "key": "dg_96_160",
+   "fr": [
+    96,
+    160
+   ]
+  },
+  {
+   "name": "Данжеон 114·160",
+   "sheet": "dg_obj",
+   "w": 14,
+   "h": 16,
+   "cat": "dungeon",
+   "mask": true,
+   "gen": true,
+   "key": "dg_114_160",
+   "fr": [
+    114,
+    160
+   ]
+  },
+  {
+   "name": "Данжеон 17·161",
+   "sheet": "dg_obj",
+   "w": 14,
+   "h": 14,
+   "cat": "dungeon",
+   "mask": true,
+   "gen": true,
+   "key": "dg_17_161",
+   "fr": [
+    17,
+    161
+   ]
+  },
+  {
+   "name": "Данжеон 49·161",
+   "sheet": "dg_obj",
+   "w": 13,
+   "h": 14,
+   "cat": "dungeon",
+   "mask": true,
+   "gen": true,
+   "key": "dg_49_161",
+   "fr": [
+    49,
+    161
+   ]
+  },
+  {
+   "name": "Данжеон 64·161",
+   "sheet": "dg_obj",
+   "w": 16,
+   "h": 14,
+   "cat": "dungeon",
+   "mask": true,
+   "gen": true,
+   "key": "dg_64_161",
+   "fr": [
+    64,
+    161
+   ]
+  },
+  {
+   "name": "Глек",
+   "sheet": "dg_obj",
+   "w": 12,
+   "h": 14,
+   "cat": "dungeon",
+   "mask": true,
+   "gen": true,
+   "key": "dg_338_161",
+   "fr": [
+    338,
+    161
+   ]
+  },
+  {
+   "name": "Данжеон 3·162",
+   "sheet": "dg_obj",
+   "w": 10,
+   "h": 11,
+   "cat": "dungeon",
+   "mask": true,
+   "gen": true,
+   "key": "dg_3_162",
+   "fr": [
+    3,
+    162
+   ]
+  },
+  {
+   "name": "Данжеон 177·162",
+   "sheet": "dg_obj",
+   "w": 14,
+   "h": 11,
+   "cat": "dungeon",
+   "mask": true,
+   "gen": true,
+   "key": "dg_177_162",
+   "fr": [
+    177,
+    162
+   ]
+  },
+  {
+   "name": "Глек 3",
+   "sheet": "dg_obj",
+   "w": 12,
+   "h": 13,
+   "cat": "dungeon",
+   "mask": true,
+   "gen": true,
+   "key": "dg_274_162",
+   "fr": [
+    274,
+    162
+   ]
+  },
+  {
+   "name": "Глек 2",
+   "sheet": "dg_obj",
+   "w": 11,
+   "h": 14,
+   "cat": "dungeon",
+   "mask": true,
+   "gen": true,
+   "key": "dg_306_162",
+   "fr": [
+    306,
+    162
+   ]
+  },
+  {
+   "name": "Данжеон 400·192",
+   "sheet": "dg_obj",
+   "w": 112,
+   "h": 47,
+   "cat": "dungeon",
+   "mask": true,
+   "gen": true,
+   "key": "dg_400_192",
+   "fr": [
+    400,
+    192
+   ]
+  },
+  {
+   "name": "Данжеон 355·224",
+   "sheet": "dg_obj",
+   "w": 42,
+   "h": 15,
+   "cat": "dungeon",
+   "mask": true,
+   "gen": true,
+   "key": "dg_355_224",
+   "fr": [
+    355,
+    224
+   ]
+  },
+  {
+   "name": "Данжеон 355·208",
+   "sheet": "dg_obj",
+   "w": 43,
+   "h": 15,
+   "cat": "dungeon",
+   "mask": true,
+   "gen": true,
+   "key": "dg_355_208",
+   "fr": [
+    355,
+    208
+   ]
+  },
+  {
+   "name": "Данжеон 355·192",
+   "sheet": "dg_obj",
+   "w": 42,
+   "h": 15,
+   "cat": "dungeon",
+   "mask": true,
+   "gen": true,
+   "key": "dg_355_192",
+   "fr": [
+    355,
+    192
+   ]
+  },
+  {
+   "name": "Данжеон 464·162",
+   "sheet": "dg_obj",
+   "w": 48,
+   "h": 26,
+   "cat": "dungeon",
+   "mask": true,
+   "gen": true,
+   "key": "dg_464_162",
+   "fr": [
+    464,
+    162
+   ]
+  },
+  {
+   "name": "Данжеон 449·162",
+   "sheet": "dg_obj",
+   "w": 14,
+   "h": 13,
+   "cat": "dungeon",
+   "mask": true,
+   "gen": true,
+   "key": "dg_449_162",
+   "fr": [
+    449,
+    162
+   ]
+  },
+  {
+   "name": "Данжеон 380·162",
+   "sheet": "dg_obj",
+   "w": 56,
+   "h": 30,
+   "cat": "dungeon",
+   "mask": true,
+   "gen": true,
+   "key": "dg_380_162",
+   "fr": [
+    380,
+    162
+   ]
+  },
+  {
+   "name": "Данжеон 355·167",
+   "sheet": "dg_obj",
+   "w": 13,
+   "h": 23,
+   "cat": "dungeon",
+   "mask": true,
+   "gen": true,
+   "key": "dg_355_167",
+   "fr": [
+    355,
+    167
+   ]
+  },
+  {
+   "name": "Данжеон 82·163",
+   "sheet": "dg_obj",
+   "w": 11,
+   "h": 11,
+   "cat": "dungeon",
+   "mask": true,
+   "gen": true,
+   "key": "dg_82_163",
+   "fr": [
+    82,
+    163
+   ]
+  },
+  {
+   "name": "Данжеон 163·163",
+   "sheet": "dg_obj",
+   "w": 11,
+   "h": 9,
+   "cat": "dungeon",
+   "mask": true,
+   "gen": true,
+   "key": "dg_163_163",
+   "fr": [
+    163,
+    163
+   ]
+  },
+  {
+   "name": "Данжеон 322·164",
+   "sheet": "dg_obj",
+   "w": 12,
+   "h": 11,
+   "cat": "dungeon",
+   "mask": true,
+   "gen": true,
+   "key": "dg_322_164",
+   "fr": [
+    322,
+    164
+   ]
+  },
+  {
+   "name": "Данжеон 290·165",
+   "sheet": "dg_obj",
+   "w": 11,
+   "h": 11,
+   "cat": "dungeon",
+   "mask": true,
+   "gen": true,
+   "key": "dg_290_165",
+   "fr": [
+    290,
+    165
+   ]
+  },
+  {
+   "name": "Данжеон 352·167",
+   "sheet": "dg_obj",
+   "w": 16,
+   "h": 23,
+   "cat": "dungeon",
+   "mask": true,
+   "gen": true,
+   "key": "dg_352_167",
+   "fr": [
+    352,
+    167
+   ]
+  },
+  {
+   "name": "Магічне коло",
+   "sheet": "dg_obj",
+   "w": 48,
+   "h": 48,
+   "cat": "dungeon",
+   "mask": true,
+   "gen": true,
+   "key": "dg_176_176",
+   "fr": [
+    176,
+    176
+   ]
+  },
+  {
+   "name": "Данжеон 128·176",
+   "sheet": "dg_obj",
+   "w": 48,
+   "h": 48,
+   "cat": "dungeon",
+   "mask": true,
+   "gen": true,
+   "key": "dg_128_176",
+   "fr": [
+    128,
+    176
+   ]
+  },
+  {
+   "name": "Данжеон 272·176",
+   "sheet": "dg_obj",
+   "w": 16,
+   "h": 7,
+   "cat": "dungeon",
+   "mask": true,
+   "gen": true,
+   "key": "dg_272_176",
+   "fr": [
+    272,
+    176
+   ]
+  },
+  {
+   "name": "Данжеон 65·180",
+   "sheet": "dg_obj",
+   "w": 14,
+   "h": 12,
+   "cat": "dungeon",
+   "mask": true,
+   "gen": true,
+   "key": "dg_65_180",
+   "fr": [
+    65,
+    180
+   ]
+  },
+  {
+   "name": "Данжеон 81·180",
+   "sheet": "dg_obj",
+   "w": 14,
+   "h": 11,
+   "cat": "dungeon",
+   "mask": true,
+   "gen": true,
+   "key": "dg_81_180",
+   "fr": [
+    81,
+    180
+   ]
+  },
+  {
+   "name": "Купа золота 2",
+   "sheet": "dg_obj",
+   "w": 28,
+   "h": 27,
+   "cat": "dungeon",
+   "mask": true,
+   "gen": true,
+   "key": "dg_0_181",
+   "fr": [
+    0,
+    181
+   ]
+  },
+  {
+   "name": "Купа золота",
+   "sheet": "dg_obj",
+   "w": 29,
+   "h": 27,
+   "cat": "dungeon",
+   "mask": true,
+   "gen": true,
+   "key": "dg_35_181",
+   "fr": [
+    35,
+    181
+   ]
+  },
+  {
+   "name": "Данжеон 112·183",
+   "sheet": "dg_obj",
+   "w": 13,
+   "h": 16,
+   "cat": "dungeon",
+   "mask": true,
+   "gen": true,
+   "key": "dg_112_183",
+   "fr": [
+    112,
+    183
+   ]
+  },
+  {
+   "name": "Данжеон 227·184",
+   "sheet": "dg_obj",
+   "w": 42,
+   "h": 7,
+   "cat": "dungeon",
+   "mask": true,
+   "gen": true,
+   "key": "dg_227_184",
+   "fr": [
+    227,
+    184
+   ]
+  },
+  {
+   "name": "Данжеон 272·184",
+   "sheet": "dg_obj",
+   "w": 32,
+   "h": 7,
+   "cat": "dungeon",
+   "mask": true,
+   "gen": true,
+   "key": "dg_272_184",
+   "fr": [
+    272,
+    184
+   ]
+  },
+  {
+   "name": "Данжеон 307·184",
+   "sheet": "dg_obj",
+   "w": 42,
+   "h": 7,
+   "cat": "dungeon",
+   "mask": true,
+   "gen": true,
+   "key": "dg_307_184",
+   "fr": [
+    307,
+    184
+   ]
+  },
+  {
+   "name": "Золото розсипане",
+   "sheet": "dg_obj",
+   "w": 29,
+   "h": 16,
+   "cat": "dungeon",
+   "mask": true,
+   "gen": true,
+   "key": "dg_65_192",
+   "fr": [
+    65,
+    192
+   ]
+  },
+  {
+   "name": "Данжеон 226·192",
+   "sheet": "dg_obj",
+   "w": 44,
+   "h": 7,
+   "cat": "dungeon",
+   "mask": true,
+   "gen": true,
+   "key": "dg_226_192",
+   "fr": [
+    226,
+    192
+   ]
+  },
+  {
+   "name": "Данжеон 272·192",
+   "sheet": "dg_obj",
+   "w": 16,
+   "h": 7,
+   "cat": "dungeon",
+   "mask": true,
+   "gen": true,
+   "key": "dg_272_192",
+   "fr": [
+    272,
+    192
+   ]
+  },
+  {
+   "name": "Данжеон 18·198",
+   "sheet": "dg_obj",
+   "w": 5,
+   "h": 5,
+   "cat": "dungeon",
+   "mask": true,
+   "gen": true,
+   "key": "dg_18_198",
+   "fr": [
+    18,
+    198
+   ]
+  },
+  {
+   "name": "Данжеон 99·199",
+   "sheet": "dg_obj",
+   "w": 13,
+   "h": 16,
+   "cat": "dungeon",
+   "mask": true,
+   "gen": true,
+   "key": "dg_99_199",
+   "fr": [
+    99,
+    199
+   ]
+  },
+  {
+   "name": "Данжеон 226·200",
+   "sheet": "dg_obj",
+   "w": 44,
+   "h": 7,
+   "cat": "dungeon",
+   "mask": true,
+   "gen": true,
+   "key": "dg_226_200",
+   "fr": [
+    226,
+    200
+   ]
+  },
+  {
+   "name": "Данжеон 272·200",
+   "sheet": "dg_obj",
+   "w": 32,
+   "h": 7,
+   "cat": "dungeon",
+   "mask": true,
+   "gen": true,
+   "key": "dg_272_200",
+   "fr": [
+    272,
+    200
+   ]
+  },
+  {
+   "name": "Данжеон 306·200",
+   "sheet": "dg_obj",
+   "w": 44,
+   "h": 7,
+   "cat": "dungeon",
+   "mask": true,
+   "gen": true,
+   "key": "dg_306_200",
+   "fr": [
+    306,
+    200
+   ]
+  },
+  {
+   "name": "Данжеон 224·208",
+   "sheet": "dg_obj",
+   "w": 15,
+   "h": 16,
+   "cat": "dungeon",
+   "mask": true,
+   "gen": true,
+   "key": "dg_224_208",
+   "fr": [
+    224,
+    208
+   ]
+  },
+  {
+   "name": "Данжеон 259·208",
+   "sheet": "dg_obj",
+   "w": 42,
+   "h": 15,
+   "cat": "dungeon",
+   "mask": true,
+   "gen": true,
+   "key": "dg_259_208",
+   "fr": [
+    259,
+    208
+   ]
+  },
+  {
+   "name": "Данжеон 304·208",
+   "sheet": "dg_obj",
+   "w": 16,
+   "h": 15,
+   "cat": "dungeon",
+   "mask": true,
+   "gen": true,
+   "key": "dg_304_208",
+   "fr": [
+    304,
+    208
+   ]
+  },
+  {
+   "name": "Данжеон 323·208",
+   "sheet": "dg_obj",
+   "w": 26,
+   "h": 76,
+   "cat": "dungeon",
+   "mask": true,
+   "gen": true,
+   "key": "dg_323_208",
+   "fr": [
+    323,
+    208
+   ]
+  },
+  {
+   "name": "Данжеон 354·208",
+   "sheet": "dg_obj",
+   "w": 44,
+   "h": 15,
+   "cat": "dungeon",
+   "mask": true,
+   "gen": true,
+   "key": "dg_354_208",
+   "fr": [
+    354,
+    208
+   ]
+  },
+  {
+   "name": "Данжеон 67·210",
+   "sheet": "dg_obj",
+   "w": 11,
+   "h": 12,
+   "cat": "dungeon",
+   "mask": true,
+   "gen": true,
+   "key": "dg_67_210",
+   "fr": [
+    67,
+    210
+   ]
+  },
+  {
+   "name": "Данжеон 84·210",
+   "sheet": "dg_obj",
+   "w": 10,
+   "h": 13,
+   "cat": "dungeon",
+   "mask": true,
+   "gen": true,
+   "key": "dg_84_210",
+   "fr": [
+    84,
+    210
+   ]
+  },
+  {
+   "name": "Данжеон 243·210",
+   "sheet": "dg_obj",
+   "w": 10,
+   "h": 10,
+   "cat": "dungeon",
+   "mask": true,
+   "gen": true,
+   "key": "dg_243_210",
+   "fr": [
+    243,
+    210
+   ]
+  },
+  {
+   "name": "Канделябр",
+   "sheet": "dg_obj",
+   "w": 45,
+   "h": 15,
+   "cat": "dungeon",
+   "mask": true,
+   "gen": true,
+   "key": "dg_258_224",
+   "fr": [
+    258,
+    224
+   ]
+  },
+  {
+   "name": "Свічки",
+   "sheet": "dg_obj",
+   "w": 16,
+   "h": 15,
+   "cat": "dungeon",
+   "mask": true,
+   "gen": true,
+   "key": "dg_304_224",
+   "fr": [
+    304,
+    224
+   ]
+  },
+  {
+   "name": "Данжеон 34·225",
+   "sheet": "dg_obj",
+   "w": 13,
+   "h": 14,
+   "cat": "dungeon",
+   "mask": true,
+   "gen": true,
+   "key": "dg_34_225",
+   "fr": [
+    34,
+    225
+   ]
+  },
+  {
+   "name": "Данжеон 148·225",
+   "sheet": "dg_obj",
+   "w": 8,
+   "h": 15,
+   "cat": "dungeon",
+   "mask": true,
+   "gen": true,
+   "key": "dg_148_225",
+   "fr": [
+    148,
+    225
+   ]
+  },
+  {
+   "name": "Данжеон 160·225",
+   "sheet": "dg_obj",
+   "w": 16,
+   "h": 15,
+   "cat": "dungeon",
+   "mask": true,
+   "gen": true,
+   "key": "dg_160_225",
+   "fr": [
+    160,
+    225
+   ]
+  },
+  {
+   "name": "Данжеон 179·225",
+   "sheet": "dg_obj",
+   "w": 10,
+   "h": 15,
+   "cat": "dungeon",
+   "mask": true,
+   "gen": true,
+   "key": "dg_179_225",
+   "fr": [
+    179,
+    225
+   ]
+  },
+  {
+   "name": "Данжеон 208·225",
+   "sheet": "dg_obj",
+   "w": 16,
+   "h": 15,
+   "cat": "dungeon",
+   "mask": true,
+   "gen": true,
+   "key": "dg_208_225",
+   "fr": [
+    208,
+    225
+   ]
+  },
+  {
+   "name": "Данжеон 240·225",
+   "sheet": "dg_obj",
+   "w": 16,
+   "h": 14,
+   "cat": "dungeon",
+   "mask": true,
+   "gen": true,
+   "key": "dg_240_225",
+   "fr": [
+    240,
+    225
+   ]
+  },
+  {
+   "name": "Данжеон 2·226",
+   "sheet": "dg_obj",
+   "w": 11,
+   "h": 13,
+   "cat": "dungeon",
+   "mask": true,
+   "gen": true,
+   "key": "dg_2_226",
+   "fr": [
+    2,
+    226
+   ]
+  },
+  {
+   "name": "Данжеон 97·226",
+   "sheet": "dg_obj",
+   "w": 14,
+   "h": 11,
+   "cat": "dungeon",
+   "mask": true,
+   "gen": true,
+   "key": "dg_97_226",
+   "fr": [
+    97,
+    226
+   ]
+  },
+  {
+   "name": "Данжеон 68·227",
+   "sheet": "dg_obj",
+   "w": 10,
+   "h": 10,
+   "cat": "dungeon",
+   "mask": true,
+   "gen": true,
+   "key": "dg_68_227",
+   "fr": [
+    68,
+    227
+   ]
+  },
+  {
+   "name": "Данжеон 84·227",
+   "sheet": "dg_obj",
+   "w": 10,
+   "h": 10,
+   "cat": "dungeon",
+   "mask": true,
+   "gen": true,
+   "key": "dg_84_227",
+   "fr": [
+    84,
+    227
+   ]
+  },
+  {
+   "name": "Данжеон 112·227",
+   "sheet": "dg_obj",
+   "w": 16,
+   "h": 12,
+   "cat": "dungeon",
+   "mask": true,
+   "gen": true,
+   "key": "dg_112_227",
+   "fr": [
+    112,
+    227
+   ]
+  },
+  {
+   "name": "Данжеон 132·227",
+   "sheet": "dg_obj",
+   "w": 9,
+   "h": 13,
+   "cat": "dungeon",
+   "mask": true,
+   "gen": true,
+   "key": "dg_132_227",
+   "fr": [
+    132,
+    227
+   ]
+  },
+  {
+   "name": "Данжеон 230·228",
+   "sheet": "dg_obj",
+   "w": 4,
+   "h": 10,
+   "cat": "dungeon",
+   "mask": true,
+   "gen": true,
+   "key": "dg_230_228",
+   "fr": [
+    230,
+    228
+   ]
+  },
+  {
+   "name": "Данжеон 195·229",
+   "sheet": "dg_obj",
+   "w": 9,
+   "h": 10,
+   "cat": "dungeon",
+   "mask": true,
+   "gen": true,
+   "key": "dg_195_229",
+   "fr": [
+    195,
+    229
+   ]
+  },
+  {
+   "name": "Бочка 2",
+   "sheet": "dg_obj",
+   "w": 16,
+   "h": 19,
+   "cat": "dungeon",
+   "mask": true,
+   "gen": true,
+   "key": "dg_16_235",
+   "fr": [
+    16,
+    235
+   ]
+  },
+  {
+   "name": "Бочка",
+   "sheet": "dg_obj",
+   "w": 16,
+   "h": 20,
+   "cat": "dungeon",
+   "mask": true,
+   "gen": true,
+   "key": "dg_48_236",
+   "fr": [
+    48,
+    236
+   ]
+  },
+  {
+   "name": "Данжеон 33·240",
+   "sheet": "dg_obj",
+   "w": 13,
+   "h": 15,
+   "cat": "dungeon",
+   "mask": true,
+   "gen": true,
+   "key": "dg_33_240",
+   "fr": [
+    33,
+    240
+   ]
+  },
+  {
+   "name": "Данжеон 76·240",
+   "sheet": "dg_obj",
+   "w": 20,
+   "h": 16,
+   "cat": "dungeon",
+   "mask": true,
+   "gen": true,
+   "key": "dg_76_240",
+   "fr": [
+    76,
+    240
+   ]
+  },
+  {
+   "name": "Данжеон 354·240",
+   "sheet": "dg_obj",
+   "w": 44,
+   "h": 15,
+   "cat": "dungeon",
+   "mask": true,
+   "gen": true,
+   "key": "dg_354_240",
+   "fr": [
+    354,
+    240
+   ]
+  },
+  {
+   "name": "Данжеон 466·262",
+   "sheet": "dg_obj",
+   "w": 13,
+   "h": 7,
+   "cat": "dungeon",
+   "mask": true,
+   "gen": true,
+   "key": "dg_466_262",
+   "fr": [
+    466,
+    262
+   ]
+  },
+  {
+   "name": "Данжеон 464·243",
+   "sheet": "dg_obj",
+   "w": 16,
+   "h": 10,
+   "cat": "dungeon",
+   "mask": true,
+   "gen": true,
+   "key": "dg_464_243",
+   "fr": [
+    464,
+    243
+   ]
+  },
+  {
+   "name": "Данжеон 400·240",
+   "sheet": "dg_obj",
+   "w": 64,
+   "h": 47,
+   "cat": "dungeon",
+   "mask": true,
+   "gen": true,
+   "key": "dg_400_240",
+   "fr": [
+    400,
+    240
+   ]
+  },
+  {
+   "name": "Данжеон 230·241",
+   "sheet": "dg_obj",
+   "w": 4,
+   "h": 9,
+   "cat": "dungeon",
+   "mask": true,
+   "gen": true,
+   "key": "dg_230_241",
+   "fr": [
+    230,
+    241
+   ]
+  },
+  {
+   "name": "Данжеон 260·241",
+   "sheet": "dg_obj",
+   "w": 9,
+   "h": 30,
+   "cat": "dungeon",
+   "mask": true,
+   "gen": true,
+   "key": "dg_260_241",
+   "fr": [
+    260,
+    241
+   ]
+  },
+  {
+   "name": "Данжеон 482·243",
+   "sheet": "dg_obj",
+   "w": 13,
+   "h": 12,
+   "cat": "dungeon",
+   "mask": true,
+   "gen": true,
+   "key": "dg_482_243",
+   "fr": [
+    482,
+    243
+   ]
+  },
+  {
+   "name": "Данжеон 1·244",
+   "sheet": "dg_obj",
+   "w": 14,
+   "h": 12,
+   "cat": "dungeon",
+   "mask": true,
+   "gen": true,
+   "key": "dg_1_244",
+   "fr": [
+    1,
+    244
+   ]
+  },
+  {
+   "name": "Свічка",
+   "sheet": "dg_obj",
+   "w": 15,
+   "h": 24,
+   "cat": "dungeon",
+   "mask": true,
+   "gen": true,
+   "key": "dg_273_244",
+   "fr": [
+    273,
+    244
+   ]
+  },
+  {
+   "name": "Данжеон 497·244",
+   "sheet": "dg_obj",
+   "w": 13,
+   "h": 11,
+   "cat": "dungeon",
+   "mask": true,
+   "gen": true,
+   "key": "dg_497_244",
+   "fr": [
+    497,
+    244
+   ]
+  },
+  {
+   "name": "Данжеон 192·246",
+   "sheet": "dg_obj",
+   "w": 16,
+   "h": 33,
+   "cat": "dungeon",
+   "mask": true,
+   "gen": true,
+   "key": "dg_192_246",
+   "fr": [
+    192,
+    246
+   ]
+  },
+  {
+   "name": "Данжеон 98·247",
+   "sheet": "dg_obj",
+   "w": 44,
+   "h": 41,
+   "cat": "dungeon",
+   "mask": true,
+   "gen": true,
+   "key": "dg_98_247",
+   "fr": [
+    98,
+    247
+   ]
+  },
+  {
+   "name": "Данжеон 146·251",
+   "sheet": "dg_obj",
+   "w": 44,
+   "h": 37,
+   "cat": "dungeon",
+   "mask": true,
+   "gen": true,
+   "key": "dg_146_251",
+   "fr": [
+    146,
+    251
+   ]
+  },
+  {
+   "name": "Данжеон 211·252",
+   "sheet": "dg_obj",
+   "w": 4,
+   "h": 9,
+   "cat": "dungeon",
+   "mask": true,
+   "gen": true,
+   "key": "dg_211_252",
+   "fr": [
+    211,
+    252
+   ]
+  },
+  {
+   "name": "Данжеон 249·252",
+   "sheet": "dg_obj",
+   "w": 4,
+   "h": 9,
+   "cat": "dungeon",
+   "mask": true,
+   "gen": true,
+   "key": "dg_249_252",
+   "fr": [
+    249,
+    252
+   ]
+  },
+  {
+   "name": "Данжеон 48·256",
+   "sheet": "dg_obj",
+   "w": 48,
+   "h": 32,
+   "cat": "dungeon",
+   "mask": true,
+   "gen": true,
+   "key": "dg_48_256",
+   "fr": [
+    48,
+    256
+   ]
+  },
+  {
+   "name": "Данжеон 0·261",
+   "sheet": "dg_obj",
+   "w": 48,
+   "h": 27,
+   "cat": "dungeon",
+   "mask": true,
+   "gen": true,
+   "key": "dg_0_261",
+   "fr": [
+    0,
+    261
+   ]
+  },
+  {
+   "name": "Данжеон 355·256",
+   "sheet": "dg_obj",
+   "w": 42,
+   "h": 15,
+   "cat": "dungeon",
+   "mask": true,
+   "gen": true,
+   "key": "dg_355_256",
+   "fr": [
+    355,
+    256
+   ]
+  },
+  {
+   "name": "Данжеон 497·259",
+   "sheet": "dg_obj",
+   "w": 14,
+   "h": 11,
+   "cat": "dungeon",
+   "mask": true,
+   "gen": true,
+   "key": "dg_497_259",
+   "fr": [
+    497,
+    259
+   ]
+  },
+  {
+   "name": "Данжеон 354·272",
+   "sheet": "dg_obj",
+   "w": 44,
+   "h": 15,
+   "cat": "dungeon",
+   "mask": true,
+   "gen": true,
+   "key": "dg_354_272",
+   "fr": [
+    354,
+    272
+   ]
+  },
+  {
+   "name": "Данжеон 217·274",
+   "sheet": "dg_obj",
+   "w": 4,
+   "h": 9,
+   "cat": "dungeon",
+   "mask": true,
+   "gen": true,
+   "key": "dg_217_274",
+   "fr": [
+    217,
+    274
+   ]
+  },
+  {
+   "name": "Данжеон 243·274",
+   "sheet": "dg_obj",
+   "w": 4,
+   "h": 9,
+   "cat": "dungeon",
+   "mask": true,
+   "gen": true,
+   "key": "dg_243_274",
+   "fr": [
+    243,
+    274
+   ]
+  },
+  {
+   "name": "Скриня 101·9",
+   "sheet": "dg_chests",
+   "w": 21,
+   "h": 22,
+   "cat": "dungeon",
+   "mask": true,
+   "gen": true,
+   "key": "dgc_101_9",
+   "fr": [
+    101,
+    9
+   ]
+  },
+  {
+   "name": "Скриня 69·10",
+   "sheet": "dg_chests",
+   "w": 21,
+   "h": 21,
+   "cat": "dungeon",
+   "mask": true,
+   "gen": true,
+   "key": "dgc_69_10",
+   "fr": [
+    69,
+    10
+   ]
+  },
+  {
+   "name": "Скриня 5·12",
+   "sheet": "dg_chests",
+   "w": 21,
+   "h": 19,
+   "cat": "dungeon",
+   "mask": true,
+   "gen": true,
+   "key": "dgc_5_12",
+   "fr": [
+    5,
+    12
+   ]
+  },
+  {
+   "name": "Скриня 37·14",
+   "sheet": "dg_chests",
+   "w": 21,
+   "h": 18,
+   "cat": "dungeon",
+   "mask": true,
+   "gen": true,
+   "key": "dgc_37_14",
+   "fr": [
+    37,
+    14
+   ]
+  },
+  {
+   "name": "Скриня 101·40",
+   "sheet": "dg_chests",
+   "w": 21,
+   "h": 23,
+   "cat": "dungeon",
+   "mask": true,
+   "gen": true,
+   "key": "dgc_101_40",
+   "fr": [
+    101,
+    40
+   ]
+  },
+  {
+   "name": "Скриня 69·41",
+   "sheet": "dg_chests",
+   "w": 21,
+   "h": 22,
+   "cat": "dungeon",
+   "mask": true,
+   "gen": true,
+   "key": "dgc_69_41",
+   "fr": [
+    69,
+    41
+   ]
+  },
+  {
+   "name": "Скриня 5·43",
+   "sheet": "dg_chests",
+   "w": 21,
+   "h": 20,
+   "cat": "dungeon",
+   "mask": true,
+   "gen": true,
+   "key": "dgc_5_43",
+   "fr": [
+    5,
+    43
+   ]
+  },
+  {
+   "name": "Скриня 37·45",
+   "sheet": "dg_chests",
+   "w": 21,
+   "h": 19,
+   "cat": "dungeon",
+   "mask": true,
+   "gen": true,
+   "key": "dgc_37_45",
+   "fr": [
+    37,
+    45
+   ]
+  },
+  {
+   "name": "Скриня 100·68",
+   "sheet": "dg_chests",
+   "w": 25,
+   "h": 27,
+   "cat": "dungeon",
+   "mask": true,
+   "gen": true,
+   "key": "dgc_100_68",
+   "fr": [
+    100,
+    68
+   ]
+  },
+  {
+   "name": "Скриня 68·73",
+   "sheet": "dg_chests",
+   "w": 25,
+   "h": 22,
+   "cat": "dungeon",
+   "mask": true,
+   "gen": true,
+   "key": "dgc_68_73",
+   "fr": [
+    68,
+    73
+   ]
+  },
+  {
+   "name": "Скриня 4·75",
+   "sheet": "dg_chests",
+   "w": 25,
+   "h": 20,
+   "cat": "dungeon",
+   "mask": true,
+   "gen": true,
+   "key": "dgc_4_75",
+   "fr": [
+    4,
+    75
+   ]
+  },
+  {
+   "name": "Скриня 36·77",
+   "sheet": "dg_chests",
+   "w": 25,
+   "h": 19,
+   "cat": "dungeon",
+   "mask": true,
+   "gen": true,
+   "key": "dgc_36_77",
+   "fr": [
+    36,
+    77
+   ]
+  },
+  {
+   "name": "Скриня 101·105",
+   "sheet": "dg_chests",
+   "w": 21,
+   "h": 22,
+   "cat": "dungeon",
+   "mask": true,
+   "gen": true,
+   "key": "dgc_101_105",
+   "fr": [
+    101,
+    105
+   ]
+  },
+  {
+   "name": "Скриня 69·106",
+   "sheet": "dg_chests",
+   "w": 21,
+   "h": 21,
+   "cat": "dungeon",
+   "mask": true,
+   "gen": true,
+   "key": "dgc_69_106",
+   "fr": [
+    69,
+    106
+   ]
+  },
+  {
+   "name": "Скриня 5·108",
+   "sheet": "dg_chests",
+   "w": 21,
+   "h": 19,
+   "cat": "dungeon",
+   "mask": true,
+   "gen": true,
+   "key": "dgc_5_108",
+   "fr": [
+    5,
+    108
+   ]
+  },
+  {
+   "name": "Скриня 37·110",
+   "sheet": "dg_chests",
+   "w": 21,
+   "h": 18,
+   "cat": "dungeon",
+   "mask": true,
+   "gen": true,
+   "key": "dgc_37_110",
+   "fr": [
+    37,
+    110
+   ]
+  },
+  {
+   "name": "Скриня 101·136",
+   "sheet": "dg_chests",
+   "w": 21,
+   "h": 23,
+   "cat": "dungeon",
+   "mask": true,
+   "gen": true,
+   "key": "dgc_101_136",
+   "fr": [
+    101,
+    136
+   ]
+  },
+  {
+   "name": "Скриня 69·137",
+   "sheet": "dg_chests",
+   "w": 21,
+   "h": 22,
+   "cat": "dungeon",
+   "mask": true,
+   "gen": true,
+   "key": "dgc_69_137",
+   "fr": [
+    69,
+    137
+   ]
+  },
+  {
+   "name": "Скриня 5·139",
+   "sheet": "dg_chests",
+   "w": 21,
+   "h": 20,
+   "cat": "dungeon",
+   "mask": true,
+   "gen": true,
+   "key": "dgc_5_139",
+   "fr": [
+    5,
+    139
+   ]
+  },
+  {
+   "name": "Скриня 37·141",
+   "sheet": "dg_chests",
+   "w": 21,
+   "h": 19,
+   "cat": "dungeon",
+   "mask": true,
+   "gen": true,
+   "key": "dgc_37_141",
+   "fr": [
+    37,
+    141
+   ]
+  },
+  {
+   "name": "Пастка 195·3",
+   "sheet": "dg_traps",
+   "w": 58,
+   "h": 10,
+   "cat": "dungeon",
+   "mask": true,
+   "gen": true,
+   "key": "dgt_195_3",
+   "fr": [
+    195,
+    3
+   ]
+  },
+  {
+   "name": "Пастка 259·3",
+   "sheet": "dg_traps",
+   "w": 58,
+   "h": 10,
+   "cat": "dungeon",
+   "mask": true,
+   "gen": true,
+   "key": "dgt_259_3",
+   "fr": [
+    259,
+    3
+   ]
+  },
+  {
+   "name": "Пастка 3·5",
+   "sheet": "dg_traps",
+   "w": 58,
+   "h": 8,
+   "cat": "dungeon",
+   "mask": true,
+   "gen": true,
+   "key": "dgt_3_5",
+   "fr": [
+    3,
+    5
+   ]
+  },
+  {
+   "name": "Пастка 67·5",
+   "sheet": "dg_traps",
+   "w": 58,
+   "h": 8,
+   "cat": "dungeon",
+   "mask": true,
+   "gen": true,
+   "key": "dgt_67_5",
+   "fr": [
+    67,
+    5
+   ]
+  },
+  {
+   "name": "Пастка 131·5",
+   "sheet": "dg_traps",
+   "w": 58,
+   "h": 8,
+   "cat": "dungeon",
+   "mask": true,
+   "gen": true,
+   "key": "dgt_131_5",
+   "fr": [
+    131,
+    5
+   ]
+  },
+  {
+   "name": "Пастка 3·19",
+   "sheet": "dg_traps",
+   "w": 58,
+   "h": 10,
+   "cat": "dungeon",
+   "mask": true,
+   "gen": true,
+   "key": "dgt_3_19",
+   "fr": [
+    3,
+    19
+   ]
+  },
+  {
+   "name": "Пастка 67·19",
+   "sheet": "dg_traps",
+   "w": 58,
+   "h": 10,
+   "cat": "dungeon",
+   "mask": true,
+   "gen": true,
+   "key": "dgt_67_19",
+   "fr": [
+    67,
+    19
+   ]
+  },
+  {
+   "name": "Пастка 131·19",
+   "sheet": "dg_traps",
+   "w": 58,
+   "h": 10,
+   "cat": "dungeon",
+   "mask": true,
+   "gen": true,
+   "key": "dgt_131_19",
+   "fr": [
+    131,
+    19
+   ]
+  },
+  {
+   "name": "Пастка 195·21",
+   "sheet": "dg_traps",
+   "w": 58,
+   "h": 8,
+   "cat": "dungeon",
+   "mask": true,
+   "gen": true,
+   "key": "dgt_195_21",
+   "fr": [
+    195,
+    21
+   ]
+  },
+  {
+   "name": "Пастка 259·21",
+   "sheet": "dg_traps",
+   "w": 58,
+   "h": 8,
+   "cat": "dungeon",
+   "mask": true,
+   "gen": true,
+   "key": "dgt_259_21",
+   "fr": [
+    259,
+    21
+   ]
+  },
+  {
+   "name": "Пастка 3·32",
+   "sheet": "dg_traps",
+   "w": 9,
+   "h": 14,
+   "cat": "dungeon",
+   "mask": true,
+   "gen": true,
+   "key": "dgt_3_32",
+   "fr": [
+    3,
+    32
+   ]
+  },
+  {
+   "name": "Пастка 51·32",
+   "sheet": "dg_traps",
+   "w": 9,
+   "h": 14,
+   "cat": "dungeon",
+   "mask": true,
+   "gen": true,
+   "key": "dgt_51_32",
+   "fr": [
+    51,
+    32
+   ]
+  },
+  {
+   "name": "Пастка 67·32",
+   "sheet": "dg_traps",
+   "w": 9,
+   "h": 14,
+   "cat": "dungeon",
+   "mask": true,
+   "gen": true,
+   "key": "dgt_67_32",
+   "fr": [
+    67,
+    32
+   ]
+  },
+  {
+   "name": "Пастка 96·32",
+   "sheet": "dg_traps",
+   "w": 48,
+   "h": 16,
+   "cat": "dungeon",
+   "mask": true,
+   "gen": true,
+   "key": "dgt_96_32",
+   "fr": [
+    96,
+    32
+   ]
+  },
+  {
+   "name": "Пастка 19·34",
+   "sheet": "dg_traps",
+   "w": 9,
+   "h": 14,
+   "cat": "dungeon",
+   "mask": true,
+   "gen": true,
+   "key": "dgt_19_34",
+   "fr": [
+    19,
+    34
+   ]
+  },
+  {
+   "name": "Пастка 35·34",
+   "sheet": "dg_traps",
+   "w": 9,
+   "h": 14,
+   "cat": "dungeon",
+   "mask": true,
+   "gen": true,
+   "key": "dgt_35_34",
+   "fr": [
+    35,
+    34
+   ]
+  },
+  {
+   "name": "Пастка 83·34",
+   "sheet": "dg_traps",
+   "w": 9,
+   "h": 14,
+   "cat": "dungeon",
+   "mask": true,
+   "gen": true,
+   "key": "dgt_83_34",
+   "fr": [
+    83,
+    34
+   ]
+  },
+  {
+   "name": "Пастка 1·48",
+   "sheet": "dg_traps",
+   "w": 14,
+   "h": 12,
+   "cat": "dungeon",
+   "mask": true,
+   "gen": true,
+   "key": "dgt_1_48",
+   "fr": [
+    1,
+    48
+   ]
+  },
+  {
+   "name": "Пастка 17·48",
+   "sheet": "dg_traps",
+   "w": 14,
+   "h": 12,
+   "cat": "dungeon",
+   "mask": true,
+   "gen": true,
+   "key": "dgt_17_48",
+   "fr": [
+    17,
+    48
+   ]
+  },
+  {
+   "name": "Пастка 33·48",
+   "sheet": "dg_traps",
+   "w": 14,
+   "h": 12,
+   "cat": "dungeon",
+   "mask": true,
+   "gen": true,
+   "key": "dgt_33_48",
+   "fr": [
+    33,
+    48
+   ]
+  },
+  {
+   "name": "Пастка 49·48",
+   "sheet": "dg_traps",
+   "w": 14,
+   "h": 12,
+   "cat": "dungeon",
+   "mask": true,
+   "gen": true,
+   "key": "dgt_49_48",
+   "fr": [
+    49,
+    48
+   ]
+  },
+  {
+   "name": "Пастка 65·48",
+   "sheet": "dg_traps",
+   "w": 14,
+   "h": 12,
+   "cat": "dungeon",
+   "mask": true,
+   "gen": true,
+   "key": "dgt_65_48",
+   "fr": [
+    65,
+    48
+   ]
+  },
+  {
+   "name": "Пастка 81·48",
+   "sheet": "dg_traps",
+   "w": 14,
+   "h": 12,
+   "cat": "dungeon",
+   "mask": true,
+   "gen": true,
+   "key": "dgt_81_48",
+   "fr": [
+    81,
+    48
+   ]
+  },
+  {
+   "name": "Пастка 96·58",
+   "sheet": "dg_traps",
+   "w": 16,
+   "h": 6,
+   "cat": "dungeon",
+   "mask": true,
+   "gen": true,
+   "key": "dgt_96_58",
+   "fr": [
+    96,
+    58
+   ]
+  },
+  {
+   "name": "Пастка 96·64",
+   "sheet": "dg_traps",
+   "w": 16,
+   "h": 16,
+   "cat": "dungeon",
+   "mask": true,
+   "gen": true,
+   "key": "dgt_96_64",
+   "fr": [
+    96,
+    64
+   ]
+  },
+  {
+   "name": "Пастка 160·64",
+   "sheet": "dg_traps",
+   "w": 16,
+   "h": 16,
+   "cat": "dungeon",
+   "mask": true,
+   "gen": true,
+   "key": "dgt_160_64",
+   "fr": [
+    160,
+    64
+   ]
+  },
+  {
+   "name": "Пастка 144·64",
+   "sheet": "dg_traps",
+   "w": 16,
+   "h": 16,
+   "cat": "dungeon",
+   "mask": true,
+   "gen": true,
+   "key": "dgt_144_64",
+   "fr": [
+    144,
+    64
+   ]
+  },
+  {
+   "name": "Пастка 128·64",
+   "sheet": "dg_traps",
+   "w": 16,
+   "h": 16,
+   "cat": "dungeon",
+   "mask": true,
+   "gen": true,
+   "key": "dgt_128_64",
+   "fr": [
+    128,
+    64
+   ]
+  },
+  {
+   "name": "Пастка 112·64",
+   "sheet": "dg_traps",
+   "w": 16,
+   "h": 16,
+   "cat": "dungeon",
+   "mask": true,
+   "gen": true,
+   "key": "dgt_112_64",
+   "fr": [
+    112,
+    64
+   ]
+  },
+  {
+   "name": "Пастка 1·65",
+   "sheet": "dg_traps",
+   "w": 14,
+   "h": 14,
+   "cat": "dungeon",
+   "mask": true,
+   "gen": true,
+   "key": "dgt_1_65",
+   "fr": [
+    1,
+    65
+   ]
+  },
+  {
+   "name": "Пастка 17·65",
+   "sheet": "dg_traps",
+   "w": 14,
+   "h": 14,
+   "cat": "dungeon",
+   "mask": true,
+   "gen": true,
+   "key": "dgt_17_65",
+   "fr": [
+    17,
+    65
+   ]
+  },
+  {
+   "name": "Пастка 33·65",
+   "sheet": "dg_traps",
+   "w": 14,
+   "h": 14,
+   "cat": "dungeon",
+   "mask": true,
+   "gen": true,
+   "key": "dgt_33_65",
+   "fr": [
+    33,
+    65
+   ]
+  },
+  {
+   "name": "Пастка 49·65",
+   "sheet": "dg_traps",
+   "w": 14,
+   "h": 14,
+   "cat": "dungeon",
+   "mask": true,
+   "gen": true,
+   "key": "dgt_49_65",
+   "fr": [
+    49,
+    65
+   ]
+  },
+  {
+   "name": "Пастка 65·65",
+   "sheet": "dg_traps",
+   "w": 14,
+   "h": 14,
+   "cat": "dungeon",
+   "mask": true,
+   "gen": true,
+   "key": "dgt_65_65",
+   "fr": [
+    65,
+    65
+   ]
+  },
+  {
+   "name": "Пастка 81·65",
+   "sheet": "dg_traps",
+   "w": 14,
+   "h": 14,
+   "cat": "dungeon",
+   "mask": true,
+   "gen": true,
+   "key": "dgt_81_65",
+   "fr": [
+    81,
+    65
+   ]
+  },
+  {
+   "name": "Пастка 130·80",
+   "sheet": "dg_traps",
+   "w": 13,
+   "h": 15,
+   "cat": "dungeon",
+   "mask": true,
+   "gen": true,
+   "key": "dgt_130_80",
+   "fr": [
+    130,
+    80
+   ]
+  },
+  {
+   "name": "Пастка 146·81",
+   "sheet": "dg_traps",
+   "w": 13,
+   "h": 15,
+   "cat": "dungeon",
+   "mask": true,
+   "gen": true,
+   "key": "dgt_146_81",
+   "fr": [
+    146,
+    81
+   ]
+  },
+  {
+   "name": "Пастка 162·81",
+   "sheet": "dg_traps",
+   "w": 13,
+   "h": 23,
+   "cat": "dungeon",
+   "mask": true,
+   "gen": true,
+   "key": "dgt_162_81",
+   "fr": [
+    162,
+    81
+   ]
+  },
+  {
+   "name": "Пастка 178·81",
+   "sheet": "dg_traps",
+   "w": 13,
+   "h": 15,
+   "cat": "dungeon",
+   "mask": true,
+   "gen": true,
+   "key": "dgt_178_81",
+   "fr": [
+    178,
+    81
+   ]
+  },
+  {
+   "name": "Пастка 194·81",
+   "sheet": "dg_traps",
+   "w": 13,
+   "h": 15,
+   "cat": "dungeon",
+   "mask": true,
+   "gen": true,
+   "key": "dgt_194_81",
+   "fr": [
+    194,
+    81
+   ]
+  },
+  {
+   "name": "Пастка 208·81",
+   "sheet": "dg_traps",
+   "w": 11,
+   "h": 15,
+   "cat": "dungeon",
+   "mask": true,
+   "gen": true,
+   "key": "dgt_208_81",
+   "fr": [
+    208,
+    81
+   ]
+  },
+  {
+   "name": "Пастка 4·84",
+   "sheet": "dg_traps",
+   "w": 9,
+   "h": 8,
+   "cat": "dungeon",
+   "mask": true,
+   "gen": true,
+   "key": "dgt_4_84",
+   "fr": [
+    4,
+    84
+   ]
+  },
+  {
+   "name": "Пастка 20·84",
+   "sheet": "dg_traps",
+   "w": 9,
+   "h": 8,
+   "cat": "dungeon",
+   "mask": true,
+   "gen": true,
+   "key": "dgt_20_84",
+   "fr": [
+    20,
+    84
+   ]
+  },
+  {
+   "name": "Пастка 36·84",
+   "sheet": "dg_traps",
+   "w": 9,
+   "h": 14,
+   "cat": "dungeon",
+   "mask": true,
+   "gen": true,
+   "key": "dgt_36_84",
+   "fr": [
+    36,
+    84
+   ]
+  },
+  {
+   "name": "Пастка 52·84",
+   "sheet": "dg_traps",
+   "w": 9,
+   "h": 8,
+   "cat": "dungeon",
+   "mask": true,
+   "gen": true,
+   "key": "dgt_52_84",
+   "fr": [
+    52,
+    84
+   ]
+  },
+  {
+   "name": "Пастка 68·84",
+   "sheet": "dg_traps",
+   "w": 9,
+   "h": 8,
+   "cat": "dungeon",
+   "mask": true,
+   "gen": true,
+   "key": "dgt_68_84",
+   "fr": [
+    68,
+    84
+   ]
+  },
+  {
+   "name": "Пастка 84·84",
+   "sheet": "dg_traps",
+   "w": 9,
+   "h": 20,
+   "cat": "dungeon",
+   "mask": true,
+   "gen": true,
+   "key": "dgt_84_84",
+   "fr": [
+    84,
+    84
+   ]
+  },
+  {
+   "name": "Пастка 100·84",
+   "sheet": "dg_traps",
+   "w": 9,
+   "h": 8,
+   "cat": "dungeon",
+   "mask": true,
+   "gen": true,
+   "key": "dgt_100_84",
+   "fr": [
+    100,
+    84
+   ]
+  },
+  {
+   "name": "Пастка 116·84",
+   "sheet": "dg_traps",
+   "w": 9,
+   "h": 8,
+   "cat": "dungeon",
+   "mask": true,
+   "gen": true,
+   "key": "dgt_116_84",
+   "fr": [
+    116,
+    84
+   ]
+  },
+  {
+   "name": "Пастка 54·98",
+   "sheet": "dg_traps",
+   "w": 5,
+   "h": 13,
+   "cat": "dungeon",
+   "mask": true,
+   "gen": true,
+   "key": "dgt_54_98",
+   "fr": [
+    54,
+    98
+   ]
+  },
+  {
+   "name": "Пастка 100·100",
+   "sheet": "dg_traps",
+   "w": 9,
+   "h": 27,
+   "cat": "dungeon",
+   "mask": true,
+   "gen": true,
+   "key": "dgt_100_100",
+   "fr": [
+    100,
+    100
+   ]
+  },
+  {
+   "name": "Пастка 180·100",
+   "sheet": "dg_traps",
+   "w": 9,
+   "h": 27,
+   "cat": "dungeon",
+   "mask": true,
+   "gen": true,
+   "key": "dgt_180_100",
+   "fr": [
+    180,
+    100
+   ]
+  },
+  {
+   "name": "Пастка 113·131",
+   "sheet": "dg_traps",
+   "w": 14,
+   "h": 6,
+   "cat": "dungeon",
+   "mask": true,
+   "gen": true,
+   "key": "dgt_113_131",
+   "fr": [
+    113,
+    131
+   ]
+  },
+  {
+   "name": "Пастка 193·131",
+   "sheet": "dg_traps",
+   "w": 14,
+   "h": 6,
+   "cat": "dungeon",
+   "mask": true,
+   "gen": true,
+   "key": "dgt_193_131",
+   "fr": [
+    193,
+    131
+   ]
+  },
+  {
+   "name": "Пастка 64·149",
+   "sheet": "dg_traps",
+   "w": 7,
+   "h": 7,
+   "cat": "dungeon",
+   "mask": true,
+   "gen": true,
+   "key": "dgt_64_149",
+   "fr": [
+    64,
+    149
+   ]
+  },
+  {
+   "name": "Пастка 128·149",
+   "sheet": "dg_traps",
+   "w": 12,
+   "h": 7,
+   "cat": "dungeon",
+   "mask": true,
+   "gen": true,
+   "key": "dgt_128_149",
+   "fr": [
+    128,
+    149
+   ]
+  },
+  {
+   "name": "Пастка 210·150",
+   "sheet": "dg_traps",
+   "w": 13,
+   "h": 5,
+   "cat": "dungeon",
+   "mask": true,
+   "gen": true,
+   "key": "dgt_210_150",
+   "fr": [
+    210,
+    150
+   ]
+  },
+  {
+   "name": "Пастка 0·160",
+   "sheet": "dg_traps",
+   "w": 11,
+   "h": 16,
+   "cat": "dungeon",
+   "mask": true,
+   "gen": true,
+   "key": "dgt_0_160",
+   "fr": [
+    0,
+    160
+   ]
+  },
+  {
+   "name": "Пастка 64·160",
+   "sheet": "dg_traps",
+   "w": 19,
+   "h": 16,
+   "cat": "dungeon",
+   "mask": true,
+   "gen": true,
+   "key": "dgt_64_160",
+   "fr": [
+    64,
+    160
+   ]
+  },
+  {
+   "name": "Пастка 144·166",
+   "sheet": "dg_traps",
+   "w": 21,
+   "h": 9,
+   "cat": "dungeon",
+   "mask": true,
+   "gen": true,
+   "key": "dgt_144_166",
+   "fr": [
+    144,
+    166
+   ]
+  },
+  {
+   "name": "Пастка 128·160",
+   "sheet": "dg_traps",
+   "w": 16,
+   "h": 16,
+   "cat": "dungeon",
+   "mask": true,
+   "gen": true,
+   "key": "dgt_128_160",
+   "fr": [
+    128,
+    160
+   ]
+  },
+  {
+   "name": "Пастка 192·160",
+   "sheet": "dg_traps",
+   "w": 11,
+   "h": 16,
+   "cat": "dungeon",
+   "mask": true,
+   "gen": true,
+   "key": "dgt_192_160",
+   "fr": [
+    192,
+    160
+   ]
+  },
+  {
+   "name": "Пастка 234·161",
+   "sheet": "dg_traps",
+   "w": 6,
+   "h": 14,
+   "cat": "dungeon",
+   "mask": true,
+   "gen": true,
+   "key": "dgt_234_161",
+   "fr": [
+    234,
+    161
+   ]
+  },
+  {
+   "name": "Пастка 234·177",
+   "sheet": "dg_traps",
+   "w": 6,
+   "h": 14,
+   "cat": "dungeon",
+   "mask": true,
+   "gen": true,
+   "key": "dgt_234_177",
+   "fr": [
+    234,
+    177
+   ]
+  },
+  {
+   "name": "Пастка 138·179",
+   "sheet": "dg_traps",
+   "w": 27,
+   "h": 9,
+   "cat": "dungeon",
+   "mask": true,
+   "gen": true,
+   "key": "dgt_138_179",
+   "fr": [
+    138,
+    179
+   ]
+  },
+  {
+   "name": "Пастка 64·181",
+   "sheet": "dg_traps",
+   "w": 18,
+   "h": 7,
+   "cat": "dungeon",
+   "mask": true,
+   "gen": true,
+   "key": "dgt_64_181",
+   "fr": [
+    64,
+    181
+   ]
+  },
+  {
+   "name": "Свічка 5·13",
+   "sheet": "dg_candles",
+   "w": 6,
+   "h": 11,
+   "cat": "dungeon",
+   "mask": true,
+   "gen": true,
+   "key": "dgk_5_13",
+   "fr": [
+    5,
+    13
+   ]
+  },
+  {
+   "name": "Свічка 197·13",
+   "sheet": "dg_candles",
+   "w": 6,
+   "h": 11,
+   "cat": "dungeon",
+   "mask": true,
+   "gen": true,
+   "key": "dgk_197_13",
+   "fr": [
+    197,
+    13
+   ]
+  },
+  {
+   "name": "Свічка 1·34",
+   "sheet": "dg_candles",
+   "w": 14,
+   "h": 28,
+   "cat": "dungeon",
+   "mask": true,
+   "gen": true,
+   "key": "dgk_1_34",
+   "fr": [
+    1,
+    34
+   ]
+  },
+  {
+   "name": "Свічка 193·34",
+   "sheet": "dg_candles",
+   "w": 14,
+   "h": 28,
+   "cat": "dungeon",
+   "mask": true,
+   "gen": true,
+   "key": "dgk_193_34",
+   "fr": [
+    193,
+    34
+   ]
+  },
+  {
+   "name": "Свічка 0·67",
+   "sheet": "dg_candles",
+   "w": 15,
+   "h": 24,
+   "cat": "dungeon",
+   "mask": true,
+   "gen": true,
+   "key": "dgk_0_67",
+   "fr": [
+    0,
+    67
+   ]
+  },
+  {
+   "name": "Свічка 192·67",
+   "sheet": "dg_candles",
+   "w": 15,
+   "h": 24,
+   "cat": "dungeon",
+   "mask": true,
+   "gen": true,
+   "key": "dgk_192_67",
+   "fr": [
+    192,
+    67
+   ]
+  },
+  {
+   "name": "Свічка 4·99",
+   "sheet": "dg_candles",
+   "w": 9,
+   "h": 13,
+   "cat": "dungeon",
+   "mask": true,
+   "gen": true,
+   "key": "dgk_4_99",
+   "fr": [
+    4,
+    99
+   ]
+  },
+  {
+   "name": "Свічка 196·99",
+   "sheet": "dg_candles",
+   "w": 9,
+   "h": 13,
+   "cat": "dungeon",
+   "mask": true,
+   "gen": true,
+   "key": "dgk_196_99",
+   "fr": [
+    196,
+    99
+   ]
+  },
+  {
+   "name": "Свічка 4·113",
+   "sheet": "dg_candles",
+   "w": 8,
+   "h": 15,
+   "cat": "dungeon",
+   "mask": true,
+   "gen": true,
+   "key": "dgk_4_113",
+   "fr": [
+    4,
+    113
+   ]
+  },
+  {
+   "name": "Свічка 196·113",
+   "sheet": "dg_candles",
+   "w": 8,
+   "h": 15,
+   "cat": "dungeon",
+   "mask": true,
+   "gen": true,
+   "key": "dgk_196_113",
+   "fr": [
+    196,
+    113
+   ]
+  },
+  {
+   "name": "Свічка 0·129",
+   "sheet": "dg_candles",
+   "w": 16,
+   "h": 15,
+   "cat": "dungeon",
+   "mask": true,
+   "gen": true,
+   "key": "dgk_0_129",
+   "fr": [
+    0,
+    129
+   ]
+  },
+  {
+   "name": "Свічка 192·129",
+   "sheet": "dg_candles",
+   "w": 16,
+   "h": 15,
+   "cat": "dungeon",
+   "mask": true,
+   "gen": true,
+   "key": "dgk_192_129",
+   "fr": [
+    192,
+    129
+   ]
+  },
+  {
+   "name": "Свічка 3·145",
+   "sheet": "dg_candles",
+   "w": 10,
+   "h": 14,
+   "cat": "dungeon",
+   "mask": true,
+   "gen": true,
+   "key": "dgk_3_145",
+   "fr": [
+    3,
+    145
+   ]
+  },
+  {
+   "name": "Свічка 195·145",
+   "sheet": "dg_candles",
+   "w": 10,
+   "h": 14,
+   "cat": "dungeon",
+   "mask": true,
+   "gen": true,
+   "key": "dgk_195_145",
+   "fr": [
+    195,
+    145
+   ]
+  },
+  {
+   "name": "Свічка 3·165",
+   "sheet": "dg_candles",
+   "w": 9,
+   "h": 10,
+   "cat": "dungeon",
+   "mask": true,
+   "gen": true,
+   "key": "dgk_3_165",
+   "fr": [
+    3,
+    165
+   ]
+  },
+  {
+   "name": "Свічка 195·165",
+   "sheet": "dg_candles",
+   "w": 9,
+   "h": 10,
+   "cat": "dungeon",
+   "mask": true,
+   "gen": true,
+   "key": "dgk_195_165",
+   "fr": [
+    195,
+    165
+   ]
+  },
+  {
+   "name": "Свічка 0·177",
+   "sheet": "dg_candles",
+   "w": 16,
+   "h": 15,
+   "cat": "dungeon",
+   "mask": true,
+   "gen": true,
+   "key": "dgk_0_177",
+   "fr": [
+    0,
+    177
+   ]
+  },
+  {
+   "name": "Свічка 192·177",
+   "sheet": "dg_candles",
+   "w": 16,
+   "h": 15,
+   "cat": "dungeon",
+   "mask": true,
+   "gen": true,
+   "key": "dgk_192_177",
+   "fr": [
+    192,
+    177
+   ]
+  },
+  {
+   "name": "Свічка 6·196",
+   "sheet": "dg_candles",
+   "w": 4,
+   "h": 10,
+   "cat": "dungeon",
+   "mask": true,
+   "gen": true,
+   "key": "dgk_6_196",
+   "fr": [
+    6,
+    196
+   ]
+  },
+  {
+   "name": "Свічка 198·196",
+   "sheet": "dg_candles",
+   "w": 4,
+   "h": 10,
+   "cat": "dungeon",
+   "mask": true,
+   "gen": true,
+   "key": "dgk_198_196",
+   "fr": [
+    198,
+    196
+   ]
+  },
+  {
+   "name": "Свічка 1·212",
+   "sheet": "dg_candles",
+   "w": 15,
+   "h": 24,
+   "cat": "dungeon",
+   "mask": true,
+   "gen": true,
+   "key": "dgk_1_212",
+   "fr": [
+    1,
+    212
+   ]
+  },
+  {
+   "name": "Свічка 193·212",
+   "sheet": "dg_candles",
+   "w": 15,
+   "h": 24,
+   "cat": "dungeon",
+   "mask": true,
+   "gen": true,
+   "key": "dgk_193_212",
+   "fr": [
+    193,
+    212
+   ]
+  },
+  {
+   "name": "Свічка 4·241",
+   "sheet": "dg_candles",
+   "w": 9,
+   "h": 30,
+   "cat": "dungeon",
+   "mask": true,
+   "gen": true,
+   "key": "dgk_4_241",
+   "fr": [
+    4,
+    241
+   ]
+  },
+  {
+   "name": "Свічка 196·241",
+   "sheet": "dg_candles",
+   "w": 9,
+   "h": 30,
+   "cat": "dungeon",
+   "mask": true,
+   "gen": true,
+   "key": "dgk_196_241",
+   "fr": [
+    196,
+    241
+   ]
+  },
+  {
+   "name": "Свічка 0·273",
+   "sheet": "dg_candles",
+   "w": 16,
+   "h": 14,
+   "cat": "dungeon",
+   "mask": true,
+   "gen": true,
+   "key": "dgk_0_273",
+   "fr": [
+    0,
+    273
+   ]
+  },
+  {
+   "name": "Свічка 192·273",
+   "sheet": "dg_candles",
+   "w": 16,
+   "h": 14,
+   "cat": "dungeon",
+   "mask": true,
+   "gen": true,
+   "key": "dgk_192_273",
+   "fr": [
+    192,
+    273
+   ]
+  },
+  {
+   "name": "Свічка 3·300",
+   "sheet": "dg_candles",
+   "w": 4,
+   "h": 9,
+   "cat": "dungeon",
+   "mask": true,
+   "gen": true,
+   "key": "dgk_3_300",
+   "fr": [
+    3,
+    300
+   ]
+  },
+  {
+   "name": "Свічка 195·300",
+   "sheet": "dg_candles",
+   "w": 4,
+   "h": 9,
+   "cat": "dungeon",
+   "mask": true,
+   "gen": true,
+   "key": "dgk_195_300",
+   "fr": [
+    195,
+    300
+   ]
+  },
+  {
+   "name": "Свічка 9·321",
+   "sheet": "dg_candles",
+   "w": 4,
+   "h": 9,
+   "cat": "dungeon",
+   "mask": true,
+   "gen": true,
+   "key": "dgk_9_321",
+   "fr": [
+    9,
+    321
+   ]
+  },
+  {
+   "name": "Свічка 201·321",
+   "sheet": "dg_candles",
+   "w": 4,
+   "h": 9,
+   "cat": "dungeon",
+   "mask": true,
+   "gen": true,
+   "key": "dgk_201_321",
+   "fr": [
+    201,
+    321
+   ]
+  },
+  {
+   "name": "Труба 128·0",
+   "sheet": "dg_pipes",
+   "w": 16,
+   "h": 64,
+   "cat": "dungeon",
+   "mask": true,
+   "gen": true,
+   "key": "dgp_128_0",
+   "fr": [
+    128,
+    0
+   ]
+  },
+  {
+   "name": "Труба 112·0",
+   "sheet": "dg_pipes",
+   "w": 16,
+   "h": 64,
+   "cat": "dungeon",
+   "mask": true,
+   "gen": true,
+   "key": "dgp_112_0",
+   "fr": [
+    112,
+    0
+   ]
+  },
+  {
+   "name": "Труба 96·0",
+   "sheet": "dg_pipes",
+   "w": 16,
+   "h": 64,
+   "cat": "dungeon",
+   "mask": true,
+   "gen": true,
+   "key": "dgp_96_0",
+   "fr": [
+    96,
+    0
+   ]
+  },
+  {
+   "name": "Труба 80·0",
+   "sheet": "dg_pipes",
+   "w": 16,
+   "h": 64,
+   "cat": "dungeon",
+   "mask": true,
+   "gen": true,
+   "key": "dgp_80_0",
+   "fr": [
+    80,
+    0
+   ]
+  },
+  {
+   "name": "Труба 64·0",
+   "sheet": "dg_pipes",
+   "w": 16,
+   "h": 64,
+   "cat": "dungeon",
+   "mask": true,
+   "gen": true,
+   "key": "dgp_64_0",
+   "fr": [
+    64,
+    0
+   ]
+  },
+  {
+   "name": "Труба 48·0",
+   "sheet": "dg_pipes",
+   "w": 16,
+   "h": 64,
+   "cat": "dungeon",
+   "mask": true,
+   "gen": true,
+   "key": "dgp_48_0",
+   "fr": [
+    48,
+    0
+   ]
+  },
+  {
+   "name": "Труба 32·0",
+   "sheet": "dg_pipes",
+   "w": 16,
+   "h": 64,
+   "cat": "dungeon",
+   "mask": true,
+   "gen": true,
+   "key": "dgp_32_0",
+   "fr": [
+    32,
+    0
+   ]
+  },
+  {
+   "name": "Труба 16·0",
+   "sheet": "dg_pipes",
+   "w": 16,
+   "h": 64,
+   "cat": "dungeon",
+   "mask": true,
+   "gen": true,
+   "key": "dgp_16_0",
+   "fr": [
+    16,
+    0
+   ]
+  },
+  {
+   "name": "Труба 0·0",
+   "sheet": "dg_pipes",
+   "w": 16,
+   "h": 64,
+   "cat": "dungeon",
+   "mask": true,
+   "gen": true,
+   "key": "dgp_0_0",
    "fr": [
     0,
     0
-   ],
-   "w": 91,
-   "h": 139,
-   "solid": [
-    30,
+   ]
+  },
+  {
+   "name": "Двері 80·7",
+   "sheet": "dg_doors",
+   "w": 16,
+   "h": 89,
+   "cat": "dungeon",
+   "mask": true,
+   "gen": true,
+   "key": "dgo_80_7",
+   "fr": [
+    80,
+    7
+   ]
+  },
+  {
+   "name": "Двері 0·7",
+   "sheet": "dg_doors",
+   "w": 80,
+   "h": 89,
+   "cat": "dungeon",
+   "mask": true,
+   "gen": true,
+   "key": "dgo_0_7",
+   "fr": [
+    0,
+    7
+   ]
+  },
+  {
+   "name": "Двері 80·103",
+   "sheet": "dg_doors",
+   "w": 16,
+   "h": 41,
+   "cat": "dungeon",
+   "mask": true,
+   "gen": true,
+   "key": "dgo_80_103",
+   "fr": [
+    80,
+    103
+   ]
+  },
+  {
+   "name": "Двері 0·103",
+   "sheet": "dg_doors",
+   "w": 80,
+   "h": 41,
+   "cat": "dungeon",
+   "mask": true,
+   "gen": true,
+   "key": "dgo_0_103",
+   "fr": [
+    0,
+    103
+   ]
+  },
+  {
+   "name": "Камінь 2·0",
+   "sheet": "volc_rocks",
+   "w": 13,
+   "h": 16,
+   "cat": "volc",
+   "mask": true,
+   "gen": true,
+   "key": "vr_2_0",
+   "fr": [
+    2,
+    0
+   ]
+  },
+  {
+   "name": "Камінь 20·0",
+   "sheet": "volc_rocks",
+   "w": 8,
+   "h": 16,
+   "cat": "volc",
+   "mask": true,
+   "gen": true,
+   "key": "vr_20_0",
+   "fr": [
+    20,
+    0
+   ]
+  },
+  {
+   "name": "Камінь 65·0",
+   "sheet": "volc_rocks",
+   "w": 14,
+   "h": 16,
+   "cat": "volc",
+   "mask": true,
+   "gen": true,
+   "key": "vr_65_0",
+   "fr": [
+    65,
+    0
+   ]
+  },
+  {
+   "name": "Камінь 83·0",
+   "sheet": "volc_rocks",
+   "w": 9,
+   "h": 16,
+   "cat": "volc",
+   "mask": true,
+   "gen": true,
+   "key": "vr_83_0",
+   "fr": [
+    83,
+    0
+   ]
+  },
+  {
+   "name": "Камінь 36·3",
+   "sheet": "volc_rocks",
+   "w": 10,
+   "h": 12,
+   "cat": "volc",
+   "mask": true,
+   "gen": true,
+   "key": "vr_36_3",
+   "fr": [
+    36,
+    3
+   ]
+  },
+  {
+   "name": "Камінь 51·3",
+   "sheet": "volc_rocks",
+   "w": 11,
+   "h": 11,
+   "cat": "volc",
+   "mask": true,
+   "gen": true,
+   "key": "vr_51_3",
+   "fr": [
+    51,
+    3
+   ]
+  },
+  {
+   "name": "Камінь 99·3",
+   "sheet": "volc_rocks",
+   "w": 12,
+   "h": 12,
+   "cat": "volc",
+   "mask": true,
+   "gen": true,
+   "key": "vr_99_3",
+   "fr": [
+    99,
+    3
+   ]
+  },
+  {
+   "name": "Камінь 114·3",
+   "sheet": "volc_rocks",
+   "w": 12,
+   "h": 12,
+   "cat": "volc",
+   "mask": true,
+   "gen": true,
+   "key": "vr_114_3",
+   "fr": [
+    114,
+    3
+   ]
+  },
+  {
+   "name": "Камінь 80·32",
+   "sheet": "volc_rocks",
+   "w": 16,
+   "h": 16,
+   "cat": "volc",
+   "mask": true,
+   "gen": true,
+   "key": "vr_80_32",
+   "fr": [
+    80,
+    32
+   ]
+  },
+  {
+   "name": "Камінь 64·32",
+   "sheet": "volc_rocks",
+   "w": 16,
+   "h": 16,
+   "cat": "volc",
+   "mask": true,
+   "gen": true,
+   "key": "vr_64_32",
+   "fr": [
+    64,
+    32
+   ]
+  },
+  {
+   "name": "Камінь 48·28",
+   "sheet": "volc_rocks",
+   "w": 16,
+   "h": 20,
+   "cat": "volc",
+   "mask": true,
+   "gen": true,
+   "key": "vr_48_28",
+   "fr": [
+    48,
+    28
+   ]
+  },
+  {
+   "name": "Камінь 32·28",
+   "sheet": "volc_rocks",
+   "w": 16,
+   "h": 20,
+   "cat": "volc",
+   "mask": true,
+   "gen": true,
+   "key": "vr_32_28",
+   "fr": [
+    32,
+    28
+   ]
+  },
+  {
+   "name": "Камінь 16·23",
+   "sheet": "volc_rocks",
+   "w": 16,
+   "h": 25,
+   "cat": "volc",
+   "mask": true,
+   "gen": true,
+   "key": "vr_16_23",
+   "fr": [
+    16,
+    23
+   ]
+  },
+  {
+   "name": "Камінь 0·23",
+   "sheet": "volc_rocks",
+   "w": 16,
+   "h": 25,
+   "cat": "volc",
+   "mask": true,
+   "gen": true,
+   "key": "vr_0_23",
+   "fr": [
+    0,
+    23
+   ]
+  },
+  {
+   "name": "Камінь 98·33",
+   "sheet": "volc_rocks",
+   "w": 13,
+   "h": 14,
+   "cat": "volc",
+   "mask": true,
+   "gen": true,
+   "key": "vr_98_33",
+   "fr": [
+    98,
+    33
+   ]
+  },
+  {
+   "name": "Камінь 114·33",
+   "sheet": "volc_rocks",
+   "w": 13,
+   "h": 14,
+   "cat": "volc",
+   "mask": true,
+   "gen": true,
+   "key": "vr_114_33",
+   "fr": [
+    114,
+    33
+   ]
+  },
+  {
+   "name": "Камінь 80·64",
+   "sheet": "volc_rocks",
+   "w": 16,
+   "h": 16,
+   "cat": "volc",
+   "mask": true,
+   "gen": true,
+   "key": "vr_80_64",
+   "fr": [
+    80,
+    64
+   ]
+  },
+  {
+   "name": "Камінь 64·64",
+   "sheet": "volc_rocks",
+   "w": 16,
+   "h": 16,
+   "cat": "volc",
+   "mask": true,
+   "gen": true,
+   "key": "vr_64_64",
+   "fr": [
+    64,
+    64
+   ]
+  },
+  {
+   "name": "Камінь 48·60",
+   "sheet": "volc_rocks",
+   "w": 16,
+   "h": 20,
+   "cat": "volc",
+   "mask": true,
+   "gen": true,
+   "key": "vr_48_60",
+   "fr": [
+    48,
+    60
+   ]
+  },
+  {
+   "name": "Камінь 32·60",
+   "sheet": "volc_rocks",
+   "w": 16,
+   "h": 20,
+   "cat": "volc",
+   "mask": true,
+   "gen": true,
+   "key": "vr_32_60",
+   "fr": [
+    32,
+    60
+   ]
+  },
+  {
+   "name": "Камінь 16·55",
+   "sheet": "volc_rocks",
+   "w": 16,
+   "h": 25,
+   "cat": "volc",
+   "mask": true,
+   "gen": true,
+   "key": "vr_16_55",
+   "fr": [
+    16,
+    55
+   ]
+  },
+  {
+   "name": "Камінь 0·55",
+   "sheet": "volc_rocks",
+   "w": 16,
+   "h": 25,
+   "cat": "volc",
+   "mask": true,
+   "gen": true,
+   "key": "vr_0_55",
+   "fr": [
+    0,
+    55
+   ]
+  },
+  {
+   "name": "Камінь 98·65",
+   "sheet": "volc_rocks",
+   "w": 13,
+   "h": 14,
+   "cat": "volc",
+   "mask": true,
+   "gen": true,
+   "key": "vr_98_65",
+   "fr": [
+    98,
+    65
+   ]
+  },
+  {
+   "name": "Камінь 114·65",
+   "sheet": "volc_rocks",
+   "w": 13,
+   "h": 14,
+   "cat": "volc",
+   "mask": true,
+   "gen": true,
+   "key": "vr_114_65",
+   "fr": [
+    114,
+    65
+   ]
+  },
+  {
+   "name": "Камінь 17·80",
+   "sheet": "volc_rocks",
+   "w": 31,
+   "h": 32,
+   "cat": "volc",
+   "mask": true,
+   "gen": true,
+   "key": "vr_17_80",
+   "fr": [
+    17,
+    80
+   ]
+  },
+  {
+   "name": "Камінь 80·80",
+   "sheet": "volc_rocks",
+   "w": 32,
+   "h": 32,
+   "cat": "volc",
+   "mask": true,
+   "gen": true,
+   "key": "vr_80_80",
+   "fr": [
+    80,
+    80
+   ]
+  },
+  {
+   "name": "Камінь 64·92",
+   "sheet": "volc_rocks",
+   "w": 16,
+   "h": 19,
+   "cat": "volc",
+   "mask": true,
+   "gen": true,
+   "key": "vr_64_92",
+   "fr": [
+    64,
+    92
+   ]
+  },
+  {
+   "name": "Камінь 53·81",
+   "sheet": "volc_rocks",
+   "w": 7,
+   "h": 14,
+   "cat": "volc",
+   "mask": true,
+   "gen": true,
+   "key": "vr_53_81",
+   "fr": [
+    53,
+    81
+   ]
+  },
+  {
+   "name": "Камінь 116·81",
+   "sheet": "volc_rocks",
+   "w": 8,
+   "h": 14,
+   "cat": "volc",
+   "mask": true,
+   "gen": true,
+   "key": "vr_116_81",
+   "fr": [
+    116,
+    81
+   ]
+  },
+  {
+   "name": "Камінь 1·92",
+   "sheet": "volc_rocks",
+   "w": 15,
+   "h": 19,
+   "cat": "volc",
+   "mask": true,
+   "gen": true,
+   "key": "vr_1_92",
+   "fr": [
+    1,
+    92
+   ]
+  },
+  {
+   "name": "Камінь 51·96",
+   "sheet": "volc_rocks",
+   "w": 12,
+   "h": 16,
+   "cat": "volc",
+   "mask": true,
+   "gen": true,
+   "key": "vr_51_96",
+   "fr": [
+    51,
+    96
+   ]
+  },
+  {
+   "name": "Камінь 113·96",
+   "sheet": "volc_rocks",
+   "w": 14,
+   "h": 16,
+   "cat": "volc",
+   "mask": true,
+   "gen": true,
+   "key": "vr_113_96",
+   "fr": [
+    113,
+    96
+   ]
+  },
+  {
+   "name": "Камінь 67·116",
+   "sheet": "volc_rocks",
+   "w": 27,
+   "h": 27,
+   "cat": "volc",
+   "mask": true,
+   "gen": true,
+   "key": "vr_67_116",
+   "fr": [
+    67,
+    116
+   ]
+  },
+  {
+   "name": "Камінь 99·116",
+   "sheet": "volc_rocks",
+   "w": 27,
+   "h": 27,
+   "cat": "volc",
+   "mask": true,
+   "gen": true,
+   "key": "vr_99_116",
+   "fr": [
+    99,
+    116
+   ]
+  },
+  {
+   "name": "Камінь 6·120",
+   "sheet": "volc_rocks",
+   "w": 21,
+   "h": 18,
+   "cat": "volc",
+   "mask": true,
+   "gen": true,
+   "key": "vr_6_120",
+   "fr": [
+    6,
     120
-   ],
-   "key": "v_castle"
+   ]
+  },
+  {
+   "name": "Камінь 38·120",
+   "sheet": "volc_rocks",
+   "w": 21,
+   "h": 18,
+   "cat": "volc",
+   "mask": true,
+   "gen": true,
+   "key": "vr_38_120",
+   "fr": [
+    38,
+    120
+   ]
+  },
+  {
+   "name": "Рослина 41·32",
+   "sheet": "volc_plants",
+   "w": 30,
+   "h": 16,
+   "cat": "volc",
+   "mask": true,
+   "gen": true,
+   "key": "vp_41_32",
+   "fr": [
+    41,
+    32
+   ]
+  },
+  {
+   "name": "Рослина 43·1",
+   "sheet": "volc_plants",
+   "w": 34,
+   "h": 31,
+   "cat": "volc",
+   "mask": true,
+   "gen": true,
+   "key": "vp_43_1",
+   "fr": [
+    43,
+    1
+   ]
+  },
+  {
+   "name": "Рослина 5·32",
+   "sheet": "volc_plants",
+   "w": 22,
+   "h": 14,
+   "cat": "volc",
+   "mask": true,
+   "gen": true,
+   "key": "vp_5_32",
+   "fr": [
+    5,
+    32
+   ]
+  },
+  {
+   "name": "Рослина 3·9",
+   "sheet": "volc_plants",
+   "w": 24,
+   "h": 23,
+   "cat": "volc",
+   "mask": true,
+   "gen": true,
+   "key": "vp_3_9",
+   "fr": [
+    3,
+    9
+   ]
+  },
+  {
+   "name": "Рослина 33·80",
+   "sheet": "volc_plants",
+   "w": 15,
+   "h": 16,
+   "cat": "volc",
+   "mask": true,
+   "gen": true,
+   "key": "vp_33_80",
+   "fr": [
+    33,
+    80
+   ]
+  },
+  {
+   "name": "Рослина 33·64",
+   "sheet": "volc_plants",
+   "w": 15,
+   "h": 16,
+   "cat": "volc",
+   "mask": true,
+   "gen": true,
+   "key": "vp_33_64",
+   "fr": [
+    33,
+    64
+   ]
+  },
+  {
+   "name": "Рослина 33·48",
+   "sheet": "volc_plants",
+   "w": 15,
+   "h": 16,
+   "cat": "volc",
+   "mask": true,
+   "gen": true,
+   "key": "vp_33_48",
+   "fr": [
+    33,
+    48
+   ]
+  },
+  {
+   "name": "Рослина 1·50",
+   "sheet": "volc_plants",
+   "w": 15,
+   "h": 14,
+   "cat": "volc",
+   "mask": true,
+   "gen": true,
+   "key": "vp_1_50",
+   "fr": [
+    1,
+    50
+   ]
+  },
+  {
+   "name": "Рослина 65·50",
+   "sheet": "volc_plants",
+   "w": 12,
+   "h": 11,
+   "cat": "volc",
+   "mask": true,
+   "gen": true,
+   "key": "vp_65_50",
+   "fr": [
+    65,
+    50
+   ]
+  },
+  {
+   "name": "Рослина 50·51",
+   "sheet": "volc_plants",
+   "w": 11,
+   "h": 10,
+   "cat": "volc",
+   "mask": true,
+   "gen": true,
+   "key": "vp_50_51",
+   "fr": [
+    50,
+    51
+   ]
+  },
+  {
+   "name": "Рослина 17·52",
+   "sheet": "volc_plants",
+   "w": 15,
+   "h": 12,
+   "cat": "volc",
+   "mask": true,
+   "gen": true,
+   "key": "vp_17_52",
+   "fr": [
+    17,
+    52
+   ]
+  },
+  {
+   "name": "Рослина 1·66",
+   "sheet": "volc_plants",
+   "w": 15,
+   "h": 14,
+   "cat": "volc",
+   "mask": true,
+   "gen": true,
+   "key": "vp_1_66",
+   "fr": [
+    1,
+    66
+   ]
+  },
+  {
+   "name": "Рослина 17·68",
+   "sheet": "volc_plants",
+   "w": 15,
+   "h": 12,
+   "cat": "volc",
+   "mask": true,
+   "gen": true,
+   "key": "vp_17_68",
+   "fr": [
+    17,
+    68
+   ]
+  },
+  {
+   "name": "Рослина 1·82",
+   "sheet": "volc_plants",
+   "w": 15,
+   "h": 14,
+   "cat": "volc",
+   "mask": true,
+   "gen": true,
+   "key": "vp_1_82",
+   "fr": [
+    1,
+    82
+   ]
+  },
+  {
+   "name": "Рослина 17·84",
+   "sheet": "volc_plants",
+   "w": 15,
+   "h": 12,
+   "cat": "volc",
+   "mask": true,
+   "gen": true,
+   "key": "vp_17_84",
+   "fr": [
+    17,
+    84
+   ]
+  },
+  {
+   "name": "Рослина 3·99",
+   "sheet": "volc_plants",
+   "w": 9,
+   "h": 11,
+   "cat": "volc",
+   "mask": true,
+   "gen": true,
+   "key": "vp_3_99",
+   "fr": [
+    3,
+    99
+   ]
+  },
+  {
+   "name": "Рослина 36·99",
+   "sheet": "volc_plants",
+   "w": 7,
+   "h": 11,
+   "cat": "volc",
+   "mask": true,
+   "gen": true,
+   "key": "vp_36_99",
+   "fr": [
+    36,
+    99
+   ]
+  },
+  {
+   "name": "Рослина 19·100",
+   "sheet": "volc_plants",
+   "w": 9,
+   "h": 10,
+   "cat": "volc",
+   "mask": true,
+   "gen": true,
+   "key": "vp_19_100",
+   "fr": [
+    19,
+    100
+   ]
+  },
+  {
+   "name": "Рослина 52·101",
+   "sheet": "volc_plants",
+   "w": 7,
+   "h": 9,
+   "cat": "volc",
+   "mask": true,
+   "gen": true,
+   "key": "vp_52_101",
+   "fr": [
+    52,
+    101
+   ]
+  },
+  {
+   "name": "Рослина 68·103",
+   "sheet": "volc_plants",
+   "w": 7,
+   "h": 7,
+   "cat": "volc",
+   "mask": true,
+   "gen": true,
+   "key": "vp_68_103",
+   "fr": [
+    68,
+    103
+   ]
+  },
+  {
+   "name": "Рослина 84·103",
+   "sheet": "volc_plants",
+   "w": 7,
+   "h": 7,
+   "cat": "volc",
+   "mask": true,
+   "gen": true,
+   "key": "vp_84_103",
+   "fr": [
+    84,
+    103
+   ]
+  },
+  {
+   "name": "Паркан вулкана 22·1",
+   "sheet": "volc_fence",
+   "w": 37,
+   "h": 15,
+   "cat": "fence",
+   "mask": true,
+   "gen": true,
+   "key": "vf_22_1",
+   "fr": [
+    22,
+    1
+   ]
+  },
+  {
+   "name": "Паркан вулкана 69·1",
+   "sheet": "volc_fence",
+   "w": 7,
+   "h": 47,
+   "cat": "fence",
+   "mask": true,
+   "gen": true,
+   "key": "vf_69_1",
+   "fr": [
+    69,
+    1
+   ]
+  },
+  {
+   "name": "Паркан вулкана 85·1",
+   "sheet": "volc_fence",
+   "w": 39,
+   "h": 15,
+   "cat": "fence",
+   "mask": true,
+   "gen": true,
+   "key": "vf_85_1",
+   "fr": [
+    85,
+    1
+   ]
+  },
+  {
+   "name": "Паркан вулкана 5·2",
+   "sheet": "volc_fence",
+   "w": 9,
+   "h": 46,
+   "cat": "fence",
+   "mask": true,
+   "gen": true,
+   "key": "vf_5_2",
+   "fr": [
+    5,
+    2
+   ]
+  },
+  {
+   "name": "Паркан вулкана 21·17",
+   "sheet": "volc_fence",
+   "w": 41,
+   "h": 47,
+   "cat": "fence",
+   "mask": true,
+   "gen": true,
+   "key": "vf_21_17",
+   "fr": [
+    21,
+    17
+   ]
+  },
+  {
+   "name": "Паркан вулкана 85·17",
+   "sheet": "volc_fence",
+   "w": 39,
+   "h": 47,
+   "cat": "fence",
+   "mask": true,
+   "gen": true,
+   "key": "vf_85_17",
+   "fr": [
+    85,
+    17
+   ]
+  },
+  {
+   "name": "Паркан вулкана 1·49",
+   "sheet": "volc_fence",
+   "w": 15,
+   "h": 14,
+   "cat": "fence",
+   "mask": true,
+   "gen": true,
+   "key": "vf_1_49",
+   "fr": [
+    1,
+    49
+   ]
+  },
+  {
+   "name": "Паркан вулкана 69·49",
+   "sheet": "volc_fence",
+   "w": 7,
+   "h": 15,
+   "cat": "fence",
+   "mask": true,
+   "gen": true,
+   "key": "vf_69_49",
+   "fr": [
+    69,
+    49
+   ]
+  },
+  {
+   "name": "Паркан вулкана 22·65",
+   "sheet": "volc_fence",
+   "w": 37,
+   "h": 15,
+   "cat": "fence",
+   "mask": true,
+   "gen": true,
+   "key": "vf_22_65",
+   "fr": [
+    22,
+    65
+   ]
+  },
+  {
+   "name": "Паркан вулкана 69·65",
+   "sheet": "volc_fence",
+   "w": 7,
+   "h": 47,
+   "cat": "fence",
+   "mask": true,
+   "gen": true,
+   "key": "vf_69_65",
+   "fr": [
+    69,
+    65
+   ]
+  },
+  {
+   "name": "Паркан вулкана 85·65",
+   "sheet": "volc_fence",
+   "w": 39,
+   "h": 15,
+   "cat": "fence",
+   "mask": true,
+   "gen": true,
+   "key": "vf_85_65",
+   "fr": [
+    85,
+    65
+   ]
+  },
+  {
+   "name": "Паркан вулкана 5·66",
+   "sheet": "volc_fence",
+   "w": 9,
+   "h": 46,
+   "cat": "fence",
+   "mask": true,
+   "gen": true,
+   "key": "vf_5_66",
+   "fr": [
+    5,
+    66
+   ]
+  },
+  {
+   "name": "Паркан вулкана 21·81",
+   "sheet": "volc_fence",
+   "w": 41,
+   "h": 47,
+   "cat": "fence",
+   "mask": true,
+   "gen": true,
+   "key": "vf_21_81",
+   "fr": [
+    21,
+    81
+   ]
+  },
+  {
+   "name": "Паркан вулкана 85·81",
+   "sheet": "volc_fence",
+   "w": 39,
+   "h": 47,
+   "cat": "fence",
+   "mask": true,
+   "gen": true,
+   "key": "vf_85_81",
+   "fr": [
+    85,
+    81
+   ]
+  },
+  {
+   "name": "Паркан вулкана 1·113",
+   "sheet": "volc_fence",
+   "w": 15,
+   "h": 14,
+   "cat": "fence",
+   "mask": true,
+   "gen": true,
+   "key": "vf_1_113",
+   "fr": [
+    1,
+    113
+   ]
+  },
+  {
+   "name": "Паркан вулкана 69·113",
+   "sheet": "volc_fence",
+   "w": 7,
+   "h": 15,
+   "cat": "fence",
+   "mask": true,
+   "gen": true,
+   "key": "vf_69_113",
+   "fr": [
+    69,
+    113
+   ]
+  },
+  {
+   "name": "Мокап 209·304",
+   "sheet": "vbuild",
+   "w": 158,
+   "h": 160,
+   "cat": "village",
+   "mask": true,
+   "gen": true,
+   "key": "vm_vbuild_209_304",
+   "fr": [
+    209,
+    304
+   ]
+  },
+  {
+   "name": "Мокап 145·32",
+   "sheet": "vbuild",
+   "w": 94,
+   "h": 128,
+   "cat": "village",
+   "mask": true,
+   "gen": true,
+   "key": "vm_vbuild_145_32",
+   "fr": [
+    145,
+    32
+   ]
+  },
+  {
+   "name": "Мокап 257·81",
+   "sheet": "vobj",
+   "w": 62,
+   "h": 63,
+   "cat": "decor",
+   "mask": true,
+   "gen": true,
+   "key": "vm_vobj_257_81",
+   "fr": [
+    257,
+    81
+   ]
+  },
+  {
+   "name": "Мокап 96·195",
+   "sheet": "vobj",
+   "w": 16,
+   "h": 44,
+   "cat": "decor",
+   "mask": true,
+   "gen": true,
+   "key": "vm_vobj_96_195",
+   "fr": [
+    96,
+    195
+   ]
+  },
+  {
+   "name": "Мокап 266·144",
+   "sheet": "vobj",
+   "w": 40,
+   "h": 16,
+   "cat": "decor",
+   "mask": true,
+   "gen": true,
+   "key": "vm_vobj_266_144",
+   "fr": [
+    266,
+    144
+   ]
+  },
+  {
+   "name": "Мокап 193·96",
+   "sheet": "vobj",
+   "w": 15,
+   "h": 32,
+   "cat": "decor",
+   "mask": true,
+   "gen": true,
+   "key": "vm_vobj_193_96",
+   "fr": [
+    193,
+    96
+   ]
+  },
+  {
+   "name": "Мокап 144·96",
+   "sheet": "vobj",
+   "w": 15,
+   "h": 32,
+   "cat": "decor",
+   "mask": true,
+   "gen": true,
+   "key": "vm_vobj_144_96",
+   "fr": [
+    144,
+    96
+   ]
+  },
+  {
+   "name": "Вікно ґратчасте",
+   "sheet": "dg_fw",
+   "w": 16,
+   "h": 32,
+   "cat": "door",
+   "mask": true,
+   "gen": true,
+   "key": "dgd_176_0",
+   "fr": [
+    176,
+    0
+   ]
+  },
+  {
+   "name": "Ґрати",
+   "sheet": "dg_fw",
+   "w": 32,
+   "h": 32,
+   "cat": "door",
+   "mask": true,
+   "gen": true,
+   "key": "dgd_192_0",
+   "fr": [
+    192,
+    0
+   ]
+  },
+  {
+   "name": "Вікно квадратне",
+   "sheet": "dg_fw",
+   "w": 24,
+   "h": 20,
+   "cat": "door",
+   "mask": true,
+   "gen": true,
+   "key": "dgd_228_7",
+   "fr": [
+    228,
+    7
+   ]
+  },
+  {
+   "name": "Вікно арочне",
+   "sheet": "dg_fw",
+   "w": 24,
+   "h": 28,
+   "cat": "door",
+   "mask": true,
+   "gen": true,
+   "key": "dgd_260_4",
+   "fr": [
+    260,
+    4
+   ]
+  },
+  {
+   "name": "Вікно квадратне темне",
+   "sheet": "dg_fw",
+   "w": 24,
+   "h": 20,
+   "cat": "door",
+   "mask": true,
+   "gen": true,
+   "key": "dgd_292_7",
+   "fr": [
+    292,
+    7
+   ]
+  },
+  {
+   "name": "Вікно арочне темне",
+   "sheet": "dg_fw",
+   "w": 24,
+   "h": 28,
+   "cat": "door",
+   "mask": true,
+   "gen": true,
+   "key": "dgd_324_4",
+   "fr": [
+    324,
+    4
+   ]
+  },
+  {
+   "name": "Арка готична",
+   "sheet": "dg_fw",
+   "w": 16,
+   "h": 32,
+   "cat": "door",
+   "mask": true,
+   "gen": true,
+   "key": "dgd_368_48",
+   "fr": [
+    368,
+    48
+   ]
+  },
+  {
+   "name": "Арка велика",
+   "sheet": "dg_fw",
+   "w": 32,
+   "h": 48,
+   "cat": "door",
+   "mask": true,
+   "gen": true,
+   "key": "dgd_352_0",
+   "fr": [
+    352,
+    0
+   ]
+  },
+  {
+   "name": "Арка велика 2",
+   "sheet": "dg_fw",
+   "w": 32,
+   "h": 48,
+   "cat": "door",
+   "mask": true,
+   "gen": true,
+   "key": "dgd_384_0",
+   "fr": [
+    384,
+    0
+   ]
+  },
+  {
+   "name": "Прохід",
+   "sheet": "dg_fw",
+   "w": 48,
+   "h": 48,
+   "cat": "door",
+   "mask": true,
+   "gen": true,
+   "key": "dgd_192_176",
+   "fr": [
+    192,
+    176
+   ]
+  },
+  {
+   "name": "Двері дерев’яні",
+   "sheet": "dg_fw",
+   "w": 32,
+   "h": 48,
+   "cat": "door",
+   "mask": true,
+   "gen": true,
+   "key": "dgd_240_176",
+   "fr": [
+    240,
+    176
+   ]
+  },
+  {
+   "name": "Двері ґратчасті",
+   "sheet": "dg_fw",
+   "w": 32,
+   "h": 48,
+   "cat": "door",
+   "mask": true,
+   "gen": true,
+   "key": "dgd_272_176",
+   "fr": [
+    272,
+    176
+   ]
+  },
+  {
+   "name": "Двері круглі",
+   "sheet": "dg_fw",
+   "w": 32,
+   "h": 48,
+   "cat": "door",
+   "mask": true,
+   "gen": true,
+   "key": "dgd_304_176",
+   "fr": [
+    304,
+    176
+   ]
+  },
+  {
+   "name": "Драбина",
+   "sheet": "dg_fw",
+   "w": 22,
+   "h": 56,
+   "cat": "door",
+   "mask": true,
+   "gen": true,
+   "key": "dgd_410_80",
+   "fr": [
+    410,
+    80
+   ]
+  },
+  {
+   "name": "Перила",
+   "sheet": "dg_fw",
+   "w": 32,
+   "h": 48,
+   "cat": "door",
+   "mask": true,
+   "gen": true,
+   "key": "dgd_384_64",
+   "fr": [
+    384,
+    64
+   ]
+  },
+  {
+   "name": "Перила 2",
+   "sheet": "dg_fw",
+   "w": 32,
+   "h": 48,
+   "cat": "door",
+   "mask": true,
+   "gen": true,
+   "key": "dgd_480_64",
+   "fr": [
+    480,
+    64
+   ]
+  },
+  {
+   "name": "Зомбі",
+   "mob": "foe_zombie",
+   "w": 16,
+   "h": 16,
+   "cat": "mob",
+   "noHit": true,
+   "key": "mob_foe_zombie",
+   "sheet": "foe_zombie"
+  },
+  {
+   "name": "Зомбі-бомба",
+   "mob": "foe_burster",
+   "w": 16,
+   "h": 16,
+   "cat": "mob",
+   "noHit": true,
+   "key": "mob_foe_burster",
+   "sheet": "foe_burster"
+  },
+  {
+   "name": "Мумія",
+   "mob": "foe_mummy",
+   "w": 16,
+   "h": 16,
+   "cat": "mob",
+   "noHit": true,
+   "key": "mob_foe_mummy",
+   "sheet": "foe_mummy"
+  },
+  {
+   "name": "Скелет",
+   "mob": "foe_skelly",
+   "w": 16,
+   "h": 16,
+   "cat": "mob",
+   "noHit": true,
+   "key": "mob_foe_skelly",
+   "sheet": "foe_skelly"
+  },
+  {
+   "name": "Скелет-лучник",
+   "mob": "foe_skelly_archer",
+   "w": 16,
+   "h": 16,
+   "cat": "mob",
+   "noHit": true,
+   "key": "mob_foe_skelly_archer",
+   "sheet": "foe_skelly_archer"
+  },
+  {
+   "name": "Скелет-воїн",
+   "mob": "foe_skelly_warrior",
+   "w": 16,
+   "h": 16,
+   "cat": "mob",
+   "noHit": true,
+   "key": "mob_foe_skelly_warrior",
+   "sheet": "foe_skelly_warrior"
+  },
+  {
+   "name": "Примара",
+   "mob": "foe_wraith",
+   "w": 16,
+   "h": 16,
+   "cat": "mob",
+   "noHit": true,
+   "key": "mob_foe_wraith",
+   "sheet": "foe_wraith"
+  },
+  {
+   "name": "Орк",
+   "mob": "foe_orc",
+   "w": 16,
+   "h": 16,
+   "cat": "mob",
+   "noHit": true,
+   "key": "mob_foe_orc",
+   "sheet": "foe_orc"
+  },
+  {
+   "name": "Орк-солдат",
+   "mob": "foe_soldier",
+   "w": 16,
+   "h": 16,
+   "cat": "mob",
+   "noHit": true,
+   "key": "mob_foe_soldier",
+   "sheet": "foe_soldier"
+  },
+  {
+   "name": "Вождь",
+   "mob": "foe_chief",
+   "w": 16,
+   "h": 16,
+   "cat": "mob",
+   "noHit": true,
+   "key": "mob_foe_chief",
+   "sheet": "foe_chief"
+  },
+  {
+   "name": "Орк-лучник",
+   "mob": "foe_archer",
+   "w": 16,
+   "h": 16,
+   "cat": "mob",
+   "noHit": true,
+   "key": "mob_foe_archer",
+   "sheet": "foe_archer"
+  },
+  {
+   "name": "Гоблін",
+   "mob": "foe_goblin",
+   "w": 16,
+   "h": 16,
+   "cat": "mob",
+   "noHit": true,
+   "key": "mob_foe_goblin",
+   "sheet": "foe_goblin"
+  },
+  {
+   "name": "Гоблін-пращник",
+   "mob": "foe_slinger",
+   "w": 16,
+   "h": 16,
+   "cat": "mob",
+   "noHit": true,
+   "key": "mob_foe_slinger",
+   "sheet": "foe_slinger"
+  },
+  {
+   "name": "Брат (бос)",
+   "mob": "foe_brother",
+   "w": 32,
+   "h": 32,
+   "cat": "mob",
+   "noHit": true,
+   "key": "mob_foe_brother",
+   "sheet": "foe_brother"
+  },
+  {
+   "name": "Списник пустелі",
+   "mob": "foe_dw_spear",
+   "w": 64,
+   "h": 64,
+   "cat": "mob",
+   "noHit": true,
+   "key": "mob_foe_dw_spear",
+   "sheet": "foe_dw_spear"
+  },
+  {
+   "name": "Списник пустелі 2",
+   "mob": "foe_dw_spear2",
+   "w": 64,
+   "h": 64,
+   "cat": "mob",
+   "noHit": true,
+   "key": "mob_foe_dw_spear2",
+   "sheet": "foe_dw_spear2"
+  },
+  {
+   "name": "Лучник пустелі",
+   "mob": "foe_dw_bow",
+   "w": 64,
+   "h": 64,
+   "cat": "mob",
+   "noHit": true,
+   "key": "mob_foe_dw_bow",
+   "sheet": "foe_dw_bow"
+  },
+  {
+   "name": "Лучник пустелі 2",
+   "mob": "foe_dw_bow2",
+   "w": 64,
+   "h": 64,
+   "cat": "mob",
+   "noHit": true,
+   "key": "mob_foe_dw_bow2",
+   "sheet": "foe_dw_bow2"
+  },
+  {
+   "name": "Кавлінг",
+   "mob": "foe_cowling",
+   "w": 48,
+   "h": 48,
+   "cat": "mob",
+   "noHit": true,
+   "key": "mob_foe_cowling",
+   "sheet": "foe_cowling"
+  },
+  {
+   "name": "Кавлінг-маг",
+   "mob": "foe_cowling_mage",
+   "w": 48,
+   "h": 48,
+   "cat": "mob",
+   "noHit": true,
+   "key": "mob_foe_cowling_mage",
+   "sheet": "foe_cowling_mage"
+  },
+  {
+   "name": "Череп",
+   "mob": "foe_fskull",
+   "w": 32,
+   "h": 32,
+   "cat": "mob",
+   "noHit": true,
+   "key": "mob_foe_fskull",
+   "sheet": "foe_fskull"
+  },
+  {
+   "name": "Череп великий",
+   "mob": "foe_fskull_big",
+   "w": 32,
+   "h": 32,
+   "cat": "mob",
+   "noHit": true,
+   "key": "mob_foe_fskull_big",
+   "sheet": "foe_fskull_big"
+  },
+  {
+   "name": "Верблюд",
+   "mob": "crit_camel1",
+   "w": 96,
+   "h": 96,
+   "cat": "mob",
+   "noHit": true,
+   "key": "mob_crit_camel1",
+   "sheet": "crit_camel1"
+  },
+  {
+   "name": "Верблюд 2",
+   "mob": "crit_camel2",
+   "w": 96,
+   "h": 96,
+   "cat": "mob",
+   "noHit": true,
+   "key": "mob_crit_camel2",
+   "sheet": "crit_camel2"
+  },
+  {
+   "name": "Верблюд 3",
+   "mob": "crit_camel3",
+   "w": 96,
+   "h": 96,
+   "cat": "mob",
+   "noHit": true,
+   "key": "mob_crit_camel3",
+   "sheet": "crit_camel3"
+  },
+  {
+   "name": "Гриф",
+   "mob": "crit_vult1",
+   "w": 48,
+   "h": 48,
+   "cat": "mob",
+   "noHit": true,
+   "key": "mob_crit_vult1",
+   "sheet": "crit_vult1"
+  },
+  {
+   "name": "Гриф 2",
+   "mob": "crit_vult2",
+   "w": 48,
+   "h": 48,
+   "cat": "mob",
+   "noHit": true,
+   "key": "mob_crit_vult2",
+   "sheet": "crit_vult2"
+  },
+  {
+   "name": "Гриф 3",
+   "mob": "crit_vult3",
+   "w": 48,
+   "h": 48,
+   "cat": "mob",
+   "noHit": true,
+   "key": "mob_crit_vult3",
+   "sheet": "crit_vult3"
+  },
+  {
+   "name": "Гриф 4",
+   "mob": "crit_vult4",
+   "w": 48,
+   "h": 48,
+   "cat": "mob",
+   "noHit": true,
+   "key": "mob_crit_vult4",
+   "sheet": "crit_vult4"
+  },
+  {
+   "name": "Скарабей",
+   "mob": "crit_scarab1",
+   "w": 16,
+   "h": 16,
+   "cat": "mob",
+   "noHit": true,
+   "key": "mob_crit_scarab1",
+   "sheet": "crit_scarab1"
+  },
+  {
+   "name": "Скарабей 2",
+   "mob": "crit_scarab2",
+   "w": 16,
+   "h": 16,
+   "cat": "mob",
+   "noHit": true,
+   "key": "mob_crit_scarab2",
+   "sheet": "crit_scarab2"
+  },
+  {
+   "name": "Скарабей 3",
+   "mob": "crit_scarab3",
+   "w": 16,
+   "h": 16,
+   "cat": "mob",
+   "noHit": true,
+   "key": "mob_crit_scarab3",
+   "sheet": "crit_scarab3"
+  },
+  {
+   "name": "Скарабей 4",
+   "mob": "crit_scarab4",
+   "w": 16,
+   "h": 16,
+   "cat": "mob",
+   "noHit": true,
+   "key": "mob_crit_scarab4",
+   "sheet": "crit_scarab4"
+  },
+  {
+   "name": "Кажан",
+   "mob": "foe_bat",
+   "w": 16,
+   "h": 16,
+   "cat": "mob",
+   "noHit": true,
+   "key": "mob_foe_bat",
+   "sheet": "foe_bat"
+  },
+  {
+   "name": "Пацюк",
+   "mob": "foe_rat",
+   "w": 16,
+   "h": 16,
+   "cat": "mob",
+   "noHit": true,
+   "key": "mob_foe_rat",
+   "sheet": "foe_rat"
+  },
+  {
+   "name": "Павук",
+   "mob": "foe_spider",
+   "w": 16,
+   "h": 16,
+   "cat": "mob",
+   "noHit": true,
+   "key": "mob_foe_spider",
+   "sheet": "foe_spider"
+  },
+  {
+   "name": "Слиз",
+   "mob": "foe_dgslime",
+   "w": 32,
+   "h": 32,
+   "cat": "mob",
+   "noHit": true,
+   "key": "mob_foe_dgslime",
+   "sheet": "foe_dgslime"
   }
  ]
 }

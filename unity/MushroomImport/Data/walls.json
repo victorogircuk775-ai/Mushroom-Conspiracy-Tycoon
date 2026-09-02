@@ -1,0 +1,39 @@
+{
+ "items": [
+  {
+   "index": 1,
+   "name": "Цегляна",
+   "sheet": "dg_fw"
+  },
+  {
+   "index": 2,
+   "name": "З балками",
+   "sheet": "dg_fw"
+  },
+  {
+   "index": 3,
+   "name": "З ґратами",
+   "sheet": "dg_fw"
+  },
+  {
+   "index": 4,
+   "name": "Тріснута",
+   "sheet": "dg_fw"
+  },
+  {
+   "index": 5,
+   "name": "Кам'яні блоки",
+   "sheet": "dg_fw"
+  },
+  {
+   "index": 6,
+   "name": "Блоки світлі",
+   "sheet": "dg_fw"
+  },
+  {
+   "index": 7,
+   "name": "Блоки великі",
+   "sheet": "dg_fw"
+  }
+ ]
+}

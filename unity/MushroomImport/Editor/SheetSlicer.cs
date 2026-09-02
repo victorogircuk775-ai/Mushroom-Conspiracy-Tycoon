@@ -17,14 +17,15 @@ using UnityEngine;
 /// </summary>
 public static class SheetSlicer
 {
-    const string DataPath   = "Assets/MushroomImport/Data/sprites.json";
-    const string SheetsPath = "Assets/MushroomImport/Art/Sheets";
+    const string DataPath = "Assets/MushroomImport/Data/sprites.json";
+    const string ArtPath  = "Assets/MushroomImport/Art";
 
     [System.Serializable]
     class Entry
     {
         public string sheet;
         public string name;
+        public string folder;      // Sheets, Npc або Mobs
         public int x, y, w, h;
         public float[] pivot;
     }
@@ -44,11 +45,15 @@ public static class SheetSlicer
 
         var all = JsonUtility.FromJson<EntryList>(File.ReadAllText(DataPath)).items;
 
+        // Ключ — шлях, а не саме ім'я аркуша: селяни й моби лежать у своїх
+        // теках, і там трапляються ті самі імена, що серед реквізиту.
         var bySheet = new Dictionary<string, List<Entry>>();
         foreach (var e in all)
         {
-            if (!bySheet.TryGetValue(e.sheet, out var list))
-                bySheet[e.sheet] = list = new List<Entry>();
+            string dir  = string.IsNullOrEmpty(e.folder) ? "Sheets" : e.folder;
+            string path = $"{ArtPath}/{dir}/{e.sheet}.png";
+            if (!bySheet.TryGetValue(path, out var list))
+                bySheet[path] = list = new List<Entry>();
             list.Add(e);
         }
 
@@ -61,7 +66,7 @@ public static class SheetSlicer
             AssetDatabase.StartAssetEditing();
             foreach (var pair in bySheet)
             {
-                string path = $"{SheetsPath}/{pair.Key}.png";
+                string path = pair.Key;
                 var ti = AssetImporter.GetAtPath(path) as TextureImporter;
                 if (ti == null) { Debug.LogWarning($"немає аркуша: {path}"); continue; }
 

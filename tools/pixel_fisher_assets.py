@@ -1,25 +1,25 @@
 # -*- coding: utf-8 -*-
-"""Вкладає картинки й шрифт у voyage/voyage_01.html.
+"""Вкладає картинки й шрифт у pixel_fisher/pixel_fisher_01.html.
 
 Гра — один файл, усе сидить усередині в base64. Аркуші паків у репозиторії
 не лежать (ліцензія Minifantasy забороняє роздавати ассети окремо), тому
 скрипту треба показати, де розпаковані паки:
 
-    python3 tools/voyage_assets.py ~/packs
+    python3 tools/pixel_fisher_assets.py ~/packs
 
 де в ~/packs лежать:
     Minifantasy_ShipsAndDocks_Assets/...   (Minifantasy — Ships and Docks)
     free_pixel_16_woods.png                (pixel_16_woods v2 free)
 
-Шрифт береться з репозиторію: assets/ui/mushroom_pixel.ttf.
+Шрифт лежить поруч із грою: pixel_fisher/pixel_font.ttf.
 Скрипт міняє лише блок між /* ASSETS-BEGIN */ і /* ASSETS-END */ та
 підстановку __FONT__, решту файлу не чіпає — його можна правити руками.
 """
 import base64, pathlib, re, sys
 
 ROOT = pathlib.Path(__file__).resolve().parent.parent
-GAME = ROOT / "voyage" / "voyage_01.html"
-FONT = ROOT / "assets" / "ui" / "mushroom_pixel.ttf"
+GAME = ROOT / "pixel_fisher" / "pixel_fisher_01.html"
+FONT = ROOT / "pixel_fisher" / "pixel_font.ttf"
 
 # ім'я в грі -> шлях усередині теки з паками
 SHEETS = {

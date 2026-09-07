@@ -1,5 +1,5 @@
 # -*- coding: utf-8 -*-
-"""Вкладає картинки й шрифт у pixel_fisher/pixel_fisher_01.html.
+"""Вкладає картинки, шрифт і розкладку порту в pixel_fisher/pixel_fisher_01.html.
 
 Гра — один файл, усе сидить усередині в base64. Аркуші паків у репозиторії
 не лежать (ліцензія Minifantasy забороняє роздавати ассети окремо), тому
@@ -12,14 +12,18 @@
     free_pixel_16_woods.png                (pixel_16_woods v2 free)
 
 Шрифт лежить поруч із грою: pixel_fisher/pixel_font.ttf.
-Скрипт міняє лише блок між /* ASSETS-BEGIN */ і /* ASSETS-END */ та
-підстановку __FONT__, решту файлу не чіпає — його можна правити руками.
+Розкладка порту — pixel_fisher/port.json, її пише pixel_fisher/editor.html.
+Другим аргументом можна дати інший файл розкладки.
+Скрипт міняє лише блоки між /* ASSETS-BEGIN */ і /* ASSETS-END */,
+між /* PORT-BEGIN */ і /* PORT-END */, та підстановку __FONT__ —
+решту файлу не чіпає, його можна правити руками.
 """
-import base64, pathlib, re, sys
+import base64, json, pathlib, re, sys
 
 ROOT = pathlib.Path(__file__).resolve().parent.parent
 GAME = ROOT / "pixel_fisher" / "pixel_fisher_01.html"
 FONT = ROOT / "pixel_fisher" / "pixel_font.ttf"
+PORT = ROOT / "pixel_fisher" / "port.json"
 
 # ім'я в грі -> шлях усередині теки з паками
 SHEETS = {
@@ -63,6 +67,18 @@ def main() -> None:
     block = "/* ASSETS-BEGIN */\n" + "\n".join(lines) + "\n/* ASSETS-END */"
     html = re.sub(r"/\* ASSETS-BEGIN \*/.*?/\* ASSETS-END \*/", lambda m: block,
                   html, flags=re.S)
+
+    port_path = pathlib.Path(sys.argv[2]).expanduser() if len(sys.argv) > 2 else PORT
+    if port_path.exists():
+        port = json.loads(port_path.read_text(encoding="utf-8"))
+        # у гру йде тільки те, що вона малює: аркуші зайвих полів не мають
+        slim = {"scene": port["scene"],
+                "sheets": {k: {"pieces": v["pieces"]} for k, v in port["sheets"].items()}}
+        block = ("/* PORT-BEGIN */\n" + json.dumps(slim, ensure_ascii=False,
+                 separators=(",", ":")) + "\n/* PORT-END */")
+        html = re.sub(r"/\* PORT-BEGIN \*/.*?/\* PORT-END \*/", lambda m: block,
+                      html, flags=re.S)
+        print("розкладка   %s: %d речей" % (port_path.name, len(port["scene"]["items"])))
 
     if "__FONT__" in html:
         html = html.replace("__FONT__", data_url(FONT, "font/ttf"))

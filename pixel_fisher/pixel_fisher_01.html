@@ -95,131 +95,35 @@ const ASSETS = {
 const sheets = {};
 
 /* ---------------- сталі ---------------- */
-const W_W = 432, W_H = 408;      // світ порту в пікселях
-const ART_PAD = 64;              // запас навколо світу: суша тягнеться за край
 let ZOOM = 3;                    // ТІЛЬКИ ціле, інакше піксель попливе
 
 const canvas = document.getElementById("game");
 const ctx = canvas.getContext("2d");
 
-/* ---------------- шматки аркушів ----------------
-   Прямокутник — [x, y, ширина, висота] на своєму аркуші. */
+/* ---------------- порт ----------------
+   Розкладка більше не в коді: усе, що видно, лежить у pixel_fisher/port.json
+   і кладеться сюди tools/pixel_fisher_assets.py. Той самий файл відкриває
+   й пише pixel_fisher/editor.html — тож правити порт можна мишею, а не
+   вгадуванням чисел.
 
-/* Причали. «Плюс» на аркуші docks — це не автотайл, а дві готові смуги:
-   горизонтальна (дошки впоперек ходу) і вертикальна (дошки вздовж).
-   Горизонтальна: y 33..85 — палуба (33..62) і борт із поручнем (63..85).
-   Крайні 33 px — торці, середні 32 повторюються. */
-const DOCK_H = { sy:33, sh:52, capL:[11,33], mid:[44,32], capR:[76,33] };
-/* Вертикальна смуга — окремий квадрат 32x32, повторюється вниз. */
-const DOCK_V = { tile:[120,32,32,32] };
-/* Палі під причалом і кнехти на ньому. */
-const PILE      = [160,56,24,29];
-const PILE_ALT  = [192,56,24,29];
-
-/* Кам'яний пірс. Готової горизонтальної набережної в паку немає — там
-   лише пірси, повернуті на північ. Зате є арки, з яких її й складено в
-   мокапі: рівний камінь зверху, аркові підпори знизу. */
-const STONE_FILL = [165,124,14,20];  // чистий камінь, ним замощуємо верх
-const STONE_BRICK= [164,150,16,20];  // цегляний торець набережної
-const STONE_ARCH = [46,254,28,50];   // арка з ніжками під набережну
-const STONE_EDGE = "#39414d";        // темний кант по краю
-
-/* Острів: латки трави з woods. Пак вільний, автотайла в ньому немає,
-   тому острів складено з кількох плям, що заходять одна на одну. */
-const BLOB_DIRT = [17,100,78,75];    // трава з земляним берегом
-const BLOB_PINK = [23,24,66,65];     // трава зі світлим берегом
-const GRASS_FLAT = "#59c135";        // колір нутра плями — ним заливаємо середину
-
-/* Реквізит з аркуша props: бочки, ящики, мішки, драбина. */
-const P_BARREL  = [263,72,14,16];
-const P_BARREL2 = [263,88,14,16];
-const P_BARREL3 = [263,104,14,15];
-const P_CRATE   = [263,16,14,15];
-const P_CHEST   = [263,40,14,15];
-const P_SACK    = [263,120,15,16];
-const P_LADDER  = [221,128,16,26];
-
-/* Дрібниці з woods. */
-const TREE_BIG  = [275,10,59,70];
-const TREE_BUSH = [275,92,28,36];
-const TREE_PINE = [308,97,25,31];
-const ROCK_BIG  = [231,80,19,16];
-const ROCK_SM   = [224,36,16,12];
-const STUMP     = [240,98,16,13];
-const FLOWER_Y  = [81,87,14,7];
-const FLOWER_P  = [97,87,14,7];
-const TUFT      = [112,80,7,8];
-
-/* ---------------- сцена порту ----------------
-   Координати — з мокапа паку. Причали 32 px завширшки/заввишки. */
-const DOCKS_H = [                    // {x, y — верх палуби, w}
-  { x:112, y:152, w:212 },           // довгий верхній причал
-  { x:208, y:248, w:120 },           // нижній, від набережної до вертикального
-];
-const DOCKS_V = [                    // {x, y — верх, h}
-  { x:292, y:152, h:164 },
-];
-/* Кам'яна набережна: довгий рукав від острова і ширший майданчик у кінці. */
-const PIER = [
-  { x:24,  y:246, w:120, h:40 },
-  { x:144, y:230, w:64,  h:80 },
-];
-const SHIP = { x:305, y:127 };       // корабель біля вертикального причалу
-
-/* Острів. Пак woods вільний, автотайла в ньому немає — самі готові плями.
-   Тому суша робиться так: углиб заливаємо рівною травою, а вздовж берега
-   кладемо плями внапуск, і берег виходить нерівний, як на мокапі.
-   {x, y — лівий верхній кут плями}. Крок 34 при висоті плями 75 —
-   сусідні заходять одна на одну більш ніж наполовину, і швів не видно. */
-const ISLAND = [];
-for(let y = -98, i = 0; y < 480; y += 34, i++)
-  ISLAND.push({ s:(i & 3) === 2 ? BLOB_PINK : BLOB_DIRT, x:-46 + ((i & 1) ? 6 : -4), y, side:"w" });
-for(let x = -50, i = 0; x < 236; x += 34, i++)
-  ISLAND.push({ s:(i & 3) === 1 ? BLOB_PINK : BLOB_DIRT, x, y:358 + ((i & 1) ? 8 : 0), side:"s" });
-for(let y = 392; y < 500; y += 34)                 // східний кут берега
-  ISLAND.push({ s:BLOB_DIRT, x:236, y, side:"s" });
-
-/* Заливка вглиб суші. Прямокутник на всю сушу лишав би рівний край там,
-   де плями вже скінчилися, — тому заливаємо від середини кожної плями
-   геть за край світу: край заливки завжди ховається під самою плямою. */
-function islandFill(g, cw, ch){
-  for(const p of ISLAND){
-    if(p.side === "w") g.fillRect(-ART_PAD, p.y + 12, p.x + 40 + ART_PAD, 52);
-    else               g.fillRect(p.x + 12, p.y + 36, 54, ch);
-  }
+   Річ у сцені — або {sheet, piece, x, y} (можна ще w/h: тоді шматок
+   повторюється, поки не заповнить), або {fill, x, y, w, h} — рівна
+   заливка кольором.
+   Шматок може нести свої прямокутники:
+     floor — по цьому ходять ("alpha" = по всьому непрозорому);
+     block — крізь це не пройти. */
+const PORT =
+/* PORT-BEGIN */
+{"scene":{"w":432,"h":408,"pad":64,"sea":"#3f6cc8","spawn":[224,176],"items":[{"fill":"#59c135","x":-64,"y":-86,"w":54,"h":52,"floor":true},{"fill":"#59c135","x":-64,"y":-52,"w":64,"h":52,"floor":true},{"fill":"#59c135","x":-64,"y":-18,"w":54,"h":52,"floor":true},{"fill":"#59c135","x":-64,"y":16,"w":64,"h":52,"floor":true},{"fill":"#59c135","x":-64,"y":50,"w":54,"h":52,"floor":true},{"fill":"#59c135","x":-64,"y":84,"w":64,"h":52,"floor":true},{"fill":"#59c135","x":-64,"y":118,"w":54,"h":52,"floor":true},{"fill":"#59c135","x":-64,"y":152,"w":64,"h":52,"floor":true},{"fill":"#59c135","x":-64,"y":186,"w":54,"h":52,"floor":true},{"fill":"#59c135","x":-64,"y":220,"w":64,"h":52,"floor":true},{"fill":"#59c135","x":-64,"y":254,"w":54,"h":52,"floor":true},{"fill":"#59c135","x":-64,"y":288,"w":64,"h":52,"floor":true},{"fill":"#59c135","x":-64,"y":322,"w":54,"h":52,"floor":true},{"fill":"#59c135","x":-64,"y":356,"w":64,"h":52,"floor":true},{"fill":"#59c135","x":-64,"y":390,"w":54,"h":52,"floor":true},{"fill":"#59c135","x":-64,"y":424,"w":64,"h":52,"floor":true},{"fill":"#59c135","x":-64,"y":458,"w":54,"h":52,"floor":true},{"fill":"#59c135","x":-38,"y":394,"w":54,"h":536,"floor":true},{"fill":"#59c135","x":-4,"y":402,"w":54,"h":536,"floor":true},{"fill":"#59c135","x":30,"y":394,"w":54,"h":536,"floor":true},{"fill":"#59c135","x":64,"y":402,"w":54,"h":536,"floor":true},{"fill":"#59c135","x":98,"y":394,"w":54,"h":536,"floor":true},{"fill":"#59c135","x":132,"y":402,"w":54,"h":536,"floor":true},{"fill":"#59c135","x":166,"y":394,"w":54,"h":536,"floor":true},{"fill":"#59c135","x":200,"y":402,"w":54,"h":536,"floor":true},{"fill":"#59c135","x":234,"y":394,"w":54,"h":536,"floor":true},{"fill":"#59c135","x":248,"y":428,"w":54,"h":536,"floor":true},{"fill":"#59c135","x":248,"y":462,"w":54,"h":536,"floor":true},{"fill":"#59c135","x":248,"y":496,"w":54,"h":536,"floor":true},{"fill":"#59c135","x":248,"y":530,"w":54,"h":536,"floor":true},{"sheet":"woods","piece":"blob_dirt","x":-50,"y":-98},{"sheet":"woods","piece":"blob_dirt","x":-40,"y":-64},{"sheet":"woods","piece":"blob_pink","x":-50,"y":-30},{"sheet":"woods","piece":"blob_dirt","x":-40,"y":4},{"sheet":"woods","piece":"blob_dirt","x":-50,"y":38},{"sheet":"woods","piece":"blob_dirt","x":-40,"y":72},{"sheet":"woods","piece":"blob_pink","x":-50,"y":106},{"sheet":"woods","piece":"blob_dirt","x":-40,"y":140},{"sheet":"woods","piece":"blob_dirt","x":-50,"y":174},{"sheet":"woods","piece":"blob_dirt","x":-40,"y":208},{"sheet":"woods","piece":"blob_pink","x":-50,"y":242},{"sheet":"woods","piece":"blob_dirt","x":-40,"y":276},{"sheet":"woods","piece":"blob_dirt","x":-50,"y":310},{"sheet":"woods","piece":"blob_dirt","x":-40,"y":344},{"sheet":"woods","piece":"blob_pink","x":-50,"y":378},{"sheet":"woods","piece":"blob_dirt","x":-40,"y":412},{"sheet":"woods","piece":"blob_dirt","x":-50,"y":446},{"sheet":"woods","piece":"blob_dirt","x":-50,"y":358},{"sheet":"woods","piece":"blob_pink","x":-16,"y":366},{"sheet":"woods","piece":"blob_dirt","x":18,"y":358},{"sheet":"woods","piece":"blob_dirt","x":52,"y":366},{"sheet":"woods","piece":"blob_dirt","x":86,"y":358},{"sheet":"woods","piece":"blob_pink","x":120,"y":366},{"sheet":"woods","piece":"blob_dirt","x":154,"y":358},{"sheet":"woods","piece":"blob_dirt","x":188,"y":366},{"sheet":"woods","piece":"blob_dirt","x":222,"y":358},{"sheet":"woods","piece":"blob_dirt","x":236,"y":392},{"sheet":"woods","piece":"blob_dirt","x":236,"y":426},{"sheet":"woods","piece":"blob_dirt","x":236,"y":460},{"sheet":"woods","piece":"blob_dirt","x":236,"y":494},{"sheet":"docks","piece":"arch","x":28,"y":274},{"sheet":"docks","piece":"arch","x":72,"y":274},{"sheet":"docks","piece":"arch","x":116,"y":274},{"sheet":"docks","piece":"stone_brick","x":24,"y":276,"w":120,"h":10},{"sheet":"docks","piece":"stone","x":24,"y":246,"w":120,"h":30},{"fill":"#39414d","x":24,"y":246,"w":120,"h":1},{"fill":"#39414d","x":24,"y":285,"w":120,"h":1},{"fill":"#39414d","x":24,"y":246,"w":1,"h":40},{"fill":"#39414d","x":143,"y":246,"w":1,"h":40},{"fill":"#39414d","x":24,"y":276,"w":120,"h":1},{"sheet":"docks","piece":"arch","x":148,"y":298},{"sheet":"docks","piece":"arch","x":192,"y":298},{"sheet":"docks","piece":"stone_brick","x":144,"y":300,"w":64,"h":10},{"sheet":"docks","piece":"stone","x":144,"y":230,"w":64,"h":70},{"fill":"#39414d","x":144,"y":230,"w":64,"h":1},{"fill":"#39414d","x":144,"y":309,"w":64,"h":1},{"fill":"#39414d","x":144,"y":230,"w":1,"h":80},{"fill":"#39414d","x":207,"y":230,"w":1,"h":80},{"fill":"#39414d","x":144,"y":300,"w":64,"h":1},{"sheet":"docks","piece":"dock_h_mid","x":112,"y":152,"w":212,"h":52},{"sheet":"docks","piece":"dock_h_cap_l","x":111,"y":152},{"sheet":"docks","piece":"dock_h_cap_r","x":292,"y":152},{"sheet":"docks","piece":"pile","x":120,"y":202},{"sheet":"docks","piece":"pile","x":152,"y":202},{"sheet":"docks","piece":"pile","x":184,"y":202},{"sheet":"docks","piece":"pile","x":216,"y":202},{"sheet":"docks","piece":"pile","x":248,"y":202},{"sheet":"docks","piece":"pile","x":280,"y":202},{"sheet":"docks","piece":"pile","x":312,"y":202},{"sheet":"docks","piece":"dock_h_mid","x":208,"y":248,"w":120,"h":52},{"sheet":"docks","piece":"dock_h_cap_l","x":207,"y":248},{"sheet":"docks","piece":"dock_h_cap_r","x":296,"y":248},{"sheet":"docks","piece":"pile","x":216,"y":298},{"sheet":"docks","piece":"pile","x":248,"y":298},{"sheet":"docks","piece":"pile","x":280,"y":298},{"sheet":"docks","piece":"pile","x":312,"y":298},{"sheet":"docks","piece":"dock_v","x":292,"y":152,"w":32,"h":164},{"sheet":"docks","piece":"pile","x":296,"y":310},{"sheet":"docks","piece":"pile2","x":312,"y":310},{"sheet":"shipShadow","piece":"shadow","x":305,"y":127},{"sheet":"ship","piece":"ship","x":305,"y":127},{"sheet":"props","piece":"barrel","x":126,"y":152},{"sheet":"props","piece":"barrel2","x":142,"y":152},{"sheet":"props","piece":"crate","x":172,"y":152},{"sheet":"props","piece":"sack","x":206,"y":150},{"sheet":"props","piece":"barrel3","x":242,"y":152},{"sheet":"props","piece":"chest","x":272,"y":152},{"sheet":"props","piece":"ladder","x":150,"y":180},{"sheet":"props","piece":"ladder","x":258,"y":180},{"sheet":"props","piece":"barrel","x":292,"y":196},{"sheet":"props","piece":"crate","x":292,"y":226},{"sheet":"props","piece":"sack","x":292,"y":282},{"sheet":"props","piece":"barrel2","x":212,"y":248},{"sheet":"props","piece":"crate","x":244,"y":248},{"sheet":"props","piece":"ladder","x":230,"y":276},{"sheet":"props","piece":"chest","x":150,"y":232},{"sheet":"props","piece":"barrel","x":168,"y":232},{"sheet":"props","piece":"barrel3","x":186,"y":232},{"sheet":"props","piece":"sack","x":150,"y":252},{"sheet":"props","piece":"crate","x":186,"y":254},{"sheet":"props","piece":"barrel2","x":60,"y":246},{"sheet":"props","piece":"crate","x":104,"y":246},{"sheet":"woods","piece":"tree_big","x":-30,"y":150},{"sheet":"woods","piece":"tree_bush","x":6,"y":214},{"sheet":"woods","piece":"tree_pine","x":-4,"y":262},{"sheet":"woods","piece":"tree_bush","x":-24,"y":318},{"sheet":"woods","piece":"tree_pine","x":34,"y":372},{"sheet":"woods","piece":"tree_bush","x":96,"y":378},{"sheet":"woods","piece":"tree_big","x":160,"y":366},{"sheet":"woods","piece":"tree_pine","x":240,"y":376},{"sheet":"woods","piece":"tree_bush","x":292,"y":380},{"sheet":"woods","piece":"rock_big","x":14,"y":290},{"sheet":"woods","piece":"rock_sm","x":-2,"y":196},{"sheet":"woods","piece":"stump","x":20,"y":344},{"sheet":"woods","piece":"flower_y","x":2,"y":240},{"sheet":"woods","piece":"flower_p","x":12,"y":170},{"sheet":"woods","piece":"tuft","x":22,"y":210},{"sheet":"woods","piece":"tuft","x":8,"y":330}]},"sheets":{"docks":{"pieces":[{"name":"dock_h_cap_l","x":11,"y":33,"w":33,"h":52,"floor":[1,2,32,28]},{"name":"dock_h_mid","x":44,"y":33,"w":32,"h":52,"floor":[0,2,32,28]},{"name":"dock_h_cap_r","x":76,"y":33,"w":33,"h":52,"floor":[0,2,32,28]},{"name":"dock_v","x":120,"y":32,"w":32,"h":32,"floor":[0,0,32,32]},{"name":"pile","x":160,"y":56,"w":24,"h":29},{"name":"pile2","x":192,"y":56,"w":24,"h":29},{"name":"stone","x":165,"y":124,"w":14,"h":20,"floor":[0,0,14,20]},{"name":"stone_brick","x":164,"y":150,"w":16,"h":20},{"name":"arch","x":46,"y":254,"w":28,"h":50}]},"ship":{"pieces":[{"name":"ship","x":0,"y":0,"w":112,"h":280}]},"shipShadow":{"pieces":[{"name":"shadow","x":0,"y":0,"w":112,"h":280}]},"woods":{"pieces":[{"name":"blob_dirt","x":17,"y":100,"w":78,"h":75,"floor":"alpha"},{"name":"blob_pink","x":23,"y":24,"w":66,"h":65,"floor":"alpha"},{"name":"tree_big","x":275,"y":10,"w":59,"h":70},{"name":"tree_bush","x":275,"y":92,"w":28,"h":36},{"name":"tree_pine","x":308,"y":97,"w":25,"h":31},{"name":"rock_big","x":231,"y":80,"w":19,"h":16},{"name":"rock_sm","x":224,"y":36,"w":16,"h":12},{"name":"stump","x":240,"y":98,"w":16,"h":13},{"name":"flower_y","x":81,"y":87,"w":14,"h":7},{"name":"flower_p","x":97,"y":87,"w":14,"h":7},{"name":"tuft","x":112,"y":80,"w":7,"h":8}]},"props":{"pieces":[{"name":"barrel","x":263,"y":72,"w":14,"h":16,"block":[2,6,10,8]},{"name":"barrel2","x":263,"y":88,"w":14,"h":16,"block":[2,6,10,8]},{"name":"barrel3","x":263,"y":104,"w":14,"h":15,"block":[2,5,10,8]},{"name":"crate","x":263,"y":16,"w":14,"h":15,"block":[2,5,10,8]},{"name":"chest","x":263,"y":40,"w":14,"h":15,"block":[2,5,10,8]},{"name":"sack","x":263,"y":120,"w":15,"h":16,"block":[2,6,11,8]},{"name":"ladder","x":221,"y":128,"w":16,"h":26}]}}}
+/* PORT-END */
+;
+const W_W = PORT.scene.w, W_H = PORT.scene.h;   // світ порту в пікселях
+const ART_PAD = PORT.scene.pad || 64;           // запас: суша тягнеться за край
+const PIECE = {};                // аркуш -> назва -> шматок
+for(const [sn, rec] of Object.entries(PORT.sheets)){
+  PIECE[sn] = {};
+  for(const p of rec.pieces) PIECE[sn][p.name] = p;
 }
-/* Дерева й дрібниця на острові. */
-const FOLIAGE = [
-  { s:TREE_BIG,  x:-30, y:150 }, { s:TREE_BUSH, x:6,   y:214 },
-  { s:TREE_PINE, x:-4,  y:262 }, { s:TREE_BUSH, x:-24, y:318 },
-  { s:TREE_PINE, x:34,  y:372 }, { s:TREE_BUSH, x:96,  y:378 },
-  { s:TREE_BIG,  x:160, y:366 }, { s:TREE_PINE, x:240, y:376 },
-  { s:TREE_BUSH, x:292, y:380 }, { s:ROCK_BIG,  x:14,  y:290 },
-  { s:ROCK_SM,   x:-2,  y:196 }, { s:STUMP,     x:20,  y:344 },
-  { s:FLOWER_Y,  x:2,   y:240 }, { s:FLOWER_P,  x:12,  y:170 },
-  { s:TUFT,      x:22,  y:210 }, { s:TUFT,      x:8,   y:330 },
-];
-
-/* Що стоїть на причалах. solid — крізь таке не пройти:
-   під ним у масці ходьби вирізається дірка. */
-const PROPS = [
-  // верхній причал: усе стоїть уздовж північного краю, прохід лишається знизу
-  { s:P_BARREL,  x:126, y:152, solid:1 }, { s:P_BARREL2, x:142, y:152, solid:1 },
-  { s:P_CRATE,   x:172, y:152, solid:1 }, { s:P_SACK,    x:206, y:150, solid:1 },
-  { s:P_BARREL3, x:242, y:152, solid:1 }, { s:P_CHEST,   x:272, y:152, solid:1 },
-  { s:P_LADDER,  x:150, y:180 },          { s:P_LADDER,  x:258, y:180 },
-  // вертикальний причал: уздовж західного краю
-  { s:P_BARREL,  x:292, y:196, solid:1 }, { s:P_CRATE,   x:292, y:226, solid:1 },
-  { s:P_SACK,    x:292, y:282, solid:1 },
-  // нижній причал
-  { s:P_BARREL2, x:212, y:248, solid:1 }, { s:P_CRATE,   x:244, y:248, solid:1 },
-  { s:P_LADDER,  x:230, y:276 },
-  // кам'яна набережна
-  { s:P_CHEST,   x:150, y:232, solid:1 }, { s:P_BARREL,  x:168, y:232, solid:1 },
-  { s:P_BARREL3, x:186, y:232, solid:1 }, { s:P_SACK,    x:150, y:252, solid:1 },
-  { s:P_CRATE,   x:186, y:254, solid:1 }, { s:P_BARREL2, x:60,  y:246, solid:1 },
-  { s:P_CRATE,   x:104, y:246, solid:1 },
-];
 
 /* ---------------- завантаження ---------------- */
 let ready = false;
@@ -235,17 +139,12 @@ function loadAll(done){
   }
 }
 
-/* дрібний помічник: намалювати шматок аркуша */
-function blit(g, sheet, r, x, y){
-  const im = sheets[sheet]; if(!im) return;
-  g.drawImage(im, r[0], r[1], r[2], r[3], x|0, y|0, r[2], r[3]);
-}
-
 /* ---------------- вода ----------------
    Своя, не з паку: 16x16, чотири кадри. Світлі рисочки переповзають,
    і море ледь мерехтить. Кадр кладеться в полотно 256x256, щоб за раз
    малювати не тисячу клітинок, а десяток. */
-const SEA_BASE = "#3f6cc8", SEA_DARK = "#3763b8", SEA_FOAM = "#6d93dc";
+const SEA_BASE = PORT.scene.sea || "#3f6cc8";
+const SEA_DARK = "#3763b8", SEA_FOAM = "#6d93dc";
 const WATER = [];
 function buildWater(){
   for(let f = 0; f < 4; f++){
@@ -273,115 +172,82 @@ function buildWater(){
 
 /* ---------------- шари порту ----------------
    art  — усе намальоване, збирається раз і потім просто копіюється;
-   walk — де можна ходити (біле). Це не та сама маска: під причалом
-          висять палі, вони є в art, але ходити по них не можна. */
+   walk — біле там, де можна ходити. Це РІЗНІ маски: під причалом висять
+          палі, вони є в art, але ходити по них не можна. */
 let artCv, walkCv, walkData;
 
-function buildPort(){
-  artCv = document.createElement("canvas");
-  artCv.width = W_W + ART_PAD*2; artCv.height = W_H + ART_PAD*2;
-  const a = artCv.getContext("2d"); a.imageSmoothingEnabled = false;
-  a.translate(ART_PAD, ART_PAD);
+/* Скільки місця займає річ. Свої w/h більші за шматок — шматок
+   повторюється, поки не заповнить. */
+function itemBox(it){
+  if(it.fill) return { w:it.w || 1, h:it.h || 1, p:null };
+  const p = (PIECE[it.sheet] || {})[it.piece];
+  if(!p) return { w:0, h:0, p:null };
+  return { w:it.w || p.w, h:it.h || p.h, p };
+}
 
-  walkCv = document.createElement("canvas");
-  walkCv.width = W_W + ART_PAD*2; walkCv.height = W_H + ART_PAD*2;
-  const w = walkCv.getContext("2d"); w.imageSmoothingEnabled = false;
-  w.translate(ART_PAD, ART_PAD);
+function buildPort(){
+  const W = W_W + ART_PAD*2, H = W_H + ART_PAD*2;
+  artCv = document.createElement("canvas"); artCv.width = W; artCv.height = H;
+  const a = artCv.getContext("2d");
+  a.imageSmoothingEnabled = false; a.translate(ART_PAD, ART_PAD);
+
+  walkCv = document.createElement("canvas"); walkCv.width = W; walkCv.height = H;
+  const w = walkCv.getContext("2d");
+  w.imageSmoothingEnabled = false; w.translate(ART_PAD, ART_PAD);
   w.fillStyle = "#fff";
 
-  /* --- острів --- */
-  // спершу суцільна заливка углиб від лівого краю, щоб за плямами
-  // не світилася вода там, де вже давно суша
-  a.fillStyle = GRASS_FLAT;
-  islandFill(a, artCv.width, artCv.height);
-  islandFill(w, walkCv.width, walkCv.height);
-  for(const p of ISLAND){
-    blit(a, "woods", p.s, p.x, p.y);
-    stampAlpha(w, "woods", p.s, p.x, p.y);
-  }
+  // Три проходи, і саме в такому порядку. Якби перепони вирізалися
+  // одразу за своєю річчю, наступна підлога знову залила б ту дірку —
+  // і крізь бочку знову можна було б пройти.
+  for(const it of PORT.scene.items) drawItem(a, it);
+  for(const it of PORT.scene.items) stampFloor(w, it);
+  for(const it of PORT.scene.items) stampBlock(w, it);
 
-  /* --- кам'яна набережна --- */
-  for(const r of PIER) drawPier(a, w, r);
-
-  /* --- дерев'яні причали --- */
-  for(const d of DOCKS_H) drawDockH(a, w, d);
-  for(const d of DOCKS_V) drawDockV(a, w, d);
-
-  /* --- корабель біля причалу --- */
-  blit(a, "shipShadow", [0,0,112,280], SHIP.x, SHIP.y);
-  blit(a, "ship",       [0,0,112,280], SHIP.x, SHIP.y);
-
-  /* --- реквізит на причалах --- */
-  for(const p of PROPS){
-    blit(a, "props", p.s, p.x, p.y);
-    if(p.solid){ w.clearRect(p.x + 2, p.y + p.s[3] - 10, p.s[2] - 4, 8); }
-  }
-
-  /* --- дерева й дрібниця (поверх трави) --- */
-  for(const p of FOLIAGE) blit(a, "woods", p.s, p.x, p.y);
-
-  const d = w.getImageData(0, 0, walkCv.width, walkCv.height);
-  walkData = d.data;
+  walkData = w.getImageData(0, 0, W, H).data;
 }
 
-/* Проходимість беремо з непрозорості шматка: трава — там, де намальовано. */
+function drawItem(a, it){
+  if(it.fill){ a.fillStyle = it.fill; a.fillRect(it.x, it.y, it.w || 1, it.h || 1); return; }
+  const b = itemBox(it); if(!b.p) return;
+  const im = sheets[it.sheet]; if(!im) return;
+  const p = b.p;
+  for(let y = 0; y < b.h; y += p.h) for(let x = 0; x < b.w; x += p.w){
+    const cw = Math.min(p.w, b.w - x), ch = Math.min(p.h, b.h - y);
+    a.drawImage(im, p.x, p.y, cw, ch, it.x + x, it.y + y, cw, ch);
+  }
+}
+
+/* Проходимість за формою спрайта: трава — там, де щось намальовано. */
 const stampCv = document.createElement("canvas");
-function stampAlpha(w, sheet, r, x, y){
-  const im = sheets[sheet]; if(!im) return;
-  stampCv.width = r[2]; stampCv.height = r[3];
+function stampAlpha(w, sheetName, p, x, y){
+  const im = sheets[sheetName]; if(!im) return;
+  stampCv.width = p.w; stampCv.height = p.h;
   const s = stampCv.getContext("2d"); s.imageSmoothingEnabled = false;
-  s.clearRect(0,0,r[2],r[3]);
-  s.drawImage(im, r[0], r[1], r[2], r[3], 0, 0, r[2], r[3]);
+  s.clearRect(0, 0, p.w, p.h);
+  s.drawImage(im, p.x, p.y, p.w, p.h, 0, 0, p.w, p.h);
   s.globalCompositeOperation = "source-in";
-  s.fillStyle = "#fff"; s.fillRect(0,0,r[2],r[3]);
+  s.fillStyle = "#fff"; s.fillRect(0, 0, p.w, p.h);
   s.globalCompositeOperation = "source-over";
-  w.drawImage(stampCv, x|0, y|0);
+  w.drawImage(stampCv, x | 0, y | 0);
 }
 
-/* Набережна знизу вгору: арки, цегляний торець, камінь, кант по краю.
-   Ходити можна по каменю, торець і арки — вже під ним. */
-const PIER_FACE = 10;                // висота цегляного торця
-function tileRect(a, r, x0, y0, w0, h0){
-  for(let y = y0; y < y0 + h0; y += r[3])
-    for(let x = x0; x < x0 + w0; x += r[2]){
-      const cw = Math.min(r[2], x0 + w0 - x), ch = Math.min(r[3], y0 + h0 - y);
-      a.drawImage(sheets.docks, r[0], r[1], cw, ch, x, y, cw, ch);
-    }
-}
-function drawPier(a, w, r){
-  const base = r.y + r.h;
-  for(let x = r.x + 4; x < r.x + r.w - 8; x += 44)
-    blit(a, "docks", STONE_ARCH, x, base - 12);
-  tileRect(a, STONE_BRICK, r.x, base - PIER_FACE, r.w, PIER_FACE);
-  tileRect(a, STONE_FILL,  r.x, r.y, r.w, r.h - PIER_FACE);
-  a.fillStyle = STONE_EDGE;
-  a.fillRect(r.x, r.y, r.w, 1); a.fillRect(r.x, base - 1, r.w, 1);
-  a.fillRect(r.x, r.y, 1, r.h); a.fillRect(r.x + r.w - 1, r.y, 1, r.h);
-  a.fillRect(r.x, base - PIER_FACE, r.w, 1);
-  w.fillRect(r.x, r.y + 1, r.w, r.h - PIER_FACE - 1);
+function stampFloor(w, it){
+  if(it.fill){ if(it.floor) w.fillRect(it.x, it.y, it.w || 1, it.h || 1); return; }
+  const b = itemBox(it); if(!b.p || !b.p.floor) return;
+  const p = b.p;
+  for(let y = 0; y < b.h; y += p.h) for(let x = 0; x < b.w; x += p.w){
+    if(p.floor === "alpha"){ stampAlpha(w, it.sheet, p, it.x + x, it.y + y); continue; }
+    const f = p.floor;
+    w.fillRect(it.x + x + f[0], it.y + y + f[1],
+               Math.min(f[2], b.w - x - f[0]), Math.min(f[3], b.h - y - f[1]));
+  }
 }
 
-function drawDockH(a, w, d){
-  const { sy, sh, capL, mid, capR } = DOCK_H;
-  // середина: кладемо суцільно, торці потім накриють краї
-  for(let x = d.x; x < d.x + d.w; x += mid[1])
-    a.drawImage(sheets.docks, mid[0], sy, mid[1], sh, x, d.y, mid[1], sh);
-  a.drawImage(sheets.docks, capL[0], sy, capL[1], sh, d.x - 1, d.y, capL[1], sh);
-  a.drawImage(sheets.docks, capR[0], sy, capR[1], sh,
-              d.x + d.w - capR[1] + 1, d.y, capR[1], sh);
-  // палі під бортом, рівно через 32 px — як на мокапі
-  for(let x = d.x + 8; x < d.x + d.w - 8; x += 32)
-    blit(a, "docks", (x & 63) ? PILE : PILE_ALT, x, d.y + 50);
-  w.fillRect(d.x, d.y + 2, d.w, 28);
-}
-
-function drawDockV(a, w, d){
-  const t = DOCK_V.tile;
-  for(let y = d.y; y < d.y + d.h; y += t[3])
-    a.drawImage(sheets.docks, t[0], t[1], t[2], t[3], d.x, y, t[2], t[3]);
-  blit(a, "docks", PILE, d.x + 4, d.y + d.h - 6);
-  blit(a, "docks", PILE_ALT, d.x + 20, d.y + d.h - 6);
-  w.fillRect(d.x, d.y, t[2], d.h);
+function stampBlock(w, it){
+  const b = itemBox(it); if(!b.p || !b.p.block) return;
+  const p = b.p, k = p.block;
+  for(let y = 0; y < b.h; y += p.h) for(let x = 0; x < b.w; x += p.w)
+    w.clearRect(it.x + x + k[0], it.y + y + k[1], k[2], k[3]);
 }
 
 /* ---------------- гравець ----------------
@@ -450,7 +316,8 @@ function outline(cv){
 }
 
 /* ---------------- стан ---------------- */
-const player = { x:224, y:176, dir:0, animT:0, frame:0, moving:false };
+const player = { x:PORT.scene.spawn[0], y:PORT.scene.spawn[1],
+                 dir:0, animT:0, frame:0, moving:false };
 const keys = {};
 let camX = 0, camY = 0, animClock = 0;
 

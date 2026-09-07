@@ -421,94 +421,130 @@ const BUILTIN_MARKUP =
    "pieces": [
     {
      "name": "barrel",
-     "x": 263,
-     "y": 72,
-     "w": 14,
+     "x": 220,
+     "y": 14,
+     "w": 8,
      "h": 16,
+     "type": "prop",
      "block": [
-      2,
-      6,
+      1,
       10,
-      8
-     ],
-     "type": "prop"
+      6,
+      5
+     ]
     },
     {
      "name": "barrel2",
-     "x": 263,
-     "y": 88,
-     "w": 14,
-     "h": 16,
+     "x": 204,
+     "y": 13,
+     "w": 8,
+     "h": 17,
+     "type": "prop",
      "block": [
-      2,
+      1,
+      11,
       6,
-      10,
-      8
-     ],
-     "type": "prop"
+      5
+     ]
     },
     {
-     "name": "barrel3",
-     "x": 263,
-     "y": 104,
-     "w": 14,
-     "h": 15,
+     "name": "barrels",
+     "x": 265,
+     "y": 72,
+     "w": 6,
+     "h": 32,
+     "type": "prop",
      "block": [
-      2,
-      5,
-      10,
-      8
-     ],
-     "type": "prop"
+      1,
+      26,
+      4,
+      5
+     ]
     },
     {
      "name": "crate",
-     "x": 263,
-     "y": 16,
-     "w": 14,
-     "h": 15,
+     "x": 172,
+     "y": 18,
+     "w": 8,
+     "h": 12,
+     "type": "prop",
      "block": [
-      2,
+      1,
+      6,
+      6,
+      5
+     ]
+    },
+    {
+     "name": "crate2",
+     "x": 188,
+     "y": 19,
+     "w": 8,
+     "h": 11,
+     "type": "prop",
+     "block": [
+      1,
       5,
-      10,
-      8
-     ],
-     "type": "prop"
+      6,
+      5
+     ]
+    },
+    {
+     "name": "box",
+     "x": 264,
+     "y": 16,
+     "w": 8,
+     "h": 8,
+     "type": "prop",
+     "block": [
+      1,
+      2,
+      6,
+      5
+     ]
     },
     {
      "name": "chest",
-     "x": 263,
-     "y": 40,
-     "w": 14,
-     "h": 15,
+     "x": 264,
+     "y": 39,
+     "w": 8,
+     "h": 9,
+     "type": "prop",
      "block": [
-      2,
-      5,
-      10,
-      8
-     ],
-     "type": "prop"
+      1,
+      3,
+      6,
+      5
+     ]
     },
     {
-     "name": "sack",
-     "x": 263,
-     "y": 120,
-     "w": 15,
-     "h": 16,
+     "name": "sacks",
+     "x": 264,
+     "y": 121,
+     "w": 8,
+     "h": 23,
+     "type": "prop",
      "block": [
-      2,
+      1,
+      17,
       6,
-      11,
-      8
-     ],
-     "type": "prop"
+      5
+     ]
+    },
+    {
+     "name": "gold",
+     "x": 241,
+     "y": 110,
+     "w": 14,
+     "h": 9,
+     "type": "deco"
     },
     {
      "name": "ladder",
-     "x": 221,
-     "y": 128,
-     "w": 16,
-     "h": 26,
+     "x": 223,
+     "y": 132,
+     "w": 10,
+     "h": 17,
      "type": "deco"
     }
    ]
@@ -1223,114 +1259,174 @@ const BUILTIN_MARKUP =
    {
     "sheet": "props",
     "piece": "barrel2",
-    "x": 142,
-    "y": 152
+    "x": 136,
+    "y": 151
    },
    {
     "sheet": "props",
     "piece": "crate",
-    "x": 172,
-    "y": 152
+    "x": 150,
+    "y": 154
    },
    {
     "sheet": "props",
-    "piece": "sack",
-    "x": 206,
+    "piece": "box",
+    "x": 162,
+    "y": 158
+   },
+   {
+    "sheet": "props",
+    "piece": "sacks",
+    "x": 196,
     "y": 150
    },
    {
     "sheet": "props",
-    "piece": "barrel3",
-    "x": 242,
+    "piece": "barrel",
+    "x": 208,
     "y": 152
    },
    {
     "sheet": "props",
+    "piece": "crate2",
+    "x": 218,
+    "y": 155
+   },
+   {
+    "sheet": "props",
     "piece": "chest",
+    "x": 248,
+    "y": 157
+   },
+   {
+    "sheet": "props",
+    "piece": "barrel2",
+    "x": 262,
+    "y": 151
+   },
+   {
+    "sheet": "props",
+    "piece": "barrel",
     "x": 272,
     "y": 152
    },
    {
     "sheet": "props",
     "piece": "ladder",
-    "x": 150,
+    "x": 172,
     "y": 180
    },
    {
     "sheet": "props",
     "piece": "ladder",
-    "x": 258,
+    "x": 286,
     "y": 180
    },
    {
     "sheet": "props",
     "piece": "barrel",
-    "x": 292,
+    "x": 294,
     "y": 196
    },
    {
     "sheet": "props",
     "piece": "crate",
-    "x": 292,
-    "y": 226
+    "x": 294,
+    "y": 214
    },
    {
     "sheet": "props",
-    "piece": "sack",
-    "x": 292,
-    "y": 282
+    "piece": "sacks",
+    "x": 294,
+    "y": 240
    },
    {
     "sheet": "props",
     "piece": "barrel2",
+    "x": 294,
+    "y": 276
+   },
+   {
+    "sheet": "props",
+    "piece": "barrel",
     "x": 212,
     "y": 248
    },
    {
     "sheet": "props",
     "piece": "crate",
-    "x": 244,
-    "y": 248
+    "x": 224,
+    "y": 251
    },
    {
     "sheet": "props",
-    "piece": "ladder",
-    "x": 230,
-    "y": 276
-   },
-   {
-    "sheet": "props",
-    "piece": "chest",
-    "x": 150,
-    "y": 232
-   },
-   {
-    "sheet": "props",
-    "piece": "barrel",
-    "x": 168,
-    "y": 232
-   },
-   {
-    "sheet": "props",
-    "piece": "barrel3",
-    "x": 186,
-    "y": 232
-   },
-   {
-    "sheet": "props",
-    "piece": "sack",
-    "x": 150,
-    "y": 252
-   },
-   {
-    "sheet": "props",
-    "piece": "crate",
-    "x": 186,
+    "piece": "box",
+    "x": 236,
     "y": 254
    },
    {
     "sheet": "props",
     "piece": "barrel2",
+    "x": 250,
+    "y": 247
+   },
+   {
+    "sheet": "props",
+    "piece": "ladder",
+    "x": 268,
+    "y": 276
+   },
+   {
+    "sheet": "props",
+    "piece": "barrels",
+    "x": 150,
+    "y": 230
+   },
+   {
+    "sheet": "props",
+    "piece": "sacks",
+    "x": 160,
+    "y": 232
+   },
+   {
+    "sheet": "props",
+    "piece": "barrel",
+    "x": 172,
+    "y": 231
+   },
+   {
+    "sheet": "props",
+    "piece": "crate",
+    "x": 182,
+    "y": 234
+   },
+   {
+    "sheet": "props",
+    "piece": "chest",
+    "x": 192,
+    "y": 236
+   },
+   {
+    "sheet": "props",
+    "piece": "gold",
+    "x": 166,
+    "y": 258
+   },
+   {
+    "sheet": "props",
+    "piece": "barrel2",
+    "x": 150,
+    "y": 254
+   },
+   {
+    "sheet": "props",
+    "piece": "crate2",
+    "x": 180,
+    "y": 256
+   },
+   {
+    "sheet": "props",
+    "piece": "barrel",
     "x": 60,
     "y": 246
    },
@@ -1338,7 +1434,13 @@ const BUILTIN_MARKUP =
     "sheet": "props",
     "piece": "crate",
     "x": 104,
-    "y": 246
+    "y": 248
+   },
+   {
+    "sheet": "props",
+    "piece": "box",
+    "x": 118,
+    "y": 250
    },
    {
     "sheet": "woods",
@@ -1461,7 +1563,9 @@ const st = {
   clip: null,            // буфер для Ctrl+C / Ctrl+V
   measure: null,         // лінійка: {x0,y0,x1,y1}
   pick: null,            // {sheet, piece} — що ставимо у сцені
-  selItem: -1,
+  selObjs: [],           // вибрані речі сцени — самі об'єкти, не номери:
+                         // номери збиваються, щойно щось пересунеш по шарах
+  space: false,          // пробіл затиснуто — возимо полотно
   undo: [], redo: [],
 };
 const $ = id => document.getElementById(id);
@@ -1506,7 +1610,7 @@ function applySnap(json){
   const d = JSON.parse(json);
   for(const rec of d.pieces){ const s = sheetByName(rec.n); if(s) s.pieces = rec.p; }
   st.scene = d.scene;
-  st.sel = -1; st.selItem = -1;
+  st.sel = -1; st.selObjs = [];
   renderPanel(); draw();
 }
 function undo(){ if(!st.undo.length) return; st.redo.push(snapshot()); applySnap(st.undo.pop()); save(); }
@@ -1861,8 +1965,8 @@ function drawSceneTab(){
   frame(sp[0] - 4, sp[1] - 8, 8, 10, "#ffffff", [2,2]);
   label(sp[0] - 4, sp[1] - 8, "поява", "#fff");
 
-  S.items.forEach((it, i) => {
-    if(i !== st.selItem) return;
+  for(const it of st.selObjs){
+    if(st.scene.items.indexOf(it) < 0) continue;
     const b = itemBox(it);
     frame(it.x, it.y, b.w, b.h, "#ffd166");
     if(b.p && Array.isArray(b.p.floor))
@@ -1872,7 +1976,11 @@ function drawSceneTab(){
     if(b.p && b.p.block)
       frame(it.x + b.p.block[0], it.y + b.p.block[1], b.p.block[2], b.p.block[3], "#ff7a6b", [3,2]);
     label(it.x, it.y, (it.fill || it.piece) + "  " + it.x + "," + it.y + "  " + b.w + "×" + b.h, "#ffd166");
-  });
+  }
+  if(st.drag && st.drag.pickbox){
+    const b = norm(st.drag);
+    frame(b.x, b.y, b.w, b.h, "#9fe6ff", [4,3]);
+  }
   if(st.drag && st.drag.box && st.tab === "scene"){
     const b = norm(st.drag);
     frame(b.x, b.y, b.w, b.h, "#ffd166");
@@ -1897,6 +2005,33 @@ function drawItem(gg, it){
   gg.restore();
 }
 
+/* Клац має брати те, що видно, а не прямокутник спрайта. Інакше під
+   деревом ловиться пляма трави, під щоглою — весь корабель, і зрушити
+   потрібне неможливо. Тому дивимось у сам піксель аркуша. */
+function hitItem(it, px, py){
+  const b = itemBox(it);
+  if(!b.w) return false;
+  let lx = px - it.x, ly = py - it.y;
+  if(lx < 0 || ly < 0 || lx >= b.w || ly >= b.h) return false;
+  if(it.fill) return true;
+  if(it.fx) lx = b.w - 1 - lx;
+  if(it.fy) ly = b.h - 1 - ly;
+  const p = b.p, sh = sheetByName(it.sheet);
+  if(!sh || !sh.px) return true;
+  const sx = p.x + (lx % p.w), sy = p.y + (ly % p.h);
+  if(sx >= sh.w || sy >= sh.h) return false;
+  return sh.px.data[((sy * sh.w + sx) << 2) + 3] > 8;
+}
+/* Усе, що лежить під курсором, згори вниз. */
+function itemsAt(px, py){
+  const out = [];
+  const S = st.scene;
+  for(let i = S.items.length - 1; i >= 0; i--)
+    if(!S.items[i].lock && hitItem(S.items[i], px, py)) out.push(S.items[i]);
+  return out;
+}
+const isSel = it => st.selObjs.indexOf(it) >= 0;
+
 function norm(d){
   const x = Math.min(d.x0, d.x1), y = Math.min(d.y0, d.y1);
   return { x, y, w: Math.abs(d.x1 - d.x0) + 1, h: Math.abs(d.y1 - d.y0) + 1 };
@@ -1913,7 +2048,8 @@ cv.addEventListener("wheel", e => {
 
 cv.addEventListener("mousedown", e => {
   const p = toSheet(e);
-  if(e.button === 1 || e.button === 2 || st.tool === "hand" || e.shiftKey){
+  if(e.button === 1 || e.button === 2 || st.space ||
+     (st.tab === "sheets" && st.tool === "hand")){
     panning = { mx:e.clientX, my:e.clientY, px:st.panX, py:st.panY };
     return;
   }
@@ -1933,9 +2069,10 @@ addEventListener("mousemove", e => {
   else if(st.drag.ref){
     st.ref.x = p.x - st.drag.dx; st.ref.y = p.y - st.drag.dy; draw();
   }
-  else if(st.drag.move !== undefined){
-    const it = st.scene.items[st.drag.move]; if(!it) return;
-    it.x = snap(p.x - st.drag.dx); it.y = snap(p.y - st.drag.dy);
+  else if(st.drag.move){
+    const d = st.drag;
+    const ax = snap(p.x - d.dx), ay = snap(p.y - d.dy);
+    for(const b of d.base){ b.o.x = ax + b.dx; b.o.y = ay + b.dy; }
     draw();
   }
 });
@@ -1952,12 +2089,22 @@ addEventListener("mouseup", e => {
 function snap(v){ return st.snap > 1 ? Math.round(v / st.snap) * st.snap : Math.round(v); }
 
 function upScene(d){
-  if(!d.box || st.stool !== "rect") return;
+  if(!d.box) return;
   const b = norm(d);
-  if(b.w < 2 || b.h < 2) return;
+  if(d.pickbox){                       // рамка вибору
+    if(b.w < 3 && b.h < 3) return;
+    for(const it of st.scene.items){
+      if(it.lock) continue;
+      const q = itemBox(it); if(!q.w) continue;
+      if(it.x >= b.x && it.y >= b.y && it.x + q.w <= b.x + b.w && it.y + q.h <= b.y + b.h)
+        if(!isSel(it)) st.selObjs.push(it);
+    }
+    return;
+  }
+  if(st.stool !== "rect" || b.w < 2 || b.h < 2) return;
   pushUndo();
-  st.scene.items.unshift({ fill:st.fillCol, x:snap(b.x), y:snap(b.y), w:b.w, h:b.h, floor:true });
-  st.selItem = 0;
+  const it = { fill:st.fillCol, x:snap(b.x), y:snap(b.y), w:b.w, h:b.h, floor:true };
+  st.scene.items.unshift(it); st.selObjs = [it];
 }
 
 /* --- аркуші --- */
@@ -2017,38 +2164,58 @@ function upSheet(d){
 /* --- сцена --- */
 function downScene(e, p){
   const S = st.scene;
-  if(st.stool === "rect"){ st.drag = { box:true, x0:p.x, y0:p.y, x1:p.x, y1:p.y }; return; }
+  const under = itemsAt(p.x, p.y);
+
+  // Натиснув на річ — тягнеш її, хоч який інструмент увімкнено.
+  // Інструмент береться до уваги лише на порожньому місці: інакше
+  // «прямокутник» чи «референс» намертво перехоплюють усі клацання.
+  if(under.length){
+    let it = under[0];
+    if(e.altKey && under.length > 1){          // Alt — наступна під сподом
+      const cur = st.selObjs[0], k = under.indexOf(cur);
+      it = under[(k + 1) % under.length];
+    }
+    if(e.shiftKey){                            // Shift — додати чи прибрати
+      const k = st.selObjs.indexOf(it);
+      if(k >= 0) st.selObjs.splice(k, 1); else st.selObjs.push(it);
+      renderPanel(); draw(); return;
+    }
+    if(!isSel(it)) st.selObjs = [it];
+    pushUndo();
+    st.drag = { move:true, dx:p.x - it.x, dy:p.y - it.y, anchor:it,
+                base:st.selObjs.map(o => ({ o, dx:o.x - it.x, dy:o.y - it.y })) };
+    renderPanel(); draw(); return;
+  }
+
   if(st.stool === "ref"){
     if(st.ref){ pushUndo(); st.drag = { ref:1, dx:p.x - st.ref.x, dy:p.y - st.ref.y }; }
     return;
   }
-  for(let i = S.items.length - 1; i >= 0; i--){
-    const it = S.items[i], b = itemBox(it);
-    if(!b.w) continue;
-    if(p.x >= it.x && p.y >= it.y && p.x < it.x + b.w && p.y < it.y + b.h){
-      st.selItem = i; pushUndo();
-      st.drag = { move:i, dx:p.x - it.x, dy:p.y - it.y };
-      renderPanel(); draw(); return;
-    }
-  }
-  if(st.pick){
+  if(st.stool === "rect"){ st.drag = { box:true, x0:p.x, y0:p.y, x1:p.x, y1:p.y }; return; }
+
+  if(st.pick && !e.ctrlKey && !e.metaKey){
     const sh = sheetByName(st.pick.sheet);
     const q = sh && sh.pieces.find(z => z.name === st.pick.piece);
     if(q){
       pushUndo();
-      S.items.push({ sheet:st.pick.sheet, piece:st.pick.piece,
-                     x:snap(p.x - (q.w >> 1)), y:snap(p.y - (q.h >> 1)) });
-      st.selItem = S.items.length - 1;
+      const it = { sheet:st.pick.sheet, piece:st.pick.piece,
+                   x:snap(p.x - (q.w >> 1)), y:snap(p.y - (q.h >> 1)) };
+      S.items.push(it); st.selObjs = [it];
       renderPanel(); draw(); save(); return;
     }
   }
-  st.selItem = -1; renderPanel(); draw();
+  // порожнє місце й нічого не обрано — рамкою вибираємо гурт
+  st.drag = { box:true, pickbox:1, x0:p.x, y0:p.y, x1:p.x, y1:p.y };
+  if(!e.shiftKey) st.selObjs = [];
+  renderPanel(); draw();
 }
 
 /* ---------------- клавіші ---------------- */
+addEventListener("keyup", e => { if(e.code === "Space") st.space = false; });
 addEventListener("keydown", e => {
   if(/^(INPUT|TEXTAREA)$/.test(document.activeElement.tagName)) return;
   const k = e.key;
+  if(e.code === "Space"){ st.space = true; e.preventDefault(); }
   if((e.ctrlKey || e.metaKey) && k.toLowerCase() === "z"){ e.preventDefault(); undo(); return; }
   if((e.ctrlKey || e.metaKey) && k.toLowerCase() === "y"){ e.preventDefault(); redo(); return; }
   if(st.tab === "sheets"){
@@ -2065,13 +2232,22 @@ addEventListener("keydown", e => {
     const tools = { w:"wand", b:"box", f:"floor", r:"block", g:"grid", h:"hand" };
     if(tools[k.toLowerCase()]){ st.tool = tools[k.toLowerCase()]; renderPanel(); }
   } else {
-    const S = st.scene, it = S.items[st.selItem];
-    if(k === "Delete" && it){ pushUndo(); S.items.splice(st.selItem, 1); st.selItem = -1; renderPanel(); draw(); save(); }
+    const S = st.scene, it = st.selObjs[0];
+    if(k === "Delete" && st.selObjs.length){
+      pushUndo();
+      for(const o of st.selObjs){ const i = S.items.indexOf(o); if(i >= 0) S.items.splice(i, 1); }
+      st.selObjs = []; renderPanel(); draw(); save();
+    }
+    if(k === "Escape"){ st.selObjs = []; st.pick = null; renderPanel(); draw(); }
+    if((e.ctrlKey || e.metaKey) && k.toLowerCase() === "a"){
+      e.preventDefault(); st.selObjs = S.items.filter(o => !o.lock); renderPanel(); draw();
+    }
     if(it && k.startsWith("Arrow")){
       e.preventDefault(); pushUndo();
       const s = e.shiftKey ? st.snap : 1;
-      it.x += ((k === "ArrowRight") - (k === "ArrowLeft")) * s;
-      it.y += ((k === "ArrowDown") - (k === "ArrowUp")) * s;
+      const dx = ((k === "ArrowRight") - (k === "ArrowLeft")) * s;
+      const dy = ((k === "ArrowDown") - (k === "ArrowUp")) * s;
+      for(const o of st.selObjs){ o.x += dx; o.y += dy; }
       renderPanel(); draw(); save();
     }
     if(it && (k === "x" || k === "X" || k === "ч" || k === "Ч")){ pushUndo(); it.fx = !it.fx; renderPanel(); draw(); save(); }
@@ -2080,9 +2256,10 @@ addEventListener("keydown", e => {
     if(it && (e.ctrlKey || e.metaKey) && k.toLowerCase() === "d"){ e.preventDefault(); st.clip = it; pasteItem(); }
     if(it && (k === "[" || k === "]")){
       pushUndo();
-      const to = clamp(st.selItem + (k === "]" ? 1 : -1), 0, S.items.length - 1);
-      S.items.splice(to, 0, S.items.splice(st.selItem, 1)[0]);
-      st.selItem = to; renderPanel(); draw(); save();
+      const from = S.items.indexOf(it);
+      const to = clamp(from + (k === "]" ? 1 : -1), 0, S.items.length - 1);
+      S.items.splice(to, 0, S.items.splice(from, 1)[0]);
+      renderPanel(); draw(); save();
     }
   }
 });
@@ -2107,7 +2284,8 @@ function renderPanel(){
   const sh = sheet();
   $("stSel").textContent = st.tab === "sheets"
     ? (sh && sh.pieces[st.sel] ? sh.pieces[st.sel].name : "—")
-    : (st.scene.items[st.selItem] ? st.scene.items[st.selItem].piece : "—");
+    : st.selObjs.length > 1 ? st.selObjs.length + " шт."
+    : st.selObjs[0] ? (st.selObjs[0].fill ? "заливка" : st.selObjs[0].piece) : "—";
 }
 
 /* Тип шматка. Питається одразу, щойно шматок обведено: без нього гра не
@@ -2352,6 +2530,11 @@ function panelScene(){
      + "<div class='row tight'><label>колір</label><input type=text id=fillCol value='"
      + esc(st.fillCol) + "' style='width:86px'></div>";
 
+  h += '<div class="row"><button id="lockFills">🔒 Замкнути тло</button>'
+     + '<button id="unlockAll">🔓 Відімкнути все</button></div>'
+     + '<div class="hint">Тло — великі заливки трави й довгі смуги. Замкнене '
+     + "не хапається мишею, тож дрібницю поверх нього брати легко.</div>";
+
   h += "<h3>Прилипання</h3><div class='row'>";
   for(const v of [1, 8, 16, 32])
     h += '<button data-snap="' + v + '"' + (st.snap === v ? ' style="background:#ffd166;color:#20233a"' : "") + ">" + v + "</button>";
@@ -2388,15 +2571,16 @@ function panelScene(){
     h += "</div>";
   }
 
-  const cur = S.items[st.selItem];
+  const cur = st.selObjs[0];
   if(cur){
     const b = itemBox(cur);
-    h += "<h3>Вибране</h3><div class='row tight'>"
+    h += "<h3>Вибране" + (st.selObjs.length > 1 ? " (" + st.selObjs.length + " шт.)" : "") + "</h3><div class='row tight'>"
        + "<label>x</label><input type=number id=iX value=" + cur.x + ">"
        + "<label>y</label><input type=number id=iY value=" + cur.y + "></div>"
        + "<div class='row tight'><label>ш</label><input type=number id=iW value=" + b.w + " min=1>"
        + "<label>в</label><input type=number id=iH value=" + b.h + " min=1></div>"
        + '<div class="hint">Більший розмір — шматок повторюється, поки не заповнить.</div>'
+       + '<div class="row"><button id="iLock">' + (cur.lock ? "🔒 Замкнено" : "🔓 Вільне") + "</button></div>"
        + '<div class="row"><button id="iFx">' + (cur.fx ? "⇋ X ✓" : "⇋ X") + "</button>"
        + '<button id="iFy">' + (cur.fy ? "⇵ Y ✓" : "⇵ Y") + "</button>"
        + '<button id="iDup">⧉ Дублювати</button>'
@@ -2406,18 +2590,19 @@ function panelScene(){
   }
 
   h += "<h3>Покладено (" + S.items.length + ")</h3>";
-  if(S.items.length > 60)
-    h += '<div class="hint">Показано останні 60 — решта на місці, просто список був би нескінченний.</div>';
-  S.items.slice(-60).forEach((it, k) => {
-    const i = S.items.length - Math.min(60, S.items.length) + k;
-    h += '<div class="item' + (i === st.selItem ? " on" : "") + '" data-item="' + i + '">'
+  S.items.forEach((it, i) => {
+    h += '<div class="item' + (isSel(it) ? " on" : "") + '" data-item="' + i + '">'
+       + (it.lock ? "🔒 " : "")
        + (it.fill ? '<span class="mk" style="background:' + esc(it.fill) + '"></span>' : "")
        + '<span class="nm">' + esc(it.fill ? "заливка" : it.piece) + "</span>"
        + '<span class="rc">' + it.x + "," + it.y + "</span>"
        + '<button class="x" data-delitem="' + i + '">×</button></div>';
   });
-  h += '<div class="hint">Клац по палітрі, потім по сцені — покласти. Тягни — рухати. '
-     + "Delete — прибрати. [ і ] — нижче/вище. Стрілки — на піксель.</div>";
+  h += '<div class="hint">Тягнути можна завжди, хоч який інструмент увімкнено — '
+     + "інструмент діє лише на порожньому місці.<br>"
+     + "<b>Shift+клац</b> — додати до вибору, <b>Alt+клац</b> — узяти те, що під сподом, "
+     + "рамка по порожньому — вибрати гурт, <b>Ctrl+A</b> — усе, <b>Esc</b> — скинути.<br>"
+     + "Возити полотно — <b>пробіл</b> або середня кнопка.</div>";
   return h;
 }
 
@@ -2429,6 +2614,14 @@ function wireScene(){
   if($("sea")) $("sea").onchange = e => { pushUndo(); S.sea = e.target.value.trim(); draw(); save(); };
   $("panel").querySelectorAll("[data-snap]").forEach(el => el.onclick = () => {
     st.snap = +el.dataset.snap; renderPanel(); });
+  $("lockFills").onclick = () => { pushUndo();
+    let n = 0;
+    for(const it of S.items){ const b = itemBox(it);
+      if(it.fill || b.w * b.h > 6000){ it.lock = true; n++; } }
+    st.selObjs = []; toast("замкнено " + n); renderPanel(); draw(); save(); };
+  $("unlockAll").onclick = () => { pushUndo();
+    for(const it of S.items) delete it.lock;
+    toast("усе вільне"); renderPanel(); draw(); save(); };
   $("panel").querySelectorAll("[data-stool]").forEach(el => el.onclick = () => {
     st.stool = el.dataset.stool; renderPanel(); });
   if($("fillCol")) $("fillCol").onchange = e => { st.fillCol = e.target.value.trim(); };
@@ -2440,19 +2633,25 @@ function wireScene(){
   if($("refK"))    $("refK").onchange   = e => { st.ref.k = clamp(+e.target.value | 0, 1, 16); renderPanel(); draw(); };
   if($("refX"))    $("refX").onchange   = e => { st.ref.x = +e.target.value | 0; draw(); };
   if($("refY"))    $("refY").onchange   = e => { st.ref.y = +e.target.value | 0; draw(); };
-  const cur = S.items[st.selItem];
+  const cur = st.selObjs[0];
   if(cur){
     const inum = (id, fn) => { const el = $(id); if(el) el.onchange = e => {
       pushUndo(); fn(+e.target.value | 0); renderPanel(); draw(); save(); }; };
     inum("iX", v => cur.x = v); inum("iY", v => cur.y = v);
     inum("iW", v => cur.w = Math.max(1, v)); inum("iH", v => cur.h = Math.max(1, v));
-    $("iDel").onclick = () => { pushUndo(); S.items.splice(st.selItem, 1); st.selItem = -1;
-      renderPanel(); draw(); save(); };
+    $("iDel").onclick = () => { pushUndo();
+      for(const o of st.selObjs){ const i = S.items.indexOf(o); if(i >= 0) S.items.splice(i, 1); }
+      st.selObjs = []; renderPanel(); draw(); save(); };
     const move = dir => { pushUndo();
-      const to = clamp(st.selItem + dir, 0, S.items.length - 1);
-      S.items.splice(to, 0, S.items.splice(st.selItem, 1)[0]);
-      st.selItem = to; renderPanel(); draw(); save(); };
+      const from = S.items.indexOf(cur);
+      const to = clamp(from + dir, 0, S.items.length - 1);
+      S.items.splice(to, 0, S.items.splice(from, 1)[0]);
+      renderPanel(); draw(); save(); };
     $("iUp").onclick = () => move(1); $("iDown").onclick = () => move(-1);
+    $("iLock").onclick = () => { pushUndo();
+      const v = !cur.lock;
+      for(const o of st.selObjs) o.lock = v || undefined;
+      renderPanel(); draw(); save(); };
     $("iFx").onclick = () => { pushUndo(); cur.fx = !cur.fx; renderPanel(); draw(); save(); };
     $("iFy").onclick = () => { pushUndo(); cur.fy = !cur.fy; renderPanel(); draw(); save(); };
     $("iDup").onclick = () => { st.clip = cur; pasteItem(); };
@@ -2463,15 +2662,24 @@ function wireScene(){
   }
   $("panel").querySelectorAll("[data-pick]").forEach(el => {
     const [sn, pn] = el.dataset.pick.split("|");
-    el.onclick = () => { st.pick = { sheet:sn, piece:pn }; renderPanel(); };
+    el.onclick = () => {
+      st.pick = (st.pick && st.pick.sheet === sn && st.pick.piece === pn)
+        ? null : { sheet:sn, piece:pn };
+      renderPanel();
+    };
   });
   $("panel").querySelectorAll("[data-item]").forEach(el => el.onclick = ev => {
     if(ev.target.dataset.delitem !== undefined) return;
-    st.selItem = +el.dataset.item; renderPanel(); draw();
+    const it = S.items[+el.dataset.item];
+    if(ev.shiftKey){ const k = st.selObjs.indexOf(it); if(k >= 0) st.selObjs.splice(k, 1); else st.selObjs.push(it); }
+    else st.selObjs = [it];
+    renderPanel(); draw();
   });
   $("panel").querySelectorAll("[data-delitem]").forEach(el => el.onclick = ev => {
     ev.stopPropagation(); pushUndo();
-    S.items.splice(+el.dataset.delitem, 1); st.selItem = -1;
+    const it = S.items[+el.dataset.delitem];
+    S.items.splice(+el.dataset.delitem, 1);
+    const k = st.selObjs.indexOf(it); if(k >= 0) st.selObjs.splice(k, 1);
     renderPanel(); draw(); save();
   });
 }
@@ -2556,7 +2764,7 @@ function pasteItem(){
   pushUndo();
   const c = JSON.parse(JSON.stringify(st.clip));
   c.x += 8; c.y += 8;
-  st.scene.items.push(c); st.selItem = st.scene.items.length - 1;
+  st.scene.items.push(c); st.selObjs = [c];
   renderPanel(); draw(); save();
 }
 
@@ -2587,7 +2795,7 @@ $("btnFit").onclick = fit;
 $("btnWipe").onclick = () => {
   if(!confirm("Прибрати всі аркуші, шматки й сцену?")) return;
   st.sheets = []; st.scene = { w:432, h:408, sea:"#3f6cc8", spawn:[224,176], items:[] };
-  st.sel = st.selItem = -1; st.cur = 0;
+  st.sel = -1; st.selObjs = []; st.cur = 0;
   localStorage.removeItem(KEY); renderPanel(); draw();
 };
 

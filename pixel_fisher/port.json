@@ -240,94 +240,130 @@
    "pieces": [
     {
      "name": "barrel",
-     "x": 263,
-     "y": 72,
-     "w": 14,
+     "x": 220,
+     "y": 14,
+     "w": 8,
      "h": 16,
+     "type": "prop",
      "block": [
-      2,
-      6,
+      1,
       10,
-      8
-     ],
-     "type": "prop"
+      6,
+      5
+     ]
     },
     {
      "name": "barrel2",
-     "x": 263,
-     "y": 88,
-     "w": 14,
-     "h": 16,
+     "x": 204,
+     "y": 13,
+     "w": 8,
+     "h": 17,
+     "type": "prop",
      "block": [
-      2,
+      1,
+      11,
       6,
-      10,
-      8
-     ],
-     "type": "prop"
+      5
+     ]
     },
     {
-     "name": "barrel3",
-     "x": 263,
-     "y": 104,
-     "w": 14,
-     "h": 15,
+     "name": "barrels",
+     "x": 265,
+     "y": 72,
+     "w": 6,
+     "h": 32,
+     "type": "prop",
      "block": [
-      2,
-      5,
-      10,
-      8
-     ],
-     "type": "prop"
+      1,
+      26,
+      4,
+      5
+     ]
     },
     {
      "name": "crate",
-     "x": 263,
-     "y": 16,
-     "w": 14,
-     "h": 15,
+     "x": 172,
+     "y": 18,
+     "w": 8,
+     "h": 12,
+     "type": "prop",
      "block": [
-      2,
+      1,
+      6,
+      6,
+      5
+     ]
+    },
+    {
+     "name": "crate2",
+     "x": 188,
+     "y": 19,
+     "w": 8,
+     "h": 11,
+     "type": "prop",
+     "block": [
+      1,
       5,
-      10,
-      8
-     ],
-     "type": "prop"
+      6,
+      5
+     ]
+    },
+    {
+     "name": "box",
+     "x": 264,
+     "y": 16,
+     "w": 8,
+     "h": 8,
+     "type": "prop",
+     "block": [
+      1,
+      2,
+      6,
+      5
+     ]
     },
     {
      "name": "chest",
-     "x": 263,
-     "y": 40,
-     "w": 14,
-     "h": 15,
+     "x": 264,
+     "y": 39,
+     "w": 8,
+     "h": 9,
+     "type": "prop",
      "block": [
-      2,
-      5,
-      10,
-      8
-     ],
-     "type": "prop"
+      1,
+      3,
+      6,
+      5
+     ]
     },
     {
-     "name": "sack",
-     "x": 263,
-     "y": 120,
-     "w": 15,
-     "h": 16,
+     "name": "sacks",
+     "x": 264,
+     "y": 121,
+     "w": 8,
+     "h": 23,
+     "type": "prop",
      "block": [
-      2,
+      1,
+      17,
       6,
-      11,
-      8
-     ],
-     "type": "prop"
+      5
+     ]
+    },
+    {
+     "name": "gold",
+     "x": 241,
+     "y": 110,
+     "w": 14,
+     "h": 9,
+     "type": "deco"
     },
     {
      "name": "ladder",
-     "x": 221,
-     "y": 128,
-     "w": 16,
-     "h": 26,
+     "x": 223,
+     "y": 132,
+     "w": 10,
+     "h": 17,
      "type": "deco"
     }
    ]
@@ -1042,114 +1078,174 @@
    {
     "sheet": "props",
     "piece": "barrel2",
-    "x": 142,
-    "y": 152
+    "x": 136,
+    "y": 151
    },
    {
     "sheet": "props",
     "piece": "crate",
-    "x": 172,
-    "y": 152
+    "x": 150,
+    "y": 154
    },
    {
     "sheet": "props",
-    "piece": "sack",
-    "x": 206,
+    "piece": "box",
+    "x": 162,
+    "y": 158
+   },
+   {
+    "sheet": "props",
+    "piece": "sacks",
+    "x": 196,
     "y": 150
    },
    {
     "sheet": "props",
-    "piece": "barrel3",
-    "x": 242,
+    "piece": "barrel",
+    "x": 208,
     "y": 152
    },
    {
     "sheet": "props",
+    "piece": "crate2",
+    "x": 218,
+    "y": 155
+   },
+   {
+    "sheet": "props",
     "piece": "chest",
+    "x": 248,
+    "y": 157
+   },
+   {
+    "sheet": "props",
+    "piece": "barrel2",
+    "x": 262,
+    "y": 151
+   },
+   {
+    "sheet": "props",
+    "piece": "barrel",
     "x": 272,
     "y": 152
    },
    {
     "sheet": "props",
     "piece": "ladder",
-    "x": 150,
+    "x": 172,
     "y": 180
    },
    {
     "sheet": "props",
     "piece": "ladder",
-    "x": 258,
+    "x": 286,
     "y": 180
    },
    {
     "sheet": "props",
     "piece": "barrel",
-    "x": 292,
+    "x": 294,
     "y": 196
    },
    {
     "sheet": "props",
     "piece": "crate",
-    "x": 292,
-    "y": 226
+    "x": 294,
+    "y": 214
    },
    {
     "sheet": "props",
-    "piece": "sack",
-    "x": 292,
-    "y": 282
+    "piece": "sacks",
+    "x": 294,
+    "y": 240
    },
    {
     "sheet": "props",
     "piece": "barrel2",
+    "x": 294,
+    "y": 276
+   },
+   {
+    "sheet": "props",
+    "piece": "barrel",
     "x": 212,
     "y": 248
    },
    {
     "sheet": "props",
     "piece": "crate",
-    "x": 244,
-    "y": 248
+    "x": 224,
+    "y": 251
    },
    {
     "sheet": "props",
-    "piece": "ladder",
-    "x": 230,
-    "y": 276
-   },
-   {
-    "sheet": "props",
-    "piece": "chest",
-    "x": 150,
-    "y": 232
-   },
-   {
-    "sheet": "props",
-    "piece": "barrel",
-    "x": 168,
-    "y": 232
-   },
-   {
-    "sheet": "props",
-    "piece": "barrel3",
-    "x": 186,
-    "y": 232
-   },
-   {
-    "sheet": "props",
-    "piece": "sack",
-    "x": 150,
-    "y": 252
-   },
-   {
-    "sheet": "props",
-    "piece": "crate",
-    "x": 186,
+    "piece": "box",
+    "x": 236,
     "y": 254
    },
    {
     "sheet": "props",
     "piece": "barrel2",
+    "x": 250,
+    "y": 247
+   },
+   {
+    "sheet": "props",
+    "piece": "ladder",
+    "x": 268,
+    "y": 276
+   },
+   {
+    "sheet": "props",
+    "piece": "barrels",
+    "x": 150,
+    "y": 230
+   },
+   {
+    "sheet": "props",
+    "piece": "sacks",
+    "x": 160,
+    "y": 232
+   },
+   {
+    "sheet": "props",
+    "piece": "barrel",
+    "x": 172,
+    "y": 231
+   },
+   {
+    "sheet": "props",
+    "piece": "crate",
+    "x": 182,
+    "y": 234
+   },
+   {
+    "sheet": "props",
+    "piece": "chest",
+    "x": 192,
+    "y": 236
+   },
+   {
+    "sheet": "props",
+    "piece": "gold",
+    "x": 166,
+    "y": 258
+   },
+   {
+    "sheet": "props",
+    "piece": "barrel2",
+    "x": 150,
+    "y": 254
+   },
+   {
+    "sheet": "props",
+    "piece": "crate2",
+    "x": 180,
+    "y": 256
+   },
+   {
+    "sheet": "props",
+    "piece": "barrel",
     "x": 60,
     "y": 246
    },
@@ -1157,7 +1253,13 @@
     "sheet": "props",
     "piece": "crate",
     "x": 104,
-    "y": 246
+    "y": 248
+   },
+   {
+    "sheet": "props",
+    "piece": "box",
+    "x": 118,
+    "y": 250
    },
    {
     "sheet": "woods",

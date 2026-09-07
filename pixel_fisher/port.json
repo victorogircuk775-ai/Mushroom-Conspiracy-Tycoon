@@ -17,7 +17,8 @@
       2,
       32,
       28
-     ]
+     ],
+     "type": "floor"
     },
     {
      "name": "dock_h_mid",
@@ -30,7 +31,8 @@
       2,
       32,
       28
-     ]
+     ],
+     "type": "floor"
     },
     {
      "name": "dock_h_cap_r",
@@ -43,7 +45,8 @@
       2,
       32,
       28
-     ]
+     ],
+     "type": "floor"
     },
     {
      "name": "dock_v",
@@ -56,21 +59,24 @@
       0,
       32,
       32
-     ]
+     ],
+     "type": "floor"
     },
     {
      "name": "pile",
      "x": 160,
      "y": 56,
      "w": 24,
-     "h": 29
+     "h": 29,
+     "type": "deco"
     },
     {
      "name": "pile2",
      "x": 192,
      "y": 56,
      "w": 24,
-     "h": 29
+     "h": 29,
+     "type": "deco"
     },
     {
      "name": "stone",
@@ -83,21 +89,24 @@
       0,
       14,
       20
-     ]
+     ],
+     "type": "floor"
     },
     {
      "name": "stone_brick",
      "x": 164,
      "y": 150,
      "w": 16,
-     "h": 20
+     "h": 20,
+     "type": "deco"
     },
     {
      "name": "arch",
      "x": 46,
      "y": 254,
      "w": 28,
-     "h": 50
+     "h": 50,
+     "type": "deco"
     }
    ]
   },
@@ -110,7 +119,8 @@
      "x": 0,
      "y": 0,
      "w": 112,
-     "h": 280
+     "h": 280,
+     "type": "deco"
     }
    ]
   },
@@ -123,7 +133,8 @@
      "x": 0,
      "y": 0,
      "w": 112,
-     "h": 280
+     "h": 280,
+     "type": "deco"
     }
    ]
   },
@@ -137,7 +148,8 @@
      "y": 100,
      "w": 78,
      "h": 75,
-     "floor": "alpha"
+     "floor": "alpha",
+     "type": "shape"
     },
     {
      "name": "blob_pink",
@@ -145,70 +157,80 @@
      "y": 24,
      "w": 66,
      "h": 65,
-     "floor": "alpha"
+     "floor": "alpha",
+     "type": "shape"
     },
     {
      "name": "tree_big",
      "x": 275,
      "y": 10,
      "w": 59,
-     "h": 70
+     "h": 70,
+     "type": "deco"
     },
     {
      "name": "tree_bush",
      "x": 275,
      "y": 92,
      "w": 28,
-     "h": 36
+     "h": 36,
+     "type": "deco"
     },
     {
      "name": "tree_pine",
      "x": 308,
      "y": 97,
      "w": 25,
-     "h": 31
+     "h": 31,
+     "type": "deco"
     },
     {
      "name": "rock_big",
      "x": 231,
      "y": 80,
      "w": 19,
-     "h": 16
+     "h": 16,
+     "type": "deco"
     },
     {
      "name": "rock_sm",
      "x": 224,
      "y": 36,
      "w": 16,
-     "h": 12
+     "h": 12,
+     "type": "deco"
     },
     {
      "name": "stump",
      "x": 240,
      "y": 98,
      "w": 16,
-     "h": 13
+     "h": 13,
+     "type": "deco"
     },
     {
      "name": "flower_y",
      "x": 81,
      "y": 87,
      "w": 14,
-     "h": 7
+     "h": 7,
+     "type": "deco"
     },
     {
      "name": "flower_p",
      "x": 97,
      "y": 87,
      "w": 14,
-     "h": 7
+     "h": 7,
+     "type": "deco"
     },
     {
      "name": "tuft",
      "x": 112,
      "y": 80,
      "w": 7,
-     "h": 8
+     "h": 8,
+     "type": "deco"
     }
    ]
   },
@@ -227,7 +249,8 @@
       6,
       10,
       8
-     ]
+     ],
+     "type": "prop"
     },
     {
      "name": "barrel2",
@@ -240,7 +263,8 @@
       6,
       10,
       8
-     ]
+     ],
+     "type": "prop"
     },
     {
      "name": "barrel3",
@@ -253,7 +277,8 @@
       5,
       10,
       8
-     ]
+     ],
+     "type": "prop"
     },
     {
      "name": "crate",
@@ -266,7 +291,8 @@
       5,
       10,
       8
-     ]
+     ],
+     "type": "prop"
     },
     {
      "name": "chest",
@@ -279,7 +305,8 @@
       5,
       10,
       8
-     ]
+     ],
+     "type": "prop"
     },
     {
      "name": "sack",
@@ -292,14 +319,16 @@
       6,
       11,
       8
-     ]
+     ],
+     "type": "prop"
     },
     {
      "name": "ladder",
      "x": 221,
      "y": 128,
      "w": 16,
-     "h": 26
+     "h": 26,
+     "type": "deco"
     }
    ]
   }

@@ -1,0 +1,76 @@
+# -*- coding: utf-8 -*-
+"""Вкладає картинки й шрифт у voyage/voyage_01.html.
+
+Гра — один файл, усе сидить усередині в base64. Аркуші паків у репозиторії
+не лежать (ліцензія Minifantasy забороняє роздавати ассети окремо), тому
+скрипту треба показати, де розпаковані паки:
+
+    python3 tools/voyage_assets.py ~/packs
+
+де в ~/packs лежать:
+    Minifantasy_ShipsAndDocks_Assets/...   (Minifantasy — Ships and Docks)
+    free_pixel_16_woods.png                (pixel_16_woods v2 free)
+
+Шрифт береться з репозиторію: assets/ui/mushroom_pixel.ttf.
+Скрипт міняє лише блок між /* ASSETS-BEGIN */ і /* ASSETS-END */ та
+підстановку __FONT__, решту файлу не чіпає — його можна правити руками.
+"""
+import base64, pathlib, re, sys
+
+ROOT = pathlib.Path(__file__).resolve().parent.parent
+GAME = ROOT / "voyage" / "voyage_01.html"
+FONT = ROOT / "assets" / "ui" / "mushroom_pixel.ttf"
+
+# ім'я в грі -> шлях усередині теки з паками
+SHEETS = {
+    "docks":      "Minifantasy_ShipsAndDocks_Assets/Tileset/Docks/Docks.png",
+    "ship":       "Minifantasy_ShipsAndDocks_Assets/Premade Ships/Premade Ship 1/"
+                  "PremadeShip1_Assembled.png",
+    "shipShadow": "Minifantasy_ShipsAndDocks_Assets/Premade Ships/Premade Ship 1/"
+                  "PremadeShip1_shiphulkshadow.png",
+    "props":      "Minifantasy_ShipsAndDocks_Assets/Tileset/Props/General Props/props.png",
+    "lamp":       "Minifantasy_ShipsAndDocks_Assets/Tileset/Props/Lamp/Lamp.png",
+    "woods":      "free_pixel_16_woods.png",
+}
+
+
+def find(base: pathlib.Path, rel: str) -> pathlib.Path:
+    """Шукає файл за відносним шляхом, а як нема — за самою назвою."""
+    p = base / rel
+    if p.exists():
+        return p
+    hits = list(base.rglob(pathlib.PurePath(rel).name))
+    if not hits:
+        raise SystemExit("не знайшов %s у %s" % (rel, base))
+    return hits[0]
+
+
+def data_url(path: pathlib.Path, mime: str) -> str:
+    return "data:%s;base64,%s" % (mime, base64.b64encode(path.read_bytes()).decode())
+
+
+def main() -> None:
+    if len(sys.argv) < 2:
+        raise SystemExit(__doc__)
+    base = pathlib.Path(sys.argv[1]).expanduser()
+    html = GAME.read_text(encoding="utf-8")
+
+    lines = []
+    for name, rel in SHEETS.items():
+        path = find(base, rel)
+        lines.append('  %s: "%s",' % (name, data_url(path, "image/png")))
+        print("%-11s %s" % (name, path.name))
+    block = "/* ASSETS-BEGIN */\n" + "\n".join(lines) + "\n/* ASSETS-END */"
+    html = re.sub(r"/\* ASSETS-BEGIN \*/.*?/\* ASSETS-END \*/", lambda m: block,
+                  html, flags=re.S)
+
+    if "__FONT__" in html:
+        html = html.replace("__FONT__", data_url(FONT, "font/ttf"))
+        print("шрифт      %s" % FONT.name)
+
+    GAME.write_text(html, encoding="utf-8")
+    print("готово: %s, %.0f КБ" % (GAME.name, GAME.stat().st_size / 1024))
+
+
+if __name__ == "__main__":
+    main()

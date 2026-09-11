@@ -1,0 +1,1362 @@
+{
+ "format": "pixelfisher-markup",
+ "version": 1,
+ "sheets": {
+  "docks": {
+   "w": 280,
+   "h": 312,
+   "pieces": [
+    {
+     "name": "dock_h_cap_l",
+     "x": 11,
+     "y": 33,
+     "w": 33,
+     "h": 52,
+     "floor": [
+      1,
+      2,
+      32,
+      28
+     ],
+     "type": "floor"
+    },
+    {
+     "name": "dock_h_mid",
+     "x": 44,
+     "y": 33,
+     "w": 32,
+     "h": 52,
+     "floor": [
+      0,
+      2,
+      32,
+      28
+     ],
+     "type": "floor"
+    },
+    {
+     "name": "dock_h_cap_r",
+     "x": 76,
+     "y": 33,
+     "w": 33,
+     "h": 52,
+     "floor": [
+      0,
+      2,
+      32,
+      28
+     ],
+     "type": "floor"
+    },
+    {
+     "name": "dock_v",
+     "x": 120,
+     "y": 32,
+     "w": 32,
+     "h": 32,
+     "floor": [
+      0,
+      0,
+      32,
+      32
+     ],
+     "type": "floor"
+    },
+    {
+     "name": "pile",
+     "x": 160,
+     "y": 56,
+     "w": 24,
+     "h": 29,
+     "type": "deco"
+    },
+    {
+     "name": "pile2",
+     "x": 192,
+     "y": 56,
+     "w": 24,
+     "h": 29,
+     "type": "deco"
+    },
+    {
+     "name": "stone",
+     "x": 165,
+     "y": 124,
+     "w": 14,
+     "h": 20,
+     "floor": [
+      0,
+      0,
+      14,
+      20
+     ],
+     "type": "floor"
+    },
+    {
+     "name": "stone_brick",
+     "x": 164,
+     "y": 150,
+     "w": 16,
+     "h": 20,
+     "type": "deco"
+    },
+    {
+     "name": "arch",
+     "x": 46,
+     "y": 254,
+     "w": 28,
+     "h": 50,
+     "type": "deco"
+    }
+   ]
+  },
+  "ship": {
+   "w": 112,
+   "h": 280,
+   "pieces": [
+    {
+     "name": "ship",
+     "x": 0,
+     "y": 0,
+     "w": 112,
+     "h": 280,
+     "type": "deco"
+    }
+   ]
+  },
+  "shipShadow": {
+   "w": 112,
+   "h": 280,
+   "pieces": [
+    {
+     "name": "shadow",
+     "x": 0,
+     "y": 0,
+     "w": 112,
+     "h": 280,
+     "type": "deco"
+    }
+   ]
+  },
+  "woods": {
+   "w": 352,
+   "h": 192,
+   "pieces": [
+    {
+     "name": "blob_dirt",
+     "x": 17,
+     "y": 100,
+     "w": 78,
+     "h": 75,
+     "floor": "alpha",
+     "type": "shape"
+    },
+    {
+     "name": "blob_pink",
+     "x": 23,
+     "y": 24,
+     "w": 66,
+     "h": 65,
+     "floor": "alpha",
+     "type": "shape"
+    },
+    {
+     "name": "tree_big",
+     "x": 275,
+     "y": 10,
+     "w": 59,
+     "h": 70,
+     "type": "deco"
+    },
+    {
+     "name": "tree_bush",
+     "x": 275,
+     "y": 92,
+     "w": 28,
+     "h": 36,
+     "type": "deco"
+    },
+    {
+     "name": "tree_pine",
+     "x": 308,
+     "y": 97,
+     "w": 25,
+     "h": 31,
+     "type": "deco"
+    },
+    {
+     "name": "rock_big",
+     "x": 231,
+     "y": 80,
+     "w": 19,
+     "h": 16,
+     "type": "deco"
+    },
+    {
+     "name": "rock_sm",
+     "x": 224,
+     "y": 36,
+     "w": 16,
+     "h": 12,
+     "type": "deco"
+    },
+    {
+     "name": "stump",
+     "x": 240,
+     "y": 98,
+     "w": 16,
+     "h": 13,
+     "type": "deco"
+    },
+    {
+     "name": "flower_y",
+     "x": 81,
+     "y": 87,
+     "w": 14,
+     "h": 7,
+     "type": "deco"
+    },
+    {
+     "name": "flower_p",
+     "x": 97,
+     "y": 87,
+     "w": 14,
+     "h": 7,
+     "type": "deco"
+    },
+    {
+     "name": "tuft",
+     "x": 112,
+     "y": 80,
+     "w": 7,
+     "h": 8,
+     "type": "deco"
+    }
+   ]
+  },
+  "props": {
+   "w": 288,
+   "h": 176,
+   "pieces": [
+    {
+     "name": "barrel",
+     "x": 220,
+     "y": 14,
+     "w": 8,
+     "h": 16,
+     "type": "prop",
+     "block": [
+      1,
+      10,
+      6,
+      5
+     ]
+    },
+    {
+     "name": "barrel2",
+     "x": 204,
+     "y": 13,
+     "w": 8,
+     "h": 17,
+     "type": "prop",
+     "block": [
+      1,
+      11,
+      6,
+      5
+     ]
+    },
+    {
+     "name": "barrels",
+     "x": 265,
+     "y": 72,
+     "w": 6,
+     "h": 32,
+     "type": "prop",
+     "block": [
+      1,
+      26,
+      4,
+      5
+     ]
+    },
+    {
+     "name": "crate",
+     "x": 172,
+     "y": 18,
+     "w": 8,
+     "h": 12,
+     "type": "prop",
+     "block": [
+      1,
+      6,
+      6,
+      5
+     ]
+    },
+    {
+     "name": "crate2",
+     "x": 188,
+     "y": 19,
+     "w": 8,
+     "h": 11,
+     "type": "prop",
+     "block": [
+      1,
+      5,
+      6,
+      5
+     ]
+    },
+    {
+     "name": "box",
+     "x": 264,
+     "y": 16,
+     "w": 8,
+     "h": 8,
+     "type": "prop",
+     "block": [
+      1,
+      2,
+      6,
+      5
+     ]
+    },
+    {
+     "name": "chest",
+     "x": 264,
+     "y": 39,
+     "w": 8,
+     "h": 9,
+     "type": "prop",
+     "block": [
+      1,
+      3,
+      6,
+      5
+     ]
+    },
+    {
+     "name": "sacks",
+     "x": 264,
+     "y": 121,
+     "w": 8,
+     "h": 23,
+     "type": "prop",
+     "block": [
+      1,
+      17,
+      6,
+      5
+     ]
+    },
+    {
+     "name": "gold",
+     "x": 241,
+     "y": 110,
+     "w": 14,
+     "h": 9,
+     "type": "deco"
+    },
+    {
+     "name": "ladder",
+     "x": 223,
+     "y": 132,
+     "w": 10,
+     "h": 17,
+     "type": "deco"
+    }
+   ]
+  }
+ },
+ "scene": {
+  "w": 432,
+  "h": 408,
+  "pad": 64,
+  "sea": "#3f6cc8",
+  "spawn": [
+   224,
+   176
+  ],
+  "items": [
+   {
+    "fill": "#59c135",
+    "x": -64,
+    "y": -86,
+    "w": 54,
+    "h": 52,
+    "floor": true
+   },
+   {
+    "fill": "#59c135",
+    "x": -64,
+    "y": -52,
+    "w": 64,
+    "h": 52,
+    "floor": true
+   },
+   {
+    "fill": "#59c135",
+    "x": -64,
+    "y": -18,
+    "w": 54,
+    "h": 52,
+    "floor": true
+   },
+   {
+    "fill": "#59c135",
+    "x": -64,
+    "y": 16,
+    "w": 64,
+    "h": 52,
+    "floor": true
+   },
+   {
+    "fill": "#59c135",
+    "x": -64,
+    "y": 50,
+    "w": 54,
+    "h": 52,
+    "floor": true
+   },
+   {
+    "fill": "#59c135",
+    "x": -64,
+    "y": 84,
+    "w": 64,
+    "h": 52,
+    "floor": true
+   },
+   {
+    "fill": "#59c135",
+    "x": -64,
+    "y": 118,
+    "w": 54,
+    "h": 52,
+    "floor": true
+   },
+   {
+    "fill": "#59c135",
+    "x": -64,
+    "y": 152,
+    "w": 64,
+    "h": 52,
+    "floor": true
+   },
+   {
+    "fill": "#59c135",
+    "x": -64,
+    "y": 186,
+    "w": 54,
+    "h": 52,
+    "floor": true
+   },
+   {
+    "fill": "#59c135",
+    "x": -64,
+    "y": 220,
+    "w": 64,
+    "h": 52,
+    "floor": true
+   },
+   {
+    "fill": "#59c135",
+    "x": -64,
+    "y": 254,
+    "w": 54,
+    "h": 52,
+    "floor": true
+   },
+   {
+    "fill": "#59c135",
+    "x": -64,
+    "y": 288,
+    "w": 64,
+    "h": 52,
+    "floor": true
+   },
+   {
+    "fill": "#59c135",
+    "x": -64,
+    "y": 322,
+    "w": 54,
+    "h": 52,
+    "floor": true
+   },
+   {
+    "fill": "#59c135",
+    "x": -64,
+    "y": 356,
+    "w": 64,
+    "h": 52,
+    "floor": true
+   },
+   {
+    "fill": "#59c135",
+    "x": -64,
+    "y": 390,
+    "w": 54,
+    "h": 52,
+    "floor": true
+   },
+   {
+    "fill": "#59c135",
+    "x": -64,
+    "y": 424,
+    "w": 64,
+    "h": 52,
+    "floor": true
+   },
+   {
+    "fill": "#59c135",
+    "x": -64,
+    "y": 458,
+    "w": 54,
+    "h": 52,
+    "floor": true
+   },
+   {
+    "fill": "#59c135",
+    "x": -38,
+    "y": 394,
+    "w": 54,
+    "h": 536,
+    "floor": true
+   },
+   {
+    "fill": "#59c135",
+    "x": -4,
+    "y": 402,
+    "w": 54,
+    "h": 536,
+    "floor": true
+   },
+   {
+    "fill": "#59c135",
+    "x": 30,
+    "y": 394,
+    "w": 54,
+    "h": 536,
+    "floor": true
+   },
+   {
+    "fill": "#59c135",
+    "x": 64,
+    "y": 402,
+    "w": 54,
+    "h": 536,
+    "floor": true
+   },
+   {
+    "fill": "#59c135",
+    "x": 98,
+    "y": 394,
+    "w": 54,
+    "h": 536,
+    "floor": true
+   },
+   {
+    "fill": "#59c135",
+    "x": 132,
+    "y": 402,
+    "w": 54,
+    "h": 536,
+    "floor": true
+   },
+   {
+    "fill": "#59c135",
+    "x": 166,
+    "y": 394,
+    "w": 54,
+    "h": 536,
+    "floor": true
+   },
+   {
+    "fill": "#59c135",
+    "x": 200,
+    "y": 402,
+    "w": 54,
+    "h": 536,
+    "floor": true
+   },
+   {
+    "fill": "#59c135",
+    "x": 234,
+    "y": 394,
+    "w": 54,
+    "h": 536,
+    "floor": true
+   },
+   {
+    "fill": "#59c135",
+    "x": 248,
+    "y": 428,
+    "w": 54,
+    "h": 536,
+    "floor": true
+   },
+   {
+    "fill": "#59c135",
+    "x": 248,
+    "y": 462,
+    "w": 54,
+    "h": 536,
+    "floor": true
+   },
+   {
+    "fill": "#59c135",
+    "x": 248,
+    "y": 496,
+    "w": 54,
+    "h": 536,
+    "floor": true
+   },
+   {
+    "fill": "#59c135",
+    "x": 248,
+    "y": 530,
+    "w": 54,
+    "h": 536,
+    "floor": true
+   },
+   {
+    "sheet": "woods",
+    "piece": "blob_dirt",
+    "x": -50,
+    "y": -98
+   },
+   {
+    "sheet": "woods",
+    "piece": "blob_dirt",
+    "x": -40,
+    "y": -64
+   },
+   {
+    "sheet": "woods",
+    "piece": "blob_pink",
+    "x": -50,
+    "y": -30
+   },
+   {
+    "sheet": "woods",
+    "piece": "blob_dirt",
+    "x": -40,
+    "y": 4
+   },
+   {
+    "sheet": "woods",
+    "piece": "blob_dirt",
+    "x": -50,
+    "y": 38
+   },
+   {
+    "sheet": "woods",
+    "piece": "blob_dirt",
+    "x": -40,
+    "y": 72
+   },
+   {
+    "sheet": "woods",
+    "piece": "blob_pink",
+    "x": -50,
+    "y": 106
+   },
+   {
+    "sheet": "woods",
+    "piece": "blob_dirt",
+    "x": -40,
+    "y": 140
+   },
+   {
+    "sheet": "woods",
+    "piece": "blob_dirt",
+    "x": -50,
+    "y": 174
+   },
+   {
+    "sheet": "woods",
+    "piece": "blob_dirt",
+    "x": -40,
+    "y": 208
+   },
+   {
+    "sheet": "woods",
+    "piece": "blob_pink",
+    "x": -50,
+    "y": 242
+   },
+   {
+    "sheet": "woods",
+    "piece": "blob_dirt",
+    "x": -40,
+    "y": 276
+   },
+   {
+    "sheet": "woods",
+    "piece": "blob_dirt",
+    "x": -50,
+    "y": 310
+   },
+   {
+    "sheet": "woods",
+    "piece": "blob_dirt",
+    "x": -40,
+    "y": 344
+   },
+   {
+    "sheet": "woods",
+    "piece": "blob_pink",
+    "x": -50,
+    "y": 378
+   },
+   {
+    "sheet": "woods",
+    "piece": "blob_dirt",
+    "x": -40,
+    "y": 412
+   },
+   {
+    "sheet": "woods",
+    "piece": "blob_dirt",
+    "x": -50,
+    "y": 446
+   },
+   {
+    "sheet": "woods",
+    "piece": "blob_dirt",
+    "x": -50,
+    "y": 358
+   },
+   {
+    "sheet": "woods",
+    "piece": "blob_pink",
+    "x": -16,
+    "y": 366
+   },
+   {
+    "sheet": "woods",
+    "piece": "blob_dirt",
+    "x": 18,
+    "y": 358
+   },
+   {
+    "sheet": "woods",
+    "piece": "blob_dirt",
+    "x": 52,
+    "y": 366
+   },
+   {
+    "sheet": "woods",
+    "piece": "blob_dirt",
+    "x": 86,
+    "y": 358
+   },
+   {
+    "sheet": "woods",
+    "piece": "blob_pink",
+    "x": 120,
+    "y": 366
+   },
+   {
+    "sheet": "woods",
+    "piece": "blob_dirt",
+    "x": 154,
+    "y": 358
+   },
+   {
+    "sheet": "woods",
+    "piece": "blob_dirt",
+    "x": 188,
+    "y": 366
+   },
+   {
+    "sheet": "woods",
+    "piece": "blob_dirt",
+    "x": 222,
+    "y": 358
+   },
+   {
+    "sheet": "woods",
+    "piece": "blob_dirt",
+    "x": 236,
+    "y": 392
+   },
+   {
+    "sheet": "woods",
+    "piece": "blob_dirt",
+    "x": 236,
+    "y": 426
+   },
+   {
+    "sheet": "woods",
+    "piece": "blob_dirt",
+    "x": 236,
+    "y": 460
+   },
+   {
+    "sheet": "woods",
+    "piece": "blob_dirt",
+    "x": 236,
+    "y": 494
+   },
+   {
+    "sheet": "docks",
+    "piece": "arch",
+    "x": 28,
+    "y": 274
+   },
+   {
+    "sheet": "docks",
+    "piece": "arch",
+    "x": 72,
+    "y": 274
+   },
+   {
+    "sheet": "docks",
+    "piece": "arch",
+    "x": 116,
+    "y": 274
+   },
+   {
+    "sheet": "docks",
+    "piece": "stone_brick",
+    "x": 24,
+    "y": 276,
+    "w": 120,
+    "h": 10
+   },
+   {
+    "sheet": "docks",
+    "piece": "stone",
+    "x": 24,
+    "y": 246,
+    "w": 120,
+    "h": 30
+   },
+   {
+    "fill": "#39414d",
+    "x": 24,
+    "y": 246,
+    "w": 120,
+    "h": 1
+   },
+   {
+    "fill": "#39414d",
+    "x": 24,
+    "y": 285,
+    "w": 120,
+    "h": 1
+   },
+   {
+    "fill": "#39414d",
+    "x": 24,
+    "y": 246,
+    "w": 1,
+    "h": 40
+   },
+   {
+    "fill": "#39414d",
+    "x": 143,
+    "y": 246,
+    "w": 1,
+    "h": 40
+   },
+   {
+    "fill": "#39414d",
+    "x": 24,
+    "y": 276,
+    "w": 120,
+    "h": 1
+   },
+   {
+    "sheet": "docks",
+    "piece": "arch",
+    "x": 148,
+    "y": 298
+   },
+   {
+    "sheet": "docks",
+    "piece": "arch",
+    "x": 192,
+    "y": 298
+   },
+   {
+    "sheet": "docks",
+    "piece": "stone_brick",
+    "x": 144,
+    "y": 300,
+    "w": 64,
+    "h": 10
+   },
+   {
+    "sheet": "docks",
+    "piece": "stone",
+    "x": 144,
+    "y": 230,
+    "w": 64,
+    "h": 70
+   },
+   {
+    "fill": "#39414d",
+    "x": 144,
+    "y": 230,
+    "w": 64,
+    "h": 1
+   },
+   {
+    "fill": "#39414d",
+    "x": 144,
+    "y": 309,
+    "w": 64,
+    "h": 1
+   },
+   {
+    "fill": "#39414d",
+    "x": 144,
+    "y": 230,
+    "w": 1,
+    "h": 80
+   },
+   {
+    "fill": "#39414d",
+    "x": 207,
+    "y": 230,
+    "w": 1,
+    "h": 80
+   },
+   {
+    "fill": "#39414d",
+    "x": 144,
+    "y": 300,
+    "w": 64,
+    "h": 1
+   },
+   {
+    "sheet": "docks",
+    "piece": "dock_h_mid",
+    "x": 112,
+    "y": 152,
+    "w": 212,
+    "h": 52
+   },
+   {
+    "sheet": "docks",
+    "piece": "dock_h_cap_l",
+    "x": 111,
+    "y": 152
+   },
+   {
+    "sheet": "docks",
+    "piece": "dock_h_cap_r",
+    "x": 292,
+    "y": 152
+   },
+   {
+    "sheet": "docks",
+    "piece": "pile",
+    "x": 120,
+    "y": 202
+   },
+   {
+    "sheet": "docks",
+    "piece": "pile",
+    "x": 152,
+    "y": 202
+   },
+   {
+    "sheet": "docks",
+    "piece": "pile",
+    "x": 184,
+    "y": 202
+   },
+   {
+    "sheet": "docks",
+    "piece": "pile",
+    "x": 216,
+    "y": 202
+   },
+   {
+    "sheet": "docks",
+    "piece": "pile",
+    "x": 248,
+    "y": 202
+   },
+   {
+    "sheet": "docks",
+    "piece": "pile",
+    "x": 280,
+    "y": 202
+   },
+   {
+    "sheet": "docks",
+    "piece": "pile",
+    "x": 312,
+    "y": 202
+   },
+   {
+    "sheet": "docks",
+    "piece": "dock_h_mid",
+    "x": 208,
+    "y": 248,
+    "w": 120,
+    "h": 52
+   },
+   {
+    "sheet": "docks",
+    "piece": "dock_h_cap_l",
+    "x": 207,
+    "y": 248
+   },
+   {
+    "sheet": "docks",
+    "piece": "dock_h_cap_r",
+    "x": 296,
+    "y": 248
+   },
+   {
+    "sheet": "docks",
+    "piece": "pile",
+    "x": 216,
+    "y": 298
+   },
+   {
+    "sheet": "docks",
+    "piece": "pile",
+    "x": 248,
+    "y": 298
+   },
+   {
+    "sheet": "docks",
+    "piece": "pile",
+    "x": 280,
+    "y": 298
+   },
+   {
+    "sheet": "docks",
+    "piece": "pile",
+    "x": 312,
+    "y": 298
+   },
+   {
+    "sheet": "docks",
+    "piece": "dock_v",
+    "x": 292,
+    "y": 152,
+    "w": 32,
+    "h": 164
+   },
+   {
+    "sheet": "docks",
+    "piece": "pile",
+    "x": 296,
+    "y": 310
+   },
+   {
+    "sheet": "docks",
+    "piece": "pile2",
+    "x": 312,
+    "y": 310
+   },
+   {
+    "sheet": "shipShadow",
+    "piece": "shadow",
+    "x": 305,
+    "y": 127
+   },
+   {
+    "sheet": "ship",
+    "piece": "ship",
+    "x": 305,
+    "y": 127
+   },
+   {
+    "sheet": "props",
+    "piece": "barrel",
+    "x": 126,
+    "y": 152
+   },
+   {
+    "sheet": "props",
+    "piece": "barrel2",
+    "x": 136,
+    "y": 151
+   },
+   {
+    "sheet": "props",
+    "piece": "crate",
+    "x": 150,
+    "y": 154
+   },
+   {
+    "sheet": "props",
+    "piece": "box",
+    "x": 162,
+    "y": 158
+   },
+   {
+    "sheet": "props",
+    "piece": "sacks",
+    "x": 196,
+    "y": 150
+   },
+   {
+    "sheet": "props",
+    "piece": "barrel",
+    "x": 208,
+    "y": 152
+   },
+   {
+    "sheet": "props",
+    "piece": "crate2",
+    "x": 218,
+    "y": 155
+   },
+   {
+    "sheet": "props",
+    "piece": "chest",
+    "x": 248,
+    "y": 157
+   },
+   {
+    "sheet": "props",
+    "piece": "barrel2",
+    "x": 262,
+    "y": 151
+   },
+   {
+    "sheet": "props",
+    "piece": "barrel",
+    "x": 272,
+    "y": 152
+   },
+   {
+    "sheet": "props",
+    "piece": "ladder",
+    "x": 172,
+    "y": 180
+   },
+   {
+    "sheet": "props",
+    "piece": "ladder",
+    "x": 286,
+    "y": 180
+   },
+   {
+    "sheet": "props",
+    "piece": "barrel",
+    "x": 294,
+    "y": 196
+   },
+   {
+    "sheet": "props",
+    "piece": "crate",
+    "x": 294,
+    "y": 214
+   },
+   {
+    "sheet": "props",
+    "piece": "sacks",
+    "x": 294,
+    "y": 240
+   },
+   {
+    "sheet": "props",
+    "piece": "barrel2",
+    "x": 294,
+    "y": 276
+   },
+   {
+    "sheet": "props",
+    "piece": "barrel",
+    "x": 212,
+    "y": 248
+   },
+   {
+    "sheet": "props",
+    "piece": "crate",
+    "x": 224,
+    "y": 251
+   },
+   {
+    "sheet": "props",
+    "piece": "box",
+    "x": 236,
+    "y": 254
+   },
+   {
+    "sheet": "props",
+    "piece": "barrel2",
+    "x": 250,
+    "y": 247
+   },
+   {
+    "sheet": "props",
+    "piece": "ladder",
+    "x": 268,
+    "y": 276
+   },
+   {
+    "sheet": "props",
+    "piece": "barrels",
+    "x": 150,
+    "y": 230
+   },
+   {
+    "sheet": "props",
+    "piece": "sacks",
+    "x": 160,
+    "y": 232
+   },
+   {
+    "sheet": "props",
+    "piece": "barrel",
+    "x": 172,
+    "y": 231
+   },
+   {
+    "sheet": "props",
+    "piece": "crate",
+    "x": 182,
+    "y": 234
+   },
+   {
+    "sheet": "props",
+    "piece": "chest",
+    "x": 192,
+    "y": 236
+   },
+   {
+    "sheet": "props",
+    "piece": "gold",
+    "x": 166,
+    "y": 258
+   },
+   {
+    "sheet": "props",
+    "piece": "barrel2",
+    "x": 150,
+    "y": 254
+   },
+   {
+    "sheet": "props",
+    "piece": "crate2",
+    "x": 180,
+    "y": 256
+   },
+   {
+    "sheet": "props",
+    "piece": "barrel",
+    "x": 60,
+    "y": 246
+   },
+   {
+    "sheet": "props",
+    "piece": "crate",
+    "x": 104,
+    "y": 248
+   },
+   {
+    "sheet": "props",
+    "piece": "box",
+    "x": 118,
+    "y": 250
+   },
+   {
+    "sheet": "woods",
+    "piece": "tree_big",
+    "x": -30,
+    "y": 150
+   },
+   {
+    "sheet": "woods",
+    "piece": "tree_bush",
+    "x": 6,
+    "y": 214
+   },
+   {
+    "sheet": "woods",
+    "piece": "tree_pine",
+    "x": -4,
+    "y": 262
+   },
+   {
+    "sheet": "woods",
+    "piece": "tree_bush",
+    "x": -24,
+    "y": 318
+   },
+   {
+    "sheet": "woods",
+    "piece": "tree_pine",
+    "x": 34,
+    "y": 372
+   },
+   {
+    "sheet": "woods",
+    "piece": "tree_bush",
+    "x": 96,
+    "y": 378
+   },
+   {
+    "sheet": "woods",
+    "piece": "tree_big",
+    "x": 160,
+    "y": 366
+   },
+   {
+    "sheet": "woods",
+    "piece": "tree_pine",
+    "x": 240,
+    "y": 376
+   },
+   {
+    "sheet": "woods",
+    "piece": "tree_bush",
+    "x": 292,
+    "y": 380
+   },
+   {
+    "sheet": "woods",
+    "piece": "rock_big",
+    "x": 14,
+    "y": 290
+   },
+   {
+    "sheet": "woods",
+    "piece": "rock_sm",
+    "x": -2,
+    "y": 196
+   },
+   {
+    "sheet": "woods",
+    "piece": "stump",
+    "x": 20,
+    "y": 344
+   },
+   {
+    "sheet": "woods",
+    "piece": "flower_y",
+    "x": 2,
+    "y": 240
+   },
+   {
+    "sheet": "woods",
+    "piece": "flower_p",
+    "x": 12,
+    "y": 170
+   },
+   {
+    "sheet": "woods",
+    "piece": "tuft",
+    "x": 22,
+    "y": 210
+   },
+   {
+    "sheet": "woods",
+    "piece": "tuft",
+    "x": 8,
+    "y": 330
+   }
+  ]
+ }
+}

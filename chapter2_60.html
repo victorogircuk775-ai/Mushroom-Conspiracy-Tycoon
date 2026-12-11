@@ -236,7 +236,7 @@
   @keyframes hintPulse { 0%,100%{opacity:.35;} 50%{opacity:1;} }
   #guide     { position:fixed; top:14px; left:50%; transform:translateX(-50%);
                z-index:6; width:186px; display:none; }
-  #shipGuide { position:fixed; top:96px; right:14px; z-index:6;
+  #shipGuide { position:fixed; top:112px; right:14px; z-index:6;
                width:150px; display:none; }
   /* статус: заготовка з паку — рамка портрета й три смуги впритул до неї.
      Масштаб 3х: рамка 18x19 -> 54x57, смуга 48x5 -> 144x15. */
@@ -836,6 +836,7 @@
 <div id="compass" class="plate">
   <div class="lbl">DISTANCE</div>
   <div class="row"><span class="val" id="compassVal">0</span><span class="unit">m</span></div>
+  <div class="lbl" id="clockLbl">DAY · 08:00</div>
 </div>
 <div id="shipGuide" class="plate">
   <div class="lbl">SHIP</div>
@@ -4915,6 +4916,7 @@ function loop(t){
   if(paused || menuOpen){ draw(); fxBlit(); requestAnimationFrame(loop); return; }
   tickSave(dt);
   animClock+=dt;
+  updateDay(dt);
   playT+=dt;
   if(shakeT>0) shakeT-=dt;
   updateCursor(dt);
@@ -5373,6 +5375,129 @@ function drawGroundDetail(bio,x,y,sx,sy){
   ctx.drawImage(sheets.gdetail, v*TILE, bio===3?0:TILE, TILE, TILE,
                 sx, sy, TILE*ZOOM, TILE*ZOOM);
 }
+// ================= ДЕНЬ І НІЧ =================
+// Доба триває DAY_LEN секунд гри: день із 7:00 до 18:30, сутінки, ніч із
+// 21:00 до 4:00, світанок до 7:00. У залах піраміди, замку й у Backrooms
+// часу немає — там своє світло.
+// Темрява малюється на маленькому полотні в пікселях СВІТУ, а світло
+// вирізається з неї сходинками (три кола). Полотно розтягується тим самим
+// ZOOM, що й увесь світ, без згладжування, — тож плями світла піксельні,
+// як і все інше, а не розмиті градієнти.
+const DAY_LEN=600;                       // 10 хвилин на всю добу
+let dayClock=2/24;                       // нова гра — 8 ранку (0 = 6:00)
+function dayHour(){ return (6 + dayClock*24) % 24; }
+function clockText(){
+  const h=dayHour(), hh=Math.floor(h), mm=Math.floor((h-hh)*6)*10;
+  return (hh<10?"0":"")+hh+":"+(mm<10?"0":"")+mm;
+}
+function inInterior(){ return pyrOn || hallOn || (typeof brOn!=="undefined" && brOn); }
+function nightK(){
+  if(inInterior()) return 0;
+  const h=dayHour();
+  if(h>=7 && h<18.5) return 0;
+  if(h>=18.5 && h<21) return (h-18.5)/2.5;
+  if(h>=21 || h<4) return 1;
+  return 1-(h-4)/3;                      // світанок 4:00–7:00
+}
+function isNight(){ return nightK()>0.6; }
+let nightSight=0;                        // світляний гриб: секунд нічного зору
+let wasNight=false;
+function updateDay(dt){
+  dayClock=(dayClock+dt/DAY_LEN)%1;
+  if(nightSight>0) nightSight-=dt;
+  const n=isNight();
+  if(n && !wasNight) notice("Night falls. Things move in the dark.", 3200);
+  if(!n && wasNight) notice("Dawn. The dark things burn away.", 2800);
+  wasNight=n;
+  const el=document.getElementById("clockLbl");
+  if(el) el.textContent=(nightK()>0.6 ? "NIGHT" : nightK()>0 ? "DUSK" : "DAY")+" · "+clockText();
+}
+// що світить уночі: Хана (з ліхтарем удвічі далі), ліхтарі сіл і застави,
+// світляні гриби на землі, вогонь у повітрі
+const nightCv=document.createElement("canvas"), nctx=nightCv.getContext("2d");
+let LAMPS=null;
+function lampList(){
+  if(LAMPS) return LAMPS;
+  LAMPS=[];
+  for(const o of villageObjs) if(o.id==="vo_lamp" || o.id==="fire")
+    LAMPS.push({ x:o.x, y:o.y-(o.id==="vo_lamp" ? 38 : 6), r:o.id==="vo_lamp" ? 46 : 40, warm:true });
+  return LAMPS;
+}
+function hasLantern(){ return hasItem("lantern"); }
+function playerLightR(){ return hasLantern() ? 64 : 30; }
+function lightSources(){
+  const L=[];
+  const px=(mode==="boat"?boat.x:player.x), py=(mode==="boat"?boat.y:player.y);
+  L.push({ x:px, y:py-8, r:playerLightR() });
+  const t=animClock;
+  for(const l of lampList()){
+    // ліхтар трохи дихає — на піксель, не більше
+    L.push({ x:l.x, y:l.y, r:l.r + (Math.sin(t*4.1 + l.x*0.13) > 0.6 ? 1 : 0), warm:true });
+  }
+  for(const d of drops) if(d.id==="glowcap") L.push({ x:d.x, y:d.y-6, r:16 });
+  for(const p of foeShots) if(p.kind==="fire") L.push({ x:p.x, y:p.y, r:12, warm:true });
+  for(const f of fireballs) L.push({ x:f.x, y:f.y, r:18, warm:true });
+  return L;
+}
+function nightDisc(cx,cy,r,a){
+  nctx.fillStyle="rgba(0,0,0,"+a+")";
+  for(let dy=-r;dy<=r;dy++){
+    const hw=Math.floor(Math.sqrt(r*r-dy*dy));
+    nctx.fillRect(cx-hw, cy+dy, hw*2+1, 1);
+  }
+}
+function drawNight(){
+  const k=nightK();
+  if(k<=0.01) return;
+  const w=Math.ceil(canvas.width/ZOOM)+2, h=Math.ceil(canvas.height/ZOOM)+2;
+  if(nightCv.width!==w || nightCv.height!==h){ nightCv.width=w; nightCv.height=h; }
+  const ox=Math.floor(camX), oy=Math.floor(camY);
+  // у сутінки темрява ще бузкова, глибокої ночі — темно-синя
+  const r=Math.round(70+(8-70)*k), g=Math.round(36+(12-36)*k), b=Math.round(70+(34-70)*k);
+  const tx=Math.floor((ox+w/2)/TILE), ty=Math.floor((oy+h/2)/TILE);
+  const bio=biomeAt(ty,tx);
+  // лава світить сама, а сніг відбиває місяць
+  let a=0.78*k*(bio===2 ? 0.6 : bio===3 ? 0.85 : 1);
+  if(nightSight>0) a*=0.45;
+  nctx.globalCompositeOperation="source-over";
+  nctx.clearRect(0,0,w,h);
+  nctx.fillStyle="rgba("+r+","+g+","+b+","+a.toFixed(3)+")";
+  nctx.fillRect(0,0,w,h);
+  nctx.globalCompositeOperation="destination-out";
+  const lights=lightSources();
+  for(const l of lights){
+    const cx=Math.round(l.x-ox), cy=Math.round(l.y-oy), rr=Math.round(l.r);
+    if(cx<-rr || cy<-rr || cx>w+rr || cy>h+rr) continue;
+    for(const [f,al] of LIGHT_STEPS) nightDisc(cx,cy,Math.round(rr*f),al);
+  }
+  // теплий відблиск ліхтарів і вогню — тим самим полотном, другим проходом
+  nctx.globalCompositeOperation="source-over";
+  ctx.save();
+  ctx.imageSmoothingEnabled=false;
+  ctx.drawImage(nightCv, Math.round((ox-camX)*ZOOM), Math.round((oy-camY)*ZOOM), w*ZOOM, h*ZOOM);
+  nctx.clearRect(0,0,w,h);
+  let warm=false;
+  for(const l of lights){
+    if(!l.warm) continue;
+    const cx=Math.round(l.x-ox), cy=Math.round(l.y-oy), rr=Math.round(l.r*0.8);
+    if(cx<-rr || cy<-rr || cx>w+rr || cy>h+rr) continue;
+    nctx.fillStyle="rgba(255,168,72,"+(0.07*k).toFixed(3)+")";
+    for(const f of [1,0.66,0.36]){
+      const q=Math.round(rr*f);
+      for(let dy=-q;dy<=q;dy++){ const hw=Math.floor(Math.sqrt(q*q-dy*dy)); nctx.fillRect(cx-hw,cy+dy,hw*2+1,1); }
+    }
+    warm=true;
+  }
+  if(warm) ctx.drawImage(nightCv, Math.round((ox-camX)*ZOOM), Math.round((oy-camY)*ZOOM), w*ZOOM, h*ZOOM);
+  ctx.restore();
+}
+// сходинки світла від краю до середини: [частка радіуса, скільки темряви знімає]
+const LIGHT_STEPS=[[1,0.16],[0.82,0.2],[0.64,0.26],[0.46,0.34],[0.28,0.6]];
+// чи стоїть точка у світлі ліхтаря (не гравця): туди нічні не заходять
+function inLampLight(x,y){
+  for(const l of lampList()) if(Math.hypot(x-l.x, y-l.y) < l.r*0.8) return true;
+  return false;
+}
 function draw(){
   if(!ready) return;
   // тремтіння від вибуху: зсуваємо камеру тільки на час малювання
@@ -5555,6 +5680,7 @@ function draw(){
   drawBursts();         // вибухи мерців — поверх землі, під написами
   drawMotes();          // жарини над лавою й пил на вітрі
   drawLeaves();         // листя летить перед деревами, але під написами
+  drawNight();          // темрява з плямами світла — під написами й цифрами
   drawFloats();         // цифри шкоди — поверх усього, це підказка гравцю
   drawPetGuide();       // назва й відстань до місця, яке він побачив
   drawPetSay();         // репліка пета їде разом із ним
@@ -9415,12 +9541,13 @@ function tickSave(dt){
 // усе, що з'явилося разом із прогресією й північчю, — окремим шматком,
 // щоб старі збереження не ламались
 function saveExtra(){
-  return { hpMax:HP_MAX, hallSkullsPaid,
+  return { hpMax:HP_MAX, hallSkullsPaid, dayClock,
            north:(typeof northSave==="function") ? northSave() : null };
 }
 function loadExtra(x){
   if(!x) return;
   if(x.hpMax) HP_MAX=x.hpMax;
+  if(typeof x.dayClock==="number") dayClock=x.dayClock;
   hallSkullsPaid=!!x.hallSkullsPaid;
   if(x.north && typeof northLoad==="function") northLoad(x.north);
 }

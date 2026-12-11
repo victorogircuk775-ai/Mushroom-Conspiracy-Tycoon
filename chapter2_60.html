@@ -5984,7 +5984,7 @@ function spawnOrcs(){
     }
     orcs.push({ kind, x, y, hx:x, hy:y, dir:0, hp:k.hp, maxHp:k.hp,
                 anim:"idle", t:Math.random()*2, frame:0, atkCd:1+Math.random(),
-                hurtT:0, alive:true, deadT:0 });
+                hurtT:0, alive:true, deadT:0, shore:true });
   });
 }
 function onArenaLand(x,y,o){
@@ -6008,8 +6008,11 @@ function onArenaLand(x,y,o){
   return ORC_ISLE.near(tx,ty);
 }
 // квестові орки — це ті, що стоять на острові воїна: ні пустельна залога,
-// ні хвилі гробниці до другої стіни стосунку не мають
-function orcsLeft(){ let n=0; for(const o of orcs) if(o.alive && !o.desert && !o.tomb && !o.pyr) n++; return n; }
+// ні хвилі гробниці до другої стіни стосунку не мають.
+// Раніше тут був перелік «кого НЕ рахувати», і залоги вулкана в ньому не
+// було: щойно на плато з'являлись кулінги, стіна орків оживала на 6 300 м
+// і відкидала гравця з 25 000 м назад. Тепер рахуємо лише позначених.
+function orcsLeft(){ let n=0; for(const o of orcs) if(o.alive && o.shore) n++; return n; }
 // всі, хто потрапив у коло удару — ближчі спершу
 function orcsHitBy(px,py,r,skip){
   const out=[];
@@ -6080,12 +6083,12 @@ function orcDamage(o,n){
   addMoney(drop);
   notice((o.kind==="chief"?"Orc chief down!  +":"Orc down!  +")+drop, 1500);
   // вождь острова орків лишає серце — лише той, що з квесту, а не пірамідний
-  if(o.kind==="chief" && !o.desert && !o.pyr && !o.tomb && !o.volc && !o.hall)
+  if(o.kind==="chief" && o.shore)
     dropItem("heart_crystal", o.x, o.y);
   rollRing(o);
   // стіна падає рівно раз, і тільки за орків із квесту: пустельні до неї не мають
   // стосунку, а вони гинуть вічно — інакше кожен новий труп «відкривав» бар'єр
-  if(!o.desert && !orcWallDown && orcFightOn && orcsLeft()===0){
+  if(o.shore && !orcWallDown && orcFightOn && orcsLeft()===0){
     orcWallDown=true;
     notice("The wall of light fades. The way north is open.", 3000);
   }
@@ -8900,7 +8903,7 @@ function setupPetUI(){
 const SAVE_KEY="mct_save_v1", SAVE_EVERY=15;
 let menuOpen=false, saveT=0;
 // острів орків — перші сім, і вони не воскресають; решта армій живе сама
-function shoreOrcs(){ return orcs.filter(o=>!o.desert && !o.tomb && !o.pyr && !o.volc && !o.hall); }
+function shoreOrcs(){ return orcs.filter(o=>o.shore); }
 function readSave(){
   try{ const t=localStorage.getItem(SAVE_KEY); return t ? JSON.parse(t) : null; }
   catch(e){ return null; }

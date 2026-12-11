@@ -172,7 +172,7 @@ def build():
         "s_rock_big":   snowy_rock(crop("details", 9, 13, 17, 14)),
         "s_rock_small": snowy_rock(crop("details", 29, 22, 12, 9)),
         "s_bush":       snowy_bush(crop("vobj", 321, 131, 30, 28)),
-        "s_crystal":    ice_crystal(crop("vprops", 50, 1, 32, 30)),
+        "s_crystal":    ice_crystal(crop("vprops", 50, 1, 32, 16)),   # нижче в паку лежать чужі уламки
         "s_snowman":    snowman(),
     }
     for k, im in props.items():

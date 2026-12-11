@@ -320,6 +320,28 @@
   #fade { position:fixed; inset:0; z-index:30; background:#07070c;
     opacity:0; pointer-events:none; transition:opacity .16s linear; }
   #fade.on { opacity:1; }
+  /* ---- титульний екран: продовжити / нова гра ----
+     Збереження в грі не було зовсім: перезавантажив сторінку — і пливи
+     з самого дому. Тепер гра пише себе в браузер сама, а тут можна
+     продовжити звідти, де зупинився. */
+  #title { position:fixed; inset:0; z-index:45; display:none;
+    align-items:center; justify-content:center; background:rgba(8,6,14,.72); }
+  #title.on { display:flex; }
+  #titlePanel { width:min(440px,90vw); text-align:center; }
+  #titleName { font-size:30px; line-height:40px; letter-spacing:3px; color:var(--ink-head); }
+  #titleSub { font-size:10px; line-height:16px; letter-spacing:2px; color:var(--ink-soft);
+    margin:4px 0 16px; }
+  .tbtn { display:block; width:100%; margin:8px 0; font-family:inherit;
+    font-size:20px; line-height:28px; letter-spacing:2px; color:var(--ink);
+    background:transparent; cursor:pointer;
+    border-style:solid; border-width:9px; padding:4px 2px 6px;
+    border-image:url(data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAAkAAAAJCAYAAADgkQYQAAAAV0lEQVR4nGNkgAJ7DaP/DGjg4I1zjAwMDAyMDAwMDK+urMJQAANiOmGMLDATfl06gaHgysl7DPYaRv+ZcJmADOisiAXqzf9XTt7DquDgjXOMjDAOvnACADy3HJ1drQ0MAAAAAElFTkSuQmCC) 3 fill stretch;
+    image-rendering:pixelated; }
+  .tbtn:hover, .tbtn.sel { filter:brightness(1.08) drop-shadow(0 0 6px rgba(255,209,102,.55)); }
+  .tbtn small { display:block; font-size:10px; line-height:14px; letter-spacing:1px;
+    color:var(--ink-soft); }
+  #titleKeys { font-size:10px; line-height:16px; letter-spacing:1px; color:var(--ink-soft);
+    margin-top:10px; }
   /* ---- зручності: пауза, тихий екран, табличка місця ---- */
   /* Пауза — та сама дерев'яна панель, зібрана з цеглинок uiPanel/uiRow. */
   #pause { position:fixed; inset:0; z-index:32; display:none;
@@ -765,6 +787,13 @@
 <div id="prompt"></div>
 <div id="notice"></div>
 <div id="place"><div class="pn"></div><div class="ps"></div></div>
+<div id="title"><div class="uip lit" id="titlePanel">
+  <div id="titleName">MUSHROOM<br>CONSPIRACY</div>
+  <div id="titleSub">CHAPTER 2 · AS FAR NORTH AS IT TAKES</div>
+  <button class="tbtn" id="btnContinue">CONTINUE<small id="continueInfo"></small></button>
+  <button class="tbtn" id="btnNew">NEW GAME</button>
+  <div id="titleKeys">ENTER — choose &nbsp;·&nbsp; the game saves itself</div>
+</div></div>
 <div id="pause"><div class="uip lit" id="pausePanel">
   <div class="uip-h">PAUSED</div>
   <div id="pauseRows"></div>
@@ -2119,13 +2148,15 @@ const ITEMS = {
   // посох 4 рівня — з вулканічного замку; далі за всіх і б'є найважче
   wood_staff4: { name:"Staff of the Ember", stack:1, ranged:"orb",
                  orb:"orb_ember", dmg:24, speed:270, range:2.0 },
-  // мідна броня: кожна частина гасить 6% удару, повний набір — 18%
-  cu_helm:     { name:"Copper Helm",  stack:1, armor:"helmet", soak:0.06,
-                 note:"-6% damage taken" },
-  cu_chest:    { name:"Copper Plate", stack:1, armor:"chest",  soak:0.06,
-                 note:"-6% damage taken" },
-  cu_legs:     { name:"Copper Greaves",stack:1, armor:"legs",  soak:0.06,
-                 note:"-6% damage taken" }
+  // Мідна броня. Захист рахується пласко (defenceFlat): кожна річ знімає
+  // def одиниць з удару. Раніше в підказці стояло «-6%», а знімало рівно
+  // одиницю — гравець не знав, що купує.
+  cu_helm:     { name:"Copper Helm",  stack:1, armor:"helmet", def:1,
+                 note:"-1 damage from every hit" },
+  cu_chest:    { name:"Copper Plate", stack:1, armor:"chest",  def:1,
+                 note:"-1 damage from every hit" },
+  cu_legs:     { name:"Copper Greaves",stack:1, armor:"legs",  def:1,
+                 note:"-1 damage from every hit" }
 };
 // Рамка з паку показує 5x5 клітинок, але носити можна вчетверо більше —
 // решта рядів доїжджає колесом миші, сама рамка не росте.
@@ -2754,7 +2785,8 @@ function defenceFlat(){
   let n = hasShield ? DEF_PER_PIECE : 0;
   for(const k of ["helmet","chest","legs"]){
     const it=equip[k] && ITEMS[equip[k]];
-    if(it && it.armor) n+=DEF_PER_PIECE;
+    // def у самої речі: мідь знімає 1, кращі метали — більше
+    if(it && it.armor) n+=(it.def||DEF_PER_PIECE);
   }
   return n;
 }
@@ -4620,7 +4652,8 @@ let animClock=0;               // спільний годинник для ру�
 function loop(t){
   const dt=Math.min(0.05,(t-last)/1000); last=t;
   // на паузі світ стоїть, але його видно — тому все ще малюємо
-  if(paused){ draw(); fxBlit(); requestAnimationFrame(loop); return; }
+  if(paused || menuOpen){ draw(); fxBlit(); requestAnimationFrame(loop); return; }
+  tickSave(dt);
   animClock+=dt;
   playT+=dt;
   if(shakeT>0) shakeT-=dt;
@@ -4920,8 +4953,13 @@ function updateGuide(travelled){
     document.getElementById("guideVal").textContent = String(pyrLeft());
     return;
   }
-  // на гробниці та сама табличка рахує хвилі, а не метри
-  if(tombOn && !tombDone){
+  // На гробниці та сама табличка рахує хвилі, а не метри. Лише поблизу:
+  // раніше, відпливши, ти бачив «WAVE 2/5» через увесь океан аж до вулкана.
+  const nearTomb = (()=>{
+    const qx=(mode==="boat"?boat.x:player.x), qy=(mode==="boat"?boat.y:player.y);
+    return Math.hypot(qx-TOMB_ISLE.center.x, qy-TOMB_ISLE.center.y) < 1400;
+  })();
+  if(tombOn && !tombDone && nearTomb){
     el.style.display="block";
     lbl.textContent="WAVE "+Math.max(1,waveNo)+" / "+WAVES.length;
     unit.textContent="left";
@@ -7483,7 +7521,7 @@ function fillPauseRows(){
 }
 function setPaused(on){
   if(paused===on) return;
-  if(on && (invOpen || logOpen || thinking())) return;   // вікно вже й так спиняє гру
+  if(on && (invOpen || logOpen || thinking() || menuOpen)) return;   // вікно вже й так спиняє гру
   paused=on;
   if(on) fillPauseRows();
   const el=document.getElementById("pause");
@@ -8635,6 +8673,154 @@ function setupPetUI(){
   petBtnRefresh();
 }
 
+// ================= ЗБЕРЕЖЕННЯ =================
+// Раніше збереження не було зовсім: перезавантажив сторінку — і вся гра з
+// нуля, хоча тільки доплисти до вулкана це хвилин десять. Тепер гра сама
+// пише себе в браузер кожні п'ятнадцять секунд і тоді, коли вкладку
+// ховають чи закривають.
+//
+// Чого НЕ пишемо: стан усередині пірамід і залу замку та хвилі гробниці
+// посеред бою. Там забагато живих ворогів і таймерів, а відновлювати
+// півбою — означало б плодити дивні стани. Тож у залах не зберігаємо
+// зовсім (лишається останнє збереження перед входом), а незакінчена
+// гробниця після завантаження починається спочатку.
+const SAVE_KEY="mct_save_v1", SAVE_EVERY=15;
+let menuOpen=false, saveT=0;
+// острів орків — перші сім, і вони не воскресають; решта армій живе сама
+function shoreOrcs(){ return orcs.filter(o=>!o.desert && !o.tomb && !o.pyr && !o.volc && !o.hall); }
+function readSave(){
+  try{ const t=localStorage.getItem(SAVE_KEY); return t ? JSON.parse(t) : null; }
+  catch(e){ return null; }
+}
+function canSave(){
+  return ready && !menuOpen && !pyrOn && !hallOn && hp>0;
+}
+function snapshot(){
+  const it=s=>s ? { id:s.id, count:s.count } : null;
+  return {
+    v:1, at:Date.now(), playT,
+    mode, px:player.x, py:player.y, pdir:player.dir,
+    bx:boat.x, by:boat.y, bdir:boat.dir4,
+    money, hp, hunger, stamina,
+    inv:inv.map(it), backpack:backpack.map(it), invSel,
+    weapon:it(weaponSlot), equip:{ ...equip }, hasShield, quiver, nocked,
+    thoughtSeen:{ ...thoughtSeen }, npcSeen:{ ...npcSeen }, placeSeen:[...placeSeen],
+    tally:{ ...tally }, quest:{ ...quest }, kingQuest:{ ...kingQuest },
+    bossAlive:boss.alive, bossFightOn, orcFightOn, orcWallDown,
+    orcAlive:shoreOrcs().map(o=>o.alive),
+    kingSeen, volcSeen, guideOn, ringDropped,
+    tombDone, hallStaffTaken, hallDone,
+    pet: pet ? { kind:pet.kind, hp:pet.hp, hpMax:pet.hpMax, food:pet.food,
+                 friend:pet.friend, fav:pet.fav, pwr:pet.pwr, xp:pet.xp } : null,
+    sfxOn, fxMode,
+    extra: (typeof saveExtra==="function") ? saveExtra() : null
+  };
+}
+function writeSave(){
+  if(!canSave()) return;
+  try{ localStorage.setItem(SAVE_KEY, JSON.stringify(snapshot())); }catch(e){}
+}
+function applySave(d){
+  const it=s=>s ? { id:s.id, count:s.count } : null;
+  playT=d.playT||0;
+  money=d.money|0;
+  hp=Math.max(1, d.hp|0); hunger=d.hunger; stamina=d.stamina;
+  for(let i=0;i<INV_SIZE;i++) inv[i]=it(d.inv[i]);
+  backpack.length=0; for(const b of d.backpack||[]) backpack.push(it(b));
+  weaponSlot=it(d.weapon);
+  for(const k in equip) equip[k]=(d.equip && d.equip[k]) || null;
+  hasShield=!!d.hasShield; quiver=d.quiver|0; nocked=d.nocked|0;
+  Object.assign(thoughtSeen, d.thoughtSeen||{});
+  Object.assign(npcSeen, d.npcSeen||{});
+  placeSeen.clear(); for(const p of d.placeSeen||[]) placeSeen.add(p);
+  Object.assign(tally, d.tally||{});
+  Object.assign(quest, d.quest||{});
+  Object.assign(kingQuest, d.kingQuest||{});
+  bossFightOn=!!d.bossFightOn; orcFightOn=!!d.orcFightOn; orcWallDown=!!d.orcWallDown;
+  kingSeen=!!d.kingSeen; volcSeen=!!d.volcSeen; guideOn=!!d.guideOn;
+  ringDropped=!!d.ringDropped;
+  tombDone=!!d.tombDone; hallStaffTaken=!!d.hallStaffTaken; hallDone=!!d.hallDone;
+  if(!d.bossAlive){
+    // чаклун лежить, як лежав: смерть догорнута, трофеї вже в торбі
+    boss.alive=false; boss.hp=0; boss.pending=null;
+    bossAnimSet("death"); boss.dead=999;
+  }
+  shoreOrcs().forEach((o,i)=>{
+    if(d.orcAlive && d.orcAlive[i]===false){ o.alive=false; o.deadT=999; o.respawnT=1e9; }
+  });
+  if(d.pet){
+    givePet(d.pet.kind);
+    if(pet) Object.assign(pet, { hp:d.pet.hp, hpMax:d.pet.hpMax, food:d.pet.food,
+      friend:d.pet.friend, fav:d.pet.fav||pet.fav, pwr:d.pet.pwr, xp:d.pet.xp });
+  }
+  if(typeof d.sfxOn==="boolean") sfxOn=d.sfxOn;
+  if(typeof loadExtra==="function") loadExtra(d.extra||null);
+  mode=d.mode==="foot" ? "foot" : "boat";
+  player.x=d.px; player.y=d.py; player.dir=d.pdir||"down";
+  boat.x=d.bx; boat.y=d.by; boat.dir4=d.bdir||"up"; boat.vx=0; boat.vy=0;
+  followCam(mode==="boat"?boat.x:player.x, mode==="boat"?boat.y:player.y);
+  renderSlots(); renderWeaponSlot(); renderEquip(); renderQuiver();
+  setInvSel(Math.max(0, Math.min(INV_SIZE-1, d.invSel|0)));
+  updateMoney(); updateStatRows();
+  drawHpBar(); drawHungerBar(); drawStaminaBar();
+  if(pet){ petBtnRefresh(); petRepaint(); petPanelRefresh(); }
+}
+// пишемо, коли вкладку ховають або закривають — це й є «вийшов з гри»
+addEventListener("visibilitychange", ()=>{ if(document.hidden) writeSave(); });
+addEventListener("pagehide", writeSave);
+function tickSave(dt){
+  saveT+=dt;
+  if(saveT<SAVE_EVERY) return;
+  saveT=0;
+  writeSave();
+}
+
+// ---- титульний екран ----
+let titleSel=0;
+function titleButtons(){
+  return [...document.querySelectorAll("#title .tbtn")].filter(b=>b.style.display!=="none");
+}
+function titleMark(){
+  titleButtons().forEach((b,i)=>b.classList.toggle("sel", i===titleSel));
+}
+function openTitle(){
+  const d=readSave();
+  const cont=document.getElementById("btnContinue");
+  if(d){
+    const mm=Math.floor((d.playT||0)/60);
+    document.getElementById("continueInfo").textContent =
+      num(Math.round(d.tally && d.tally.deepest || 0))+" m from home · "+mm+" min";
+    cont.style.display="block";
+  } else cont.style.display="none";
+  menuOpen=true; titleSel=0; titleMark();
+  document.getElementById("title").classList.add("on");
+  fitPanel(document.getElementById("titlePanel"));
+}
+function closeTitle(){
+  menuOpen=false;
+  document.getElementById("title").classList.remove("on");
+}
+function titleChoose(which){
+  if(which==="continue"){ const d=readSave(); if(d){ try{ applySave(d); }catch(e){} } }
+  closeTitle();
+}
+document.getElementById("btnContinue").addEventListener("click", ()=>titleChoose("continue"));
+document.getElementById("btnNew").addEventListener("click", ()=>titleChoose("new"));
+// Поки відкрито титул, клавіші не доходять до гри: інакше Enter чи E
+// встигали б щось зробити у світі позаду.
+addEventListener("keydown", e=>{
+  if(!menuOpen) return;
+  e.stopImmediatePropagation();
+  const bs=titleButtons();
+  if(e.code==="ArrowDown"||e.code==="KeyS"){ titleSel=(titleSel+1)%bs.length; titleMark(); }
+  else if(e.code==="ArrowUp"||e.code==="KeyW"){ titleSel=(titleSel+bs.length-1)%bs.length; titleMark(); }
+  else if(e.code==="Enter"||e.code==="Space"){
+    e.preventDefault();
+    const b=bs[titleSel];
+    titleChoose(b && b.id==="btnContinue" ? "continue" : "new");
+  }
+}, true);
+
 let ready=false, loaded=0;
 const names=Object.keys(SHEETS_B64);
 for(const n of names){
@@ -8661,7 +8847,10 @@ function start(){
   inv[0]={id:"wood_bow",count:1};
   inv[1]={id:"wooden_sword",count:1};
   inv[2]={id:"rod",count:1};
-  inv[3]={id:"wood_staff3",count:1};
+  // Посоха на старті НЕМАЄ, і це задумано: його лишає по собі чаклун разом
+  // із зеленою сферою, далі воїн робить з них посох 2, король — 3, а зала
+  // вулкана дає 4. Тут довго стояв тестовий посох 3 рівня, і через нього
+  // квест воїна не закривався ніколи: той просить звичайний wood_staff.
   inv[4]={id:"book_green",count:1};
   addItem("cooked_fish",3);
   addItem("meat",2);
@@ -8672,6 +8861,7 @@ function start(){
   drawHpBar(); drawHungerBar(); drawStaminaBar();
   resize();
   setInterval(()=>{ if(!paused) waterFrame=(waterFrame+1)%4; }, 420);
+  openTitle();
   requestAnimationFrame(loop);
 }
 </script>

@@ -850,6 +850,7 @@
 
 <script>
 const SHEETS_B64 = {
+  backrooms: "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",
   fireblast: "iVBORw0KGgoAAAANSUhEUgAAAMAAAAAgCAYAAABEmHeFAAAFUUlEQVR4nO1cPU8bQRCdiwJtmhTpaLAo+AUpjGtLOaHIBZVFpFCmtqIIjIAoilynJBLIlQsUWS6oDQW/gMJymnQpaNKCxKaAPe/NzX569+4M9yTkwx83c7vv7czs7h1AhQoVKlSoUEED1gem/BxiRh2H8AOfX+dbXujWWqXwo0JOKAvxnhuOOsfsqHM8d9tHPpwpA1gfWNT2fz3sZo1FryeFtBM1mh5Oz55Mn7lCRvy93o512zz7xiwrdKkEF0IRIrm4vErZ3Ki/zZVHqpHfVgRPRgChIgAFkzx3XhLOm0uHEgEmP8ZG/W3EIGYRjLzY79ZajLoWmQjufp3D0vumsRAWTgCYGHmkBDIyHkxvM+/t15bJc9j4ie1hO5SNg+lt5n1fbcMHFx35RYSOCttbmylfVlfizHdMRLDwAgAIKwJujyK7CURSHnTPwCRKiddoazeUCGzIz+FLBEedY4bJLAqAIj9ADgJg//6y6NWb3EREkZF3eAgRkOTvj8x+3J51iq2PMgFcXn5Jjuv1b9Lfy0TgkibydMZ2xsWlIKWA7eLzzlsP2DVGzoTH6NZaTDYihhBCSgCmxMd4FIKNf5QARPJTwIKg0iTXtnGZbgwlAPHcJn7p/HB2sqiikyQjIhmAvyI0EZwHAZiOxPh6deTnoKICFQ1c+s5GBL7Ir7O719uJcC1A4XQwlPrz0sUpvvjDX0MKQZkPN9cAzicP5GzHyef7teXkd7ZCIO1h8jfX5Cc4n2ht2LTX184mwOha+Z1GvA4AD1ECiwAXx91ai0VtszbBef9Y44dv+FjoUpEfwFIAqRRIIAHrT0gh+FxEypCR2xdFAEAKwSUaOJFf9EeAOPrbYrc3fBCBBJz8HDxaiEKgZohUYBAzKuo04nX4+eO79vcXl1csr7UBTHAeEXTE57ASQCb/XxoD3DWSTseh1fsKKia/aB8gFQ1coE17dOTHaMdWxJNhtzeED1sv6A8lmVld0Q66QcE05VJBjB6mYsB+/f5jn3aaEp9D0qpyZPa+LI1tT2FlJ9VRYodyu0vj2TEnqGu+rgImP7cr2geYjf6Cr7rRv0z7iY46x2w8ugbZnw4fP33OvGc6hYrbyZbMLnCqAUgyNBtG+a8pcDq1X1tO1wB3jRnx7hoPrwT5bKBMFc4n6eum7COYjv74Wg+nZxFe71hdiTMjomz+WweVIPd6O8opT8oP0ZeQdUIIQbgJgJOB6Hhfs0Ni/UARIgH2wWHakUNLWCwCFfojOPCUAnFYEd5xEPDuxyNca7HQUcBaAFEbolTIRqO+rxkhsX4wIj8RfWwbPPk+rwU4icSUShSBZOQPAWUdoIGtCHVRwAVl3cXqFgEAUoQLOfvDkUp/NKnWvKOukRAoSPwyGf3yWlcxJaJpAXo6GGrF4nNdwDecBKDrqBD755MaoB2nieg51ItEFIWQESBOheasf3yR/2Rwnxz7TL9UMF2QKiPcIwAUeLMIIr1u2d9mdDUmoo7wAXLwk8F9Jg06eTdM2VOR3iYNOR0MtaQ2yc/zmMmhYFpzlDY0YXFRK7QhN8KJSO1BMplilRTiNkI02hEqLP5xhNgNSglBtgCl+17ZUGrnMIq8RdBYBHPMQmF74v8m26J97oWisL21ycpOaFss5MW4TqnNaxNAQkS06uojMqnuCMtzR+xTx8I3VKG7Ugn4JKHutkjqvghftp8LnkRDhRABf+4Ovrc1j/uBMWzuDy6C/HkOQr6xkE5TDV5EJxRRk5g+LaKCGarG8gzfU8MyYT/XZwYVUf9VKDG6tRbDu0lDPpYR287DToUSgt2sVZ1foUKFxcZ/lDZZaPfNz70AAAAASUVORK5CYII=",
   vbsnow: "iVBORw0KGgoAAAANSUhEUgAAAbwAAAB/CAYAAACUu3dxAAAta0lEQVR4nO2de3BVVb7nv+mbvmUUJGAQQg4pHpUAESTYoBeawgtop5FHtUiQ8JpKW1jGLl8X27ntdIamQ9tTI7avMrHIMFSjEp5yr7z0tsBA0ditNALyMKRAJiREFJ2AaLqcTJ3542TtrL3O2muv/V77ZH2qTpF91l57rxxyzvf81u+VhRhya8HkJH38ReuhrKjW4pWxN403/S7Hvz2SRT+nj/Wx38eIL0nmOM6/S6wYmtvf9Np/1v5lLF/77KgX4BQidnVv1hnPVS2uSsZR9MgHUfGimQCAkjG3A//6+6Q+1sdBHsdU9JI3Dx6NdesbjCcemDomCS16gcAK3Ort+4yfRw0vwMzbR8RSAGMleETs7p453fR83Zt12NiwNbllzcpYvOgajcYRyZsHj0bZjAeMJ0YNL8C2/Z9o0QuAobn9k0TgNjZs5Z4zfv6jWFAxD6OGF6Dw1psxZmB+Mg6ip/wCaW4tmJwkYregYp5pbGPDVsRR8MbeNN74Bq7RBMnZt3bFdUszWf7wCgDd7/tRwwsAACWF/YCYfY6pCrHqiJgB3YJHf96OGl6AFateNgle5eM1OLK5FoDa1l4sLDzWZ2dF+cMrkgBiI3xjbxqf/K8716U9v7Fha5qg63E97nm8Yh5+O6sybluawvf+zYNH49rFk9rK8wix6qwsOhHNX1wDkNr2LJs4SmlrT3nBo626A7v2Cs+l3uSx2d48cfKs6fj20cXc5/W4Hvc6TsZiRLL84RXYsmal8KTTzV+jpLCfFj2X0FuYBBnh453T/MU1fPJ5m7Kip7Tg0WLnhC7hi43o0Vh9kOlxPe513G6uYiTLH16B9/Zssz3xzLlWLXo+w25pWp1Db2nGAWUFz63YEeIgese/PZJFR9HRnP7khHCuHtfjTsdj5MNLApASO8KZc63osga16ElC++yccOZcq+054+c/CmyuTQJq+fSUFDxW7A7s2psWmVm1uAqAOT2BRXXRG3vT+OTP/tuvAHRvN9H+F+IcLhlzux7X497H4+HDM7Yxr108mTZYubQCALBufYMRuFK5tMKI4NSWnhxOfXbseSIfMkFFn55ygsez7Fjxo58jwmdlDaouekC32JE3sB7X42GOK4SxjdkVjEKsNsPaI8JGhA8A/vLng/inH0/BuvUNentTAp7PzooFFfPSgqDIF6mVv37CdO7Ghq1pz6nm0/tB1Augkd3GvHvmdCyomIcFFfNQ92ad0MoDUv9pJIJTo9EoiclnR8SO3tYsm/GA8b7/y58PGknoZ8614i9/PmiIIBE92ER49kSG5vZPWm1h8qw9kQXIbm0uqJiHFate5p47fv6jacnsUaCMhedE7NwQB0uPQIILrIIM9Lge9zKuICafnZXYsdAWKxE92tLTPj0zdmJHrDkvrHulGpWP13C3PFdv34en758WqaWnhIUnI3Z2KQmAfShtnCy920cXC8PI9bge9zKuEEZS+bWLJw2/HS1+dtCWXdmMB1C5tML4LNCWXgqrbUwiTDI+OStIHh75ed0r1djYsJW7hf7J522RWnqRW3h+iR3A32/mnQPFLD32Gznrc9HjetzPcYWw9NkRoZPJwyOWHbECtU/PjMhnZ2UkOM3D433mnjnXahK9lAg+EalPL1ILT1bs7p45XXorU8YsV9HSi/obvx7v2eMRYOmzu3nwaABI29a0gmxnvrdnGxZUzNM+PQtkRIy2+OysvgUV87Dy108ILTr2fCsfX1hEJngy5cJ46QgyyO5FqyJ6UUfp6fGePR4BQp8du60pA72dSY5Z0St/eAVuHjxaifd8GAzN7Z8kfju7nS+CzOemVR4e+zzvWsTHR4JYwt7ejETw/BC7qsVVRkoCj7haehpNhmPrs+ONEyqXVqByaYXpw5X22bEix/r0/vLng0APsPTINiYJUuGJnZMAlY0NW00PGfHkWXTExwekgljC9umF7sPj1cZkxU0kdk7y8DLFp6fH9bif4xEi5bPzmofX0316Mnl2slGZXvPwRFGbQPh5eqFaeFY+O15iuQineXhxtPSi9uno8cwejwBHPjuveXjap8dHFJUZRB6eXdRm2IRm4bmJxuRZel58eqpaeqpF8enxzB6PAEc+O7/y8Mh2Jmv5ZWqenkxtTFFUZtB5eGzUJk1YtTdDsfDcRmM6tfzsKnurbOlF/Y1fj/fs8QBx5bPzKw/PzqeXKZYe67MDnEdlusVJHh4Nu74wfHqBCx5P7GQsOdH5VtiJmqqiF3WUnh7v2eMBkuRtWwLd4iYzbgcRNVrkeNuZVuNxFz2rfnZeojJJcIrd3BWrXja6n7PYRW1abYEGKXqBCp6sz85O7PzMw1NV9DSaDMO1zy6IPLye4tNz6qMTzQ8jD2/lr58QBrX4TWA+PDe1MZ1Ea4qw89nJih4U8enpcT3u53gIePLZec3Ds/LZZZpPj+ez8+qj85qHx1ZWkYnaJM/R5wbl0wvEwnPis6NxInZe8/BUt/Si9uno8cweDxDPPrug8/AywafH89nx8Grx0ef6mYfHswhZIQ3Cp+e7hedW7FisxM9NHp4VqkRvqhbFp8czezxAXOfZhZmHF/c8PSf97LxafEHm4clYhH7n6flq4fkhdjKpCE7y8OJi6UX9jV+P9+xxH/DVZxd0Hl5cfXpO+9mxqJyHF0Y/Pd8ELyixYwmitmbUohd1lJ4e79njPuCrz85LHh5vu9LteNfWqjKiJ9PPzg47i88rdhad3Vrs+ul5FT1fBC8MsQs6Dy9q0dNoYkogPruw8vDi4tNz089O9Tw8NxahV5+eZx+eKmIHyEdnuh0n5yBkn54e1+N+jvtIYD47P/vhxd2n57afnZeozKD64Xn18Xntp+fJwgtL7MLMw1PF0ovap6PHM3vcBwLz2UWRhxcHn14QPjrR/DDy8Pzy8cni2sLzo8WPHz49HmFYekCqn54flp5qUXx6PLPHfSBQn11UeXgyeXrv7dmWvHbxZCiWHp1n54fFpmoenpv5bvP0XFl4fomdl/l+9MNTydKL+hu/Hu/Z4w4I3GcXZR6eKv30/OpnF6c8PCfzAXd5eo4Fj2xjigo7OxU7J/MP7Npr2uYUCV9ctjejjtLT4z173AG+1MZ0M/7enm14b882lM14wBChf/rxFADOa2eqXnvTST87O7xGZbJbnGQbkydYTqMuvUZtAs5rbzoSPD/62fnRFcHPfnh+mPk6elPTAwjVZxd1Hp6qPr0gozJVzMPzu5+etA/Pj352biy/MPrhqRa9GXUUnx7P7HEXhOqzC6sfnmq1N8PoZ+d1vh1++ehk5tPI+vSkLDy/+tk5jcYMsx+eKtubhKh9Ono8s8cdEInPTpU8vLDy9ILoZ5eJeXg07O8n49OztfCs+tm5ETMv82UI2pILytJTLYpPj2f2uANCybNTPQ8v6Dw9UT+7qKIyVc3Do+cTwSRBLIB97U2hhednPzuv81XJwwvK0ov6G78e79njHCLz2amYhxeWTy9sH51ofhzy8Jz207MUPLf97GjcdEVwOp+HjGgFOZ+cIyt6UUfp6fGePc4hUp+d1zw8cux3bU2/a28Oze2fZOtjeo2qDGo+jSgPz+5aQURt8gSTFJtmtze5ghdGPzvV++Gp5tPTaEIicp+d6nl4fvj0wupnl6l5eLz5Mv300nx4QfSz8zo/qn54XueTc+DRp6fH9bif4wKU8NlF3Q8vaJ9emP3svM7nfcaF2Q/P7356JgsvzNqYTsaj7IenfXp6PBPHOSjls1M9Dy8In17UUZlxz8PjzWcxBE9VsWOJoh9e0KJ34uRZnDh5Fpv+fT8AfpSdHtfjfo1zUMpnp0o/vDB9elH76GTn2xFkZRU/KrP8AIiH2Kmeh+dV9KL+xq/He+y4kj67uOThefXpRe2ji3Ment18Hj/IFLEDohc1t6IXdZSeHu+x45HVxnQybkfQtTODrL0ZtcUmmi/jH1yx6mWsWPWyshYdi22lFRXELk55eDKiJ+LsW7v0sT4O7JhCWZ9dHPPw/PLpqWTxxSEPz2mtTWGlFVXEzimy0ZdRjROOf3skC//6++S/mZ/Db2dV6mN97Ndx1m9nVSbpY/Kzqj47r3l4QdXO9DouQ9RRmV7z8MLqh+d2viF4fpf7CqMfHgDLCE0Z0fEqWr6Jnplk8aKZ2LJmJcofXoFidP8MAMWYaTpZtePja46geNFMy+Oo15ep6+f9vZCSXJy/MQDIunbxpCGErPjQqQIqjBOI1bRufYPx4Va5tMIyRYCIUNTjXb+L6f9B1uKy+hwJY77VuU7y8NjSX0S0WDEKY74heH52NQhyvps8PNUtPYasrgrsaNu9DoV5qf8iu3qCKvHDD98AADRf6QQQr7UD8V3/Dz98g12zbe6nKnl2mZSHxxsvKexnrPez9i+znr5/WnL19n2RWWw9JQ9v3SvVGDMw3+igkLal6cTyYsUnjPnkfHavWvQfF7Ul50b0ACSJ2AHAq8vGomhoHyfXCJ2mz67isfrjxnFhXjbQEo+1A/FdP71usmbYix03ydzKpxblOIHk4QGpGopnzrUaVVesREeVYzoZ3SrxXEWLzy4PjxYcFS06NvHcJHhRWm4y8wE1++EFZOkBABIDUv9FRUP7YNiEqY7nh4s5zyteaweCXn/xvXxL8eyf7CMRxXSvm6xZBlV9dl7y8FTy2bHjIqL20cnOt0MFi04Utcn14VlZXrIBJkHM90rUouZF9JxSVl7r27Xe2yKu9RcEcV8/CxG6Z8qK0XK50zSWGJBtjHsXPkcYPjwVfXZO8vAemDoG2/Z/opTPjh3n+fCA6H10bj6XWPHm5eFFadGJ5md/0Xoo68AuCHPx/Ohn52U+OceOqsVVUmXGohY9P7qiW1FWXouJQ3r7cq3EgGyUldeGKhpxXz8NK3RE7DYcOw8AWFg6DC2XO7GwdFhkwqeqz05G6GgemDrGCOxSwWfHjtM+PJqoLTbRfALvOrznWIsraouOnQ8A2XaJ51F3RaDPsRO9u2dOlxY9u3E70fIyHw6LSTth4pDe+ODCN/5c7AJ8Ex9Z4r5+QvG9Ky2FbkGfkV3HnwLgC18IoifMw1PBpwfINYAl52xZs9Kw9KL22bltEhuVxUfGbD63bJ8T1bKM2scH2CSeh9HPzi5gxWkuHhE9EXbmu4yoeZkfJL95fgkAoKBXDgDgHx96GrfV7UK/xGDcVrfLeFgd/+NDT5vmk+vp9ctDix2QEroNx85jQZ+RWNBnJEbf0oHRt3QYx2QcAFoud+KZsmJLf5+fqOqzo8VOFnLuA1PHAFCztqYMUVVeWVDRnWj+9P3TXD3Y6/CIutamIXhOxSpoy489h6yPJ4pVi6twYNdek+9PRvRUrrjiF0Xjp6Ltd4/getmDaPvdIwAgPC4ar1ZwSdzWzxM7VugIPOEDQhO9LJVrZ5JztqxZiZsHj05LQj9zrtXwjRELkCd6qtTW7FqTqzw8+l8/57PnEOGa9pNp6JcYnPawep48WOHjrS/qWpuG4DmJhgyjHx5P7Iqzmo1j0gCWCBs9Ru7vh+gFOT9I6JQGAGlCYHfMzg+bOK7fSuxYoTv5VQ5OfpVjHNPCF7alp1rtTPo5ImS3J68ZwvbA1DHG49rFk5icKDSdS4seLUJR19ak6crDC9Ris5vPXuPp+1NitrRqEWZXzEF1zfK0B/v8rNlTMGv2FON6tPAB9u16wqq1SefhpW1pqlIujCd2hXnZuKf/JRRnNZse9/S/hMK8bK7o2fn9Mt3SI9YPAMMKsjtWibitnyd2BCJ0ROB4wkeLXsBwC0dHWTuTnAN0C9jkRCEK87KxsHQYJicKTY+FpcNQmJdtKXpb1qxMEyEgmtqadC1Nr3l49L9O59PnsmJHixfh4w8/4j5oWOGb9hOzpSdb3DkIi47k4ZGu5ybBU0HseJbdTd82ovV6Bz648A0+uPANWq93mB708zd922iaq7c3u60f2X9VIw7rL753JRaWDrMcp4WOQAsfj6CtPFV9dnSQyqGWZsPHeail2fSgnyeItjej9umJCNpHR2AFk2xhVtcsx7g7J2DcnRNsr0Fgz581ewpKS4oApIseT7CCsuhs++EBaosdQbR/3C8x2DhPi143sr4v+lgl4rh+1rorzu9tEjoWWvRCtPKy6G1GQB2fHQC8+9wUVw/6Gir59Hg+PCD87gisZTftJ9OQGJ4vtOCckBiej2OnmwCkix5rfQVl0Qn74aXy8NQTO7JdWX5XX/xL+SAsrVqE0pIijMhuT3tML7iOWbOnYNpPpqH8rr4o6JVjzFdR9ILMw2Nx6vtSzcqL2/qdVDpRAdV8du8+NwVn/7QCwyZMdfwAuoVSNZ+eFWFGZfLEbnbFHOH1iRXHPkSItjdZgQq9H56bPDw/x9lziNhNuu0GTLrtBgDAxeYO5CcK0Hj4A+78lsudyE8UoONs6psJmQdASdErt+h6HhSyvi8VrCMecV+/okTeD4+cA3SLnZcSbvRcnuhF6dOLuh8ez2dHLDsrrHx3Mtbg7Io5OHa6CcdON6UFslQ+XmOcF3Y/PE95eEGI3U3fNpoEi6X5SqdREZ4HCRpQWfTCJg4+MBFxX7+qqOSz8yp2BDvRi9KnJ0NQFp9dgIoTC44Hbz4bwUmLHg/l8/BEuBG7wX2/w9KqRci54z7TY9icZQCAxb96DNOXzMX0JXNRNGOO8ZiyLCVgU5ZVoWjGHGPe9CVz0ZGbh47cPAzu+52vogeIv3GpJHpO8thUJO7rV5TI8vCAYMSO4ET0Mj0Pj54rG41Js77uLdPjqconTcd280WiZ7f+0PLw3HQ1YI/dWHYjstvRtOcddBzdDQBoOdeGjqO7cf6deuPRcXQ38q7sN8ab9ryDg/V1xoOdP73gOnLaryCn/UqPtvRU933ZEff1q4oKPrsgOmnIiF6m5+HxfHZ0NKbIkiPCtnr7PsvHrhONacJHQ+5RXbMcpSVFKC0pEvr0IsvDE0GEihY0p/3seGJH1zxkfXIsYfr0AO+WnM7Dc0/c168woefhkXOAYMWOoJJPL+w8PJHPzi4S86nKJ7HrRCPIGkkFlY0NW7GxYatxfOZcq0n4rPj4w4+M6E2RTy+SPDy7Yy+WH3sNntix0O1U9rb2Mh71dQ3oyM1DY2eu8RDN78k+vbj7wOK+flXJBJ+dHSr59ET4HZUps40JpPve1te9hV0nGnHmXKshbKRe7ZHNtVhQMc84poWPiJ7IapTx6YWehyey3GQCVKzms9egfXa0P47nkyMit2Hrem7Jm+qa5diwdb0hfFH49FQVvTjmsdHEff2E4vzewkdL7+/w7vehBu+GlocHeBO7svJa4cMOFXx6YebhsduYVmJHQ1t9ROxuq9uFZfv/ikkj80znThqZh0kj87Bs/18N4SNiZGdBilIWNjZsDTxqM5R+eOw5RupBwQ3oOLobX/UZh8TwfLSca8MtVz/G+aPd84jQnTlzHPv37kF9XQP3+suqKlBdsxyjRo3FwnlLMb3gujE2uDAHV/KmGj69w6f+DgAozjILdVj99MLOw2t7b5Oj41NrV4e1PFvivn4AONsmbnf07vdJvP3mWADA3MXHkQhjUV2E0c/OrdgRMRPtAJGeh4C42e+wCVNx/qOU7//d56bgp8+uRPnDK4z1Bt1PL4x+eG7y7GiIz47ACh2PSSPzcKrr510nGjHz9hFYWrXIdA5r9Y27cwJ2NLwDoFv0Vm/fZwgYaf8TRD88V3l4vogdtcV4y9WPuT67va29UF2zHPv37kFN9Quor2vAs6/+Ec+++kcAKZEjx/V1DaipfgH79+7Bhq3rsbe1l3Ed4vNTJU8vjDw8krrRdGS/ozy2piP7TfOjIu7rd8rRw1fDvmXgeXjkHMCd2JXf1RcTh/RG85VOo3wg+zh86u+YOKQ3yu/qa2vtRenTCzoPT9ZnZ1cXk8y/rW6X3VINWCuPIMrho316vNqbPCLPwwOc9bMjYieqZE/77AhE6A4c+RBlE0cZzw8cNAhlE0ehbOIoHDjyoSF8Z84cF16/5XKnZ9GzG486OrP1eqqU1fdrV+P7tavxdctFfL92NU5VzRQef99lHZH5URH39dOQItFWj8Q3N2JV7YWUdffNjaGtS1WfHRG7lsudRo3cTz5vwyeftwFI9Tokx6SWbsvlTl9EL0ifngxuozLdbGPSsFaYjHUney0rRNubVnj18RnK43Sb0k0/u8F9v8P02XPTrpWfSCnzlGVVaGtJLXrnjoOorlmOzy9dAgCT0FlRNnEUnuv6ecPW9Vg4bylmzZ7CvT4ATL8jdR8AGIzvAtneDJuy8lrfunyT7SLRVpHfxH39POaOzrbd1sRXN6bqbQqKSftM1rWLJw2LgxUvdlvSyTjgPUCFiN0nn7fhlTPNeOVMMx4fleqKUJiXjVfOpApGL9v/Vzw+qhBjBuZjIuT+bmS2N0nndCJiVtuVsuNdr4urPDwnYtcvMRizK+Y4qofJnjt+/qMY0f6t6bkRA3OwcX7qfSQac8qs2VOMz2ASyEK2N3lbmF47pBuC53c/PJHPjvapdZz9CE3M3FQ9wtSWJLHuZHn21T9iR90qIPXFKpXHd9R8Dn3/Ednt+OBC6sPoJgAHdsEkeqLfU0XRmzikt/H7eOaC2H8SBHFff9xQyWcHdH/hIVvSRNhEkHOar3RbeXZfcsL26dE+vK48vOTq7fs8pTTxtjGJ1WRlZdHPi0SRWFs04+c/io0NW3Fkc7oVPZ4RPCf3F4keK1g0sj4+Og8vbW8xiH52rM/uYnMHhpUWYO8bb3O3N9ltTRnrjubY6SbMFoyz96c/ZG/6ttEkegd27bX9duUlkMVvfvP8klDuExRxX3+MSPLEy8onJzMO+Jd6QLYxZQQPAD75vA1jBuaj5bJ88W470duyZqVh6VmJmuzx6eavUVLYLwkgy0seHn2ubAUVHqJtxyOba7k+vCNVM7F6+z50TJ3JHeN9xsnenxY9NpDFaT89WiBJHt6YgfnJz9q/zPK1Hx57jh+1MQHgzbUv4v09m4zHP7SfMMbo59/fswlfnn7XNJfnE+Tdn7YEUqIXXiCLRhMFqvjsrJAVOy+E6dMTIfulmA1q8aOfndU8kn5glZbAG3NC2P30AIEPj8VtbcxZSxelnUd8aot/9ZjJp0aPN1LpB1apCDXVLwjXAwBFM9LDcq3uX4Run16/gHx6YVl6Go0Nhg9PBZ8dj92z/9m0A/QwNXay8h7TuT/1EJUbhk+P58MDxJ8LTvvZ0TgRPnbu6u378PT90zBp/1+l5p/qsvzo67kpQA2k+unt3HHQVIaM3t6ktyytLDqRj89VHp7dOW58djl33Mfk4XWnFfB8eM899p9QXbMc/y/3du4Ywen9w8jTCzMPT6MREbXPTkTr9Q60Xk9/3jcfL0XQPj0/8vCs8uxEvjgnwrO0apEhMABw+NMrthbc4U+vGD8/ff802xw8GWbNnoKWc6mIXFGeHhBSHp7oHCufnZPalzxI+gHrz6Oft/L1qdZPL+x+eBoNB895eOQcIJhyYST1gH4AqUAkqzEvBJmn5zUPL+x+dqu378Opqpmon3qXSdQIhz+9gvqpd6VZd37dP4h+eoAPeXhB9bOjcRq0IkKFfnoajQqo5rPjQVISWH8e/byfvr4gfXoyRN3P7sV1LxniQroinKqaiVNVM40oTVro6ALTL657Sfl+eq7z8NhzvPrsACZPrvVg2nluyLnjPnf3R7B5ehJkbTh2XluCGUJxvl16hPdtug3HzpMfZbbMXefhAcGLXUGvHIwZmI9lkn6kMQPzUdDLn/zFIHx6bvPwAPl+dgQ3gkPPf3HdS3iKET3eesiagNR2KLmG1/uzgSxO8vTYdUrl4bnuZ9e/N5r2vGPhk+tGNg+PJJ1bIRonY3Z5eFH69CQgb5DkqtoLANa5vU5oTE4U0h+8mJwoRFzWDvi7/pNf5WD0LR32SefMHB4/r5S6v2PfsEo+OyBVD5Pk4rVeBx4fVWhrwT0+qhD1SCWkf3DhG18KDfjt03OThydTG9ON/04mF+/FdS8BgCF8VrA+O7/uT59H195ESZGlT08mDy+L9eHRW3dWyLT4mbKsCgfr67rEK51hc5bhzd+/allmzKrdj1PoItJO7s+un4geAJxNFpp+f5HokT9oWvR04ErGQiymLEj4a2ygrxHE34qlD8/qGAhnG7OsvBYFvXIMAQNg+OiIJXffjv9lVFgBugsM+CV4BCJ6APDTZw+afn8A2Lb/EwDAqOEFhuhZHXeJnikPj/58YMVPZhuTJxis0Ihy4eI0n1h6APB1y0VYvYZ0IMuo4QUovPVmQ/RMn/Yy/e/c9LOzEj0g5VNjRaexMxfVNcst58jC65wgc38asv5Jt91AWXrNYVt6mniQZfGzH9fzHRV9dkC3lQfkGFVXiLABqejN+ql3oR4whLH5Sidar3f4XkbOyfam1XYmOeZBqpYc2VxrpAMAMPnG7PrZeSFO80Xbm6SDPLHorAJpDAuPFTKehcf12XH+I4hPDIDQZ2Y13nKuDcdOsxuN7igtKUJieL7pOS/ro79lXPw/N9paerTQ0aHG2sLTKIApD4+GRGJG2bxVpj0Q0J2mEGTNVFlLb2PDVry3Z5uxnbny10+k5eENze2fpMuntV7vMISd/Ex+L1mxE1lKMtVO4jSffAaXlhRh33/sM71e5Xf1xeDCHPxhyyWU39UXAIzjz9q/zMoCAN62pp1lR6cesP3sWGifGW88bvOdbG+ylp0WO41CcLc1WfGLQuxo7DoghFUc3E70yDEROd52JmAWPNLVg5Q3pD+8P2v/MpTfK+4Mze1vet3+pXwQ/rDlEiYO6Y3EgGyT4GXb5eEBsv3sxqNpzzsAZ/uS1K60Go/bfK/bmwCSWvQ0ESPMw4vSsmOJutsFwUvtTbqWJu/arNhNHNIb5QP6hva7xRE6hY28ZhOH9MYftlgHM9pWWrUTO94iRD47skirc+Iy34voaTQqoIrPLk548emJoMWOpFfY1QHWdDd6LuiVYxI9q2o8Qh8ez2cHpDqNA93+La8+uziP2/n0eMEqeltTowhGJKkKPrs44dSnZ+XDY312JAhHIw9dSIR9PWmf3mftX2alpSUA6akJB3btxReth0Jafry5tWBy2hcHLXgaRUna+ew08oh8ejwfnvbZBYOVT08oePSH9j39Lwm3+TTm7Yf3vxxkG8iiBU8TMWk+PMD8ob2wdBg2HDuPhaXD9PvfgsOn/o5DLc2YnCjEoZZmYZ4eK3r0dUhiNIDkj0bfYTxPosxJBwECCbLjQUeli86J43wy79jpJuP1IBH9fzt5FLB5fYUNYInPDsjW+8kSENNa+/Q0cUAkdpMThYbI2fWr1KSYnCjEljXWPj0aSuDSYFOpiNjRz6VqTsqsyjolIK7zj51uMqVqEBHsEjwA1q9vWuI5K3Z6P1kekgALaNHTxAOe2AHQ73sPWImeJFlrN29KPjT/QZPAsbnEND+737q8lxf+bftbUufJVEsJcj4ArN28CZAo1MAtHk18dl8AQIuj+2pMNOPALqSJHlvRRqOJAiuxYznU0qw/B2ygv+wCfNFzAmmNA8DYuuOJwM/uX4TJicJAvqD87P5F0qJnRVCVWIjV67RAidEAFugOVvmi9ZCxnwwAD81/EMdON2FEdjsSA7JNiddA6j87p3iCcQ5LYkA2vuozDsdONyGnPb23UtznEzpy81BaUkS+bQBA1heth0BeXwCoWlxFv74aTVQYtTopoTO97wmvLhuLoqF9wltZjGj67Coeqz8OIJWqdCj1xSALALasWcnWU5V+35MtTPKBX1P9AgDr+pNBbTvzOqmLCj6L5vo1H4AhdtU1y7Gj4R3TdqaIbADCD+DXX3se9XWpigGNnblIIFWXkv1GMeHu8UYDVZ6De8Ld400NWDNtPil2fex0E15/7Xk88otfGmNa4DSKIvV3WTS0T+RpCcX38q3Ps39aEfJKWPaLBt28703bmR9/+JHQSiLBMkEwOVEofe64OyfgqconjeP1dXzL0Op5GtKpQYaPP/wIieH5eGj+g1i7eZNlYj/B1g4eOGiQqZBzTfULWParZQDS8/DYfnIEt/3o3M5f+fuX0n+R935pPma2aDb8ghmneP2154X337njoC/FrjUajRkidM+UFacFziUGZBvj0QtfNExfMheHfv+SIU6HWpqxoM9IV9faePVT03WmL5krPfepyidta57KkBiQjacqn7QVvcTwfFf1lm0Fj2dW/t9jb+KHpYul+sm57Yfndr7fYdQtlzvxyC9+iWfKii3vD+RKm+kajcYeVuiI2JFehQtLh6HlcqfxXs9k4WMbq1oVXS7Myza+yI++pSOtt+LoWzqMn636LtLXcdLPTlTdxBEXuqvO2N1/546DlqkNVrhShYvNHcjJa0Xj4Q+4ztKWy52YkrCuXUlqU+594+1A5pNr+AFPOGXur9Fo3FF870pLoSu85+ep4/f/JwC+8MVc9IwoTQCmHDyeP82K4vzeALoFiBY40RgPmW4HRTPm4IO6t1DQKwet1ztwW92utPNPVc1EQa8c5D6f3vSWjLVe78D8FTW2928512YKWqFz8ETYflq3nGsz9pN5amrVTy7l98tFo0UJub11DUBuHhotdKmxaz4utzvup0egO1e7YWHpMNtzmq90Arn2r5NGo7GHFjsgXehyxo5IHYMvfM+UFWeC6Jm263gtzgheoyC9Qt+f9s9NGplnOu/wp6lgv8K8bIy2GHMCCVhJdImho6AVAVlrN28yZf6PyG5Hzh2pNvNB+7RIA9eiO8z9oIQ+vWMvAei2zNyG1bK5LTl33Jd2f7LH3bTnHVMYsey3DY1G0w1P7FihI/CEL0NEz7DuZlfMQU31C6YKK6pCrLDCvGy0WvfbFkLmslu4LERfaMvPt6AVoDsElKQldBzdDQCGb43tJ1daMs4Io/VKaUkR8q7sN/WjY3169P15OPWvWb3QVvdPDMgGLrejsTMXpSVF0t82NJo4Y9enjkXU5sdK7Fih6zjeCKBb8Gjhcyp6fq7fbxLD843PLTo9IQpUsiIBc8F+p9gJXhKwj4hh+8mlmqj2wrKqCtTXNSD/v7yeNqftd49gWVUFdva723Ksvq4Bt1z9GBevQr6fHYdxd07A//i7+VvSj05ssHyeR77Ap0hDbT3YftvQaOJKWXmto6i8xIBslJXXCkVDJHas0PGEjxa9KNYfFKkv8h85ymHzA9kcvKAEUXR/t6+DrYVnlYdnBa+fnNV+7sBBgzBpiLP9XLt+dlbQa6DvYfW80/uTPLydOw6m5eFpNJmG46i8C7AUmOJ7VwpFquN4o+WWJm8MgK2V5+f6fYZbWkx1xt05weTD2z37n02xFTdT556svMc0t51Jmnci7GRXz3FpMSu4eXgW/fBMeXStBzFw0CCpRVvdF0j5zmTz9KYsqxLm03nF6v46D0/T0/jN80tQVl4rjMoDzNF3v3l+ie11WeuuaPzUtLQlmpyxIwzRc2LlBbV+vyAxAcSdpLL48cSp9XoH15fnR+pCaUmR0THBKYHl4QG9HC+GR8fR3Y7z+ILg/Dv1lvfXeXiangoJNGB3cQBzZJ5MIEMULYj8XL+f0KXFZiNlaKQ6DPBz8IKAt1Upe3+rtISJQ3rj2n/eyB2zuzd5ftydqdeDGBmOS4s5RSYPL0iizoOL+v4ajSZjsSwtRgtMWIEkMjl4PKzcWHZjMvengxN9Ly0mk4cHiNuJ9Du8zbS9WXIDQFILSy58YD7360uop455PkGn9w8SnYen0WiCxCo1wU50UgnmhG+4Y6/872tA7++Q+OZGx+ti7y9TJzNqAsnDy08UdCWOp6infqaRSV0omjGHe33L+3fl4fmNzsPTaKxhgxSA9GAElVFt/fQXaEDcD4/H2TZrXxkZe/f7JN5+cywAYO7i48BVFwuF/1urdgWz2fs6MTBc5eGR8H/iO+PXvuz24VmlJVTXLE9LCyBjhI6jux3V3gwSoc9S5+FpejBWQQpxQaH1G0aGTD88rxw9fBV3TLJu/eT0nnZtipqvdGK0g7n8+6eEjs7H86u0mFQenl3tS6/7uY5qbwZEfkLOZ6fz8DQ9EVGUYxxQbf1O++HxsCsenQCwqvYCUAvulqabfnat11P3qJ96l+W4aEzm/iQqfnbXOS3n2vwLWuHl4YnqV9r53LwSpM+ubN+yrp+sv9VY3V/n4Wl6MqIoxzig0Pod9cOzQrZ49Ghk2RaPlmF93Vu+tQdaX/eWoy1NNfrhtbov/0JD5+HJ9MOzysN7ZvSt3Qejb8XOGyaYnq979Md4cFGqF9Smt/479xq6H55GEz5F48XNZ9s3vQZ8+j6+fPAXIa0oXOKQ8hREeyARgVVa8ZKH9/mlS8Jrf37pEjBEMAb/8vB27vx32+dF+9k6D0+jScfOZyN7jhVNR4QdxdF/02tU4MVraB55j/B8N2vzsn63kHgEOljFrh+e3zjph1c0Yw6KOON2iEqVyVxHmX54QHd05rYl87jXqa9rACwiOK0iO8n9neTBSf1R5E0FPtuPps+uYvB9zwD1iyxP1Xl4Gk0KO58NfU5Q2AVeiFBh/TxIzASptuK0H56fuM3FC2o+r9KKbEeJQPrhNXbm+toeaHqBdfiUyJ9IkC8evRA/OrEBgx2sUefhaXoiYRVfJkWirWgeeQ9W1b4P1MKRdadw8WhTLc1xd05ATfULmDV7Cvdk1ToZhDWf9MMjQSt+1dJ0lYeXc67N1/ZAOUwOips8PK/Fo3UenkbTTVjFl29/6BHbbc1mpGpq5sBeIAkKF482+uEBKeumuma5UPRUwGsXBdn5xLJTqh/eLQCmF3TPp31eqdZBZtj5Jq5+jLwrn3rqh+cXuh+eRpMizELKQRDH9UdlzUVlxfHnf+SqaDQhkH54LMTnJdXPzuv8gND98DQaTVjQwSq0JROnfnhBzCdGDT3mxNj5gd0Jr7/2vJHRTnLNRNgVjm653Ck8x+v8oLG6P5uHp9FoNC7IWrt5U+ziAEgnB7ajQxjz/fThue+HRxHmuO6Hp9FoMgESCLdzx0FX/juZ4tFkzEvyudfoUSfzieVLXhPf0xLc5uGl19bsxkltTDfzg0Dn4Wk0mpDI6grAMMhpv4K9b7wtfQGZ4tF2sPeTvb/VeX7O/1tLMxsrIeU+cp2H99XVI8I8vCIgJQYWPrmcPAQ2P2iivr9Go8l4TB/gh1qahScfamlOoiU1b+PVT5MuOx9k0dexu2ccsfXh0SajVR6eqBKBnb8t6PlBQ+5t9zppNBpNgGShWySzXD7Y62QcUnl4AEBy8UpLivBV1+D0JXO5H+5kn7Voxhy0nGszzmfHA5l/7Dz3F7Grpck+z/JVn3HC+5M8PMrMztg/Gk3Gk7Xh2Pmk/WnhYFdLMwyXhh0buj939PteYWT247IA4G8njxo9mnLaUwnajYf5E6yeD2uch0wtTfE9P6B+Th/PgbHtoP/gNZkA+TtOrqq9AGBdqDfvON6InLEjbJPO2Tk8fl4Zytr1+z4GZOp/Evl2mkX97BR6bqa+ThqNKvjxniXo966Gy/8HRuCMO5Un6NsAAAAASUVORK5CYII=",
   icethrone: "iVBORw0KGgoAAAANSUhEUgAAAEAAAABQCAYAAACpv3NFAAACVklEQVR4nO2bv0sDMRTHvxX9AwQ3QRwUuglVKLi4CJ10Vwd1l85u4uZcuquDuOtUcHGpFLTgVtBBBHER+gc41MGmpbExP5rm5Zr3WXrc5XJf3n0v7yW9y4GI+eVSZ9j+j5daLqSOqZAXi5Hp0BcUd/6mcQsAqLe+AACPT+8AgLsKOkA4JyTvAA4AtQBqgo8BgsLsDACgTiWgCzvAd4eq/C7YLJ8CAJrt73+Pi2ygwleWYAf46kif30+c+h13vZC8AzgA1AKo4QBQC6Bm5CwgRn+Rv1Xojtu2l+sF12zADrA9QVfpmeJ7LiDrMnUEO8C0oa7Ss0U1F7Bl1EqRHaBrYDrKx4ZplmAHqA5k9c7L6JzADrA9QYy2sfL23AIALK7kjdon7wBttSRXWMeX5wDc8/+4EQ54vb8e2M9ZQIF2DBCRM50DrK0uADB3iO0za9ueK0EN3laFL46KAIDqw6evLoPADvDV0UG1AaA/BmSF5B3AAaAWQA0HgFoANRwAagHU/KkDfK37x4Lu/wJ2gNiQ1/11xLYeUN4r/G6IX+wObbdd3BpYG2QHyDtiX/NT4aqbHaA6oHrGbVdkQqPTLcMOkHfENrqb4qo7eQdwAKgFUOO8JtirvBSs5+fMOtL0Y9q+ctW066cLO8D1xKxWjDLJO4ADQC2AGucxIJaKcdS5SfIO4ABQC6CGA0AtgBoOALUAanKq7wBUiFle1tud7R8CYAf0HbC0sUOtJSjiTdLkHcABoBZADQeAWgA1vbclJu3NEB38fkAX7RcjtUZrIpxRKub5i5Fh/AB/Eu2TuX0gwAAAAABJRU5ErkJggg==",
@@ -2527,6 +2528,8 @@ function renderLog(){
     logRow("The old king's errand", kingQuest.done ? "done" : "open", kingQuest.done) +
     logRow("The volcano tower", hallDone ? "taken" : "shut", hallDone) +
     logRow("The frozen king", north.kingDead ? "fallen" : "on his throne", north.kingDead) +
+    (br.seen || br.notes.size ? logRow("The yellow rooms", br.done ? "walked out · "+br.notes.size+"/"+BR_NOTE_IDS.length+" notes" :
+       br.notes.size+"/"+BR_NOTE_IDS.length+" notes", br.done) : "") +
     '<div class="grp">TALLY</div>' +
     logRow("Foes felled", num(tally.kills), undefined, "wooden_sword") +
     logRow("Sharks driven off", num(tally.sharks), undefined, "big_shark") +
@@ -2922,7 +2925,7 @@ function defenceFlat(){
 // можна відплисти, і жоден удар у неї не проходить.
 let hurtGrace=0;
 function hurt(n){
-  if(hurtGrace>0) return;
+  if(hurtGrace>0 || adm.god) return;              // адмін-панель: безсмертя
   // Щит і кожна річ броні знімають по одиниці, але хоч одиниця та проходить
   n=Math.max(1, n-defenceFlat());
   hp=Math.max(0, hp-n);
@@ -2943,6 +2946,7 @@ let sharkGrace=0;                       // секунди без акул піс
 function driveBack(){
   hp=Math.round(HP_MAX*0.7); drawHpBar();
   regenDelay=0;
+  if(brOn){ brRespawn(); return; }
   // У піраміді човна немає: тебе просто виносить назад до дверей, а прохід
   // починається спочатку. Раніше тут спрацьовував акулячий відкид — гравця
   // кидало до човна за півтори тисячі метрів, а гра й далі вважала, що він
@@ -3290,6 +3294,20 @@ const THOUGHTS = {
     "Snow. On the sea, on the rocks, on me.",
     "I did not think the world went on past the fire wall.",
     "It does. And somebody lives out here —\nI can smell woodsmoke."
+  ],
+  br_in: [
+    "I lean on the air. It gives.",
+    "Wet carpet. A hum that comes from everywhere at once.",
+    "Behind me the gap is wallpaper again."
+  ],
+  br_l1: [
+    "The EXIT sign lied politely.",
+    "Stairs, then concrete. Somewhere below, water."
+  ],
+  br_out: [
+    "Cold water. Real water. Then grass.",
+    "The drain was only a crack between two stones.",
+    "Whoever he was, he measured all of it.\nI hope someone tells the village."
   ],
   north_in: [
     "A ring of ice on the last island.",
@@ -3826,7 +3844,7 @@ addEventListener("keydown", e=>{
   if(e.code==="Space" && !e.repeat){
     e.preventDefault();
     if(fishingBusy()) cancelFishing();
-    else if(heldItem()==="rod") tryCast();
+    else if(heldItem()==="rod" && !brOn) tryCast();     // на килимі не порибалиш
     else doAttack();
   }
   if(e.code.startsWith("Digit")){
@@ -3845,7 +3863,7 @@ document.getElementById("game").addEventListener("mousedown", e=>{
   if(e.button===0){
     e.preventDefault();
     if(fishingBusy()) cancelFishing();
-    else if(heldItem()==="rod") tryCast();
+    else if(heldItem()==="rod" && !brOn) tryCast();     // на килимі не порибалиш
     else doAttack();
   }
 });
@@ -3864,7 +3882,7 @@ document.getElementById("shopModal").addEventListener("click", e=>{
 document.getElementById("bpTidy").addEventListener("click", tidyBag);
 document.querySelector("#weaponHud .slot").addEventListener("click", ()=>{
   if(fishingBusy()) cancelFishing();
-  else if(heldItem()==="rod") tryCast();
+  else if(heldItem()==="rod" && !brOn) tryCast();
   else doAttack();
 });
 // клік по правій руці в інвентарі — зняти зброю (щоб можна було битися кулаками)
@@ -3936,6 +3954,8 @@ function objSolidBlocked(px,py){
 // коробка під ногами (як у 1-й частині) — не можна стояти краєм над водою
 const P_HW=4, P_H=5;
 function footBlocked(px,py){
+  if(adm.noclip && mode==="foot") return false;         // адмін-панель: крізь стіни
+  if(brOn) return brBlocked(px,py);                     // у Backrooms — свої стіни
   for(const [ox,oy] of [[-P_HW,0],[P_HW,0],[-P_HW,-P_H],[P_HW,-P_H]]){
     const tx=Math.floor((px+ox)/TILE), ty=Math.floor((py+oy)/TILE);
     if(!g(tx,ty)) return true;                                              // вода
@@ -3943,6 +3963,7 @@ function footBlocked(px,py){
   }
   if(objSolidBlocked(px, py)) return true;                                  // об'єкти
   if(buildingBlocked(px, py)) return true;                                  // стіни будівель
+  if(seamBlocked(px, py)) return true;                                      // шов у Backrooms
   return false;
 }
 
@@ -4762,7 +4783,7 @@ function setupTouch(){
     atk.style.backgroundImage="url("+blank[1]+")";
     if(invOpen || logOpen || paused || thinking()) return;
     if(fishingBusy()) cancelFishing();
-    else if(heldItem()==="rod") tryCast();
+    else if(heldItem()==="rod" && !brOn) tryCast();     // на килимі не порибалиш
     else doAttack();
   });
   const atkUp=e=>{ e.preventDefault(); atk.style.backgroundImage="url("+blank[0]+")"; };
@@ -4888,6 +4909,8 @@ function atTempleDoor(){
 function interact(){
   if(!ready || dialog || shopOpen) return;
   if(sitting){ standUp(); return; }
+  if(brOn){ brInteract(); return; }
+  if(atSeam()){ seamTouch(); return; }
   if(atTempleDoor()){ fadeSwap(enterPyramid); return; }
   if(atCastleDoor()){ fadeSwap(enterHall); return; }
   if(atStaff()){ takeHallStaff(); return; }
@@ -4932,7 +4955,7 @@ let animClock=0;               // спільний годинник для ру�
 function loop(t){
   const dt=Math.min(0.05,(t-last)/1000); last=t;
   // на паузі світ стоїть, але його видно — тому все ще малюємо
-  if(paused || menuOpen){ draw(); fxBlit(); requestAnimationFrame(loop); return; }
+  if(paused || menuOpen || admOpen){ draw(); fxBlit(); requestAnimationFrame(loop); return; }
   tickSave(dt);
   animClock+=dt;
   updateDay(dt);
@@ -4940,6 +4963,30 @@ function loop(t){
   if(shakeT>0) shakeT-=dt;
   updateCursor(dt);
   updateThought(dt);
+  // Backrooms — свій світ: свій рух, свої страхи, а море, звірі й люди чекають
+  if(brOn){
+    if(!invOpen && !logOpen && !thinking() && !brNoteOpen){
+      const running=(keys["ShiftLeft"]||keys["ShiftRight"]) && stamina>0;
+      updateFoot(dt);
+      updateFloats(dt);
+      updateBombs(dt);
+      updateBackrooms(dt);
+      updateVitals(dt, running);
+      if(attackT>0) attackT-=dt;
+      if(hurtT>0) hurtT-=dt;
+      if(hurtGrace>0) hurtGrace-=dt;
+      if(regenT>0){
+        regenT-=dt; regenAcc+=dt*5;
+        if(regenAcc>=1){ const add=Math.floor(regenAcc); regenAcc-=add;
+          if(hp<HP_MAX){ hp=Math.min(HP_MAX, hp+add); drawHpBar(); } }
+      }
+      if(regenDelay>0) regenDelay-=dt;
+      else if(hp<HP_MAX){ hp=Math.min(HP_MAX, hp+dt*5); drawHpBar(); }
+    }
+    updateCompass();
+    updatePrompt();
+    draw(); fxBlit(); requestAnimationFrame(loop); return;
+  }
   if(!invOpen && !logOpen && !thinking()){
     flushThreats();          // те, що розігнала смерть, зникає тут
     const running=(keys["ShiftLeft"]||keys["ShiftRight"]) && stamina>0;
@@ -4972,6 +5019,7 @@ function loop(t){
     updateThoughtQueue(dt);
     updateNightFoes(dt);
     updateBombs(dt);
+    updateSeam();
     updateCocoon(dt);
     updateDrops(dt);
     checkBossFight();
@@ -5023,7 +5071,7 @@ const WALLS = [
     say:"The fire holds the way north. The tower first." }
 ];
 function activeWall(){
-  if(pyrOn || hallOn) return null;       // у залах піраміди й замку стін світу немає
+  if(pyrOn || hallOn || adm.noWalls) return null;       // у залах піраміди й замку стін світу немає
   let best=null;
   for(const w of WALLS){
     if(!w.on()) continue;
@@ -5098,6 +5146,7 @@ function drawBarrier(){
 const BARRIER_Y = (HOME_TY-4)*TILE;
 let barrierMsgAt=0;
 function applyBarrier(obj){
+  if(brOn) return;                       // Backrooms лежать «південніше» бар'єра
   if(obj.y > BARRIER_Y){
     obj.y = BARRIER_Y;
     if(obj.vy!==undefined && obj.vy>0) obj.vy=0;
@@ -5161,6 +5210,7 @@ function updateFoot(dt){
   const run=(keys["ShiftLeft"]||keys["ShiftRight"]) && stamina>0;
   let spd=run?72:46;
   if(hunger<=0) spd*=0.6;
+  if(adm.fast) spd*=2;
   let dx=0, dy=0;
   if(keys["ArrowLeft"]||keys["KeyA"]) dx-=1;
   if(keys["ArrowRight"]||keys["KeyD"]) dx+=1;
@@ -5196,13 +5246,13 @@ function distanceMeters(){
 }
 function updateCompass(){
   const m=distanceMeters();
-  if(!pyrOn && !hallOn && m>tally.deepest) tally.deepest=m;
+  if(!pyrOn && !hallOn && !brOn && m>tally.deepest) tally.deepest=m;
   updateShipGuide();
   // Зали піраміди лежать за краєм світу, тож лічильник там показував десятки
   // тисяч метрів і збивав з пантелику. Усередині його просто ховаємо.
   const comp=document.getElementById("compass");
-  if(comp) comp.style.display = (pyrOn||hallOn) ? "none" : "block";
-  if(pyrOn||hallOn){ updateGuide(m); return; }
+  if(comp) comp.style.display = (pyrOn||hallOn||brOn) ? "none" : "block";
+  if(pyrOn||hallOn||brOn){ updateGuide(m); return; }
   if(m>=100) showThought("start");        // перша віха — просто у відкритому морі
   document.getElementById("compassVal").textContent =
     m.toLocaleString("en-US").replace(/,/g," ");
@@ -5226,6 +5276,7 @@ function nextGoal(){
 function updateGuide(travelled){
   const el=document.getElementById("guide");
   if(!el) return;
+  if(brOn){ el.style.display="none"; return; }   // у Backrooms ніхто не знає, куди йти
   // Після завантаження збереження далеко на півночі табличка теж має з'явитись,
   // тому вмикається за відстанню, а підказка про чаклуна — лише поки він живий.
   if(!guideOn && travelled>=GUIDE_M){
@@ -5298,7 +5349,7 @@ function updateShipGuide(){
   const el=document.getElementById("shipGuide");
   if(!el) return;
   // під землею й у залі корабля не видно — там книга мовчить
-  const off = !bookOn || mode==="boat" || pyrOn || hallOn || tombOn;
+  const off = !bookOn || mode==="boat" || pyrOn || hallOn || tombOn || brOn;
   const m = shipMeters();
   if(off || m<=BOARD_M){
     el.style.display="none";
@@ -5348,13 +5399,15 @@ function drawRose(){
 
 function updatePrompt(){
   let msg="";
-  if(mode==="boat"){ if(nearLandSpot()) msg="E — go ashore"; }
+  if(brOn) msg=brPrompt();
+  else if(mode==="boat"){ if(nearLandSpot()) msg="E — go ashore"; }
   else if(sitting) msg="E — stand up";
   else {
     const npc=nearNPC();
     const bench=nearBench();
     if(npc) msg = "E — talk to " + (NPC_INFO[npc.id] ? NPC_INFO[npc.id].name : "?");
     else if(bench) msg="E — sit down";
+    else if(atSeam()) msg="E — lean on the wallpaper";
     else if(atTempleDoor()) msg="E — enter the pyramid";
     else if(shipMeters() <= BOARD_M) msg="E — board the boat";
   }
@@ -5396,6 +5449,774 @@ function drawGroundDetail(bio,x,y,sx,sy){
   ctx.drawImage(sheets.gdetail, v*TILE, bio===3?0:TILE, TILE, TILE,
                 sx, sy, TILE*ZOOM, TILE*ZOOM);
 }
+// ================= АДМІН-ПАНЕЛЬ =================
+// F9 або «\» — відкрити й закрити. Поки відкрита, гра стоїть. Тут усе, що
+// потрібно, щоб швидко перевірити будь-яке місце гри: безсмертя, гроші,
+// час доби, телепорт, будь-яка річ, вороги, стіни. На баланс звичайної гри
+// панель не впливає, доки нею не скористалися.
+const adm={ god:false, noclip:false, fast:false, noWalls:false, timeMul:1 };
+let admOpen=false;
+const ADM_PLACES=[
+  ["Start",          ()=>({ x:(SPAWN_TX+0.5)*TILE, y:(SPAWN_TY-2)*TILE })],
+  ["Village",        ()=>{ const w=villageObjs.find(o=>o.id==="vo_well"); return w ? { x:w.x, y:w.y+24 } : seamPos(); }],
+  ["The seam",       ()=>({ x:seamPos().x, y:seamPos().y+14 })],
+  ["Wizard's isle",  ()=>BOSS_ISLE.center],
+  ["Orc shore",      ()=>ORC_ISLE.center],
+  ["The tomb",       ()=>TOMB_ISLE.center],
+  ["Old king",       ()=>DVILL_ISLE.center],
+  ["Volcano tower",  ()=>CASTLE_ISLE.center],
+  ["Frost outpost",  ()=>FROST_ISLE.center],
+  ["Frozen throne",  ()=>THRONE_ISLE.center]
+];
+function admCss(){
+  if(document.getElementById("admCss")) return;
+  const st=document.createElement("style");
+  st.id="admCss";
+  st.textContent=`
+  #admModal { position:fixed; inset:0; z-index:40; display:none; align-items:center; justify-content:center;
+    background:rgba(10,8,14,.55); }
+  #admPanel { width:600px; max-width:calc(100vw - 32px); max-height:calc(100vh - 32px); overflow:auto; }
+  #admPanel .grp { font-size:10px; line-height:20px; letter-spacing:1px; color:var(--ink-soft); margin-top:10px; }
+  #admPanel .ln { display:flex; flex-wrap:wrap; gap:4px; }
+  #admPanel .info { font-size:10px; line-height:20px; letter-spacing:1px; color:var(--ink); white-space:pre-wrap; }
+  .admb { font-family:inherit; font-size:10px; line-height:20px; letter-spacing:1px; color:var(--ink);
+    background:transparent; cursor:pointer; border-style:solid; border-width:6px; padding:0 4px;
+    border-image:url(data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAAkAAAAJCAYAAADgkQYQAAAAV0lEQVR4nGNkgAJ7DaP/DGjg4I1zjAwMDAyMDAwMDK+urMJQAANiOmGMLDATfl06gaHgysl7DPYaRv+ZcJmADOisiAXqzf9XTt7DquDgjXOMjDAOvnACADy3HJ1drQ0MAAAAAElFTkSuQmCC) 3 fill stretch;
+    image-rendering:pixelated; }
+  .admb:hover { filter:brightness(1.08) drop-shadow(0 0 4px rgba(255,209,102,.55)); }
+  .admb.on { color:#2f7a2f; }
+  #admPanel select, #admPanel input { font-family:inherit; font-size:10px; line-height:20px; height:30px;
+    letter-spacing:1px; color:var(--ink); background:#f3e3c4; border:2px solid #8a5a3a; padding:0 4px; }
+  #admPanel select { flex:1; min-width:0; }
+  #admPanel input { width:60px; }
+  #admHint { font-size:10px; line-height:20px; letter-spacing:1px; color:var(--ink-soft); text-align:center; margin-top:10px; }`;
+  document.head.appendChild(st);
+}
+function admBuild(){
+  admCss();
+  let m=document.getElementById("admModal");
+  if(m) return m;
+  m=document.createElement("div"); m.id="admModal";
+  const p=uiPanel("ADMIN", m); p.id="admPanel";
+  const grp=t=>{ const g=document.createElement("div"); g.className="grp"; g.textContent=t; p.appendChild(g); };
+  const line=()=>{ const l=document.createElement("div"); l.className="ln"; p.appendChild(l); return l; };
+  const btn=(l,txt,fn,flag)=>{
+    const b=document.createElement("button"); b.className="admb"; b.textContent=txt;
+    if(flag) b.dataset.flag=flag;
+    b.addEventListener("click", e=>{ e.stopPropagation(); fn(); admRefresh(); });
+    l.appendChild(b); return b;
+  };
+  const info=document.createElement("div"); info.className="info"; info.id="admInfo"; p.appendChild(info);
+  grp("PLAYER");
+  let l=line();
+  btn(l,"God mode",()=>{ adm.god=!adm.god; },"god");
+  btn(l,"No walls (noclip)",()=>{ adm.noclip=!adm.noclip; },"noclip");
+  btn(l,"Fast legs",()=>{ adm.fast=!adm.fast; },"fast");
+  btn(l,"Heal",()=>{ hp=HP_MAX; hunger=100; stamina=STAM_MAX; drawHpBar(); drawHungerBar(); drawStaminaBar(); });
+  btn(l,"Max HP +20",()=>{ HP_MAX+=20; hp=HP_MAX; drawHpBar(); });
+  l=line();
+  btn(l,"Coins +100",()=>admCoins(100));
+  btn(l,"Coins +1000",()=>admCoins(1000));
+  btn(l,"Arrows +24",()=>{ quiver+=24; renderQuiver(); });
+  btn(l,"Save now",()=>{ writeSave(); notice("Saved.", 1200); });
+  grp("TIME");
+  l=line();
+  btn(l,"Dawn 06:00",()=>{ dayClock=0; });
+  btn(l,"Noon",()=>{ dayClock=6/24; });
+  btn(l,"Dusk 19:00",()=>{ dayClock=13/24; });
+  btn(l,"Midnight",()=>{ dayClock=18/24; });
+  l=line();
+  btn(l,"Time x1",()=>{ adm.timeMul=1; },"t1");
+  btn(l,"Time x10",()=>{ adm.timeMul=10; },"t10");
+  btn(l,"Time stopped",()=>{ adm.timeMul=0; },"t0");
+  grp("TRAVEL");
+  l=line();
+  for(const [name,fn] of ADM_PLACES) btn(l,name,()=>admTeleport(fn()));
+  l=line();
+  btn(l,"Backrooms L0",()=>admBackrooms(0));
+  btn(l,"Backrooms L1",()=>admBackrooms(1));
+  btn(l,"Leave Backrooms",()=>{ if(brOn) leaveBackrooms(); });
+  grp("ITEMS");
+  l=line();
+  const sel=document.createElement("select"); sel.id="admItem";
+  for(const id of Object.keys(ITEMS).sort((a,b)=>ITEMS[a].name.localeCompare(ITEMS[b].name))){
+    const o=document.createElement("option"); o.value=id; o.textContent=ITEMS[id].name+"  ("+id+")"; sel.appendChild(o);
+  }
+  const cnt=document.createElement("input"); cnt.type="number"; cnt.min="1"; cnt.value="1"; cnt.id="admCount";
+  l.appendChild(sel); l.appendChild(cnt);
+  btn(l,"Give",()=>{
+    const id=sel.value, n=Math.max(1, Math.min(999, parseInt(cnt.value)||1));
+    const def=ITEMS[id];
+    if(def.heart){ for(let i=0;i<n;i++) raiseMaxHp(def.heart); return; }
+    if(id==="arrow"){ quiver+=n; renderQuiver(); notice("+"+n+" arrows", 1200); return; }
+    // штабельні — однією купкою, решта — по одній
+    if(def.stack>1){ if(!addItem(id,n)) notice("No room.", 1200); }
+    else for(let i=0;i<n;i++) if(!addItem(id,1)){ notice("No room.", 1200); break; }
+    renderSlots(); renderBackpack();
+  });
+  grp("WORLD");
+  l=line();
+  btn(l,"Kill foes nearby",()=>{
+    let n=0;
+    for(const o of orcs) if(o.alive && Math.hypot(o.x-player.x,o.y-player.y)<320){ orcDamage(o, o.hp+9999); n++; }
+    notice(n+" foes down.", 1400);
+  });
+  btn(l,"Spawn shade",()=>admNight("shade"));
+  btn(l,"Spawn bats",()=>{ admNight("nightbat"); admNight("nightbat"); });
+  btn(l,"World walls off",()=>{ adm.noWalls=!adm.noWalls; },"walls");
+  const h=document.createElement("div"); h.id="admHint"; h.textContent="F9 or \\ to close"; p.appendChild(h);
+  m.addEventListener("click", e=>{ if(e.target===m) admClose(); });
+  document.body.appendChild(m);
+  return m;
+}
+function admCoins(n){ addMoney(n); }
+function admSpot(c){
+  // найближча клітинка, де можна стояти
+  for(let r=0;r<60;r++) for(let a=0;a<Math.max(1,r*3);a++){
+    const ang=a/Math.max(1,r*3)*Math.PI*2;
+    const x=c.x+Math.cos(ang)*r*8, y=c.y+Math.sin(ang)*r*8;
+    if(!footBlocked(x,y)) return { x, y };
+  }
+  return c;
+}
+function admTeleport(c){
+  if(!c) return;
+  if(pyrOn) leavePyramid();
+  if(hallOn && typeof leaveHall==="function") leaveHall();
+  if(brOn){ brOn=false; brNoteOpen=false; brHum(false); const el=document.getElementById("brNote"); if(el) el.style.display="none"; }
+  if(sitting) standUp();
+  mode="foot";
+  const s=admSpot(c);
+  player.x=s.x; player.y=s.y; player.moving=false;
+  boat.x=s.x; boat.y=s.y+40; boat.vx=0; boat.vy=0;
+  // човен ставимо на найближчу воду, щоб було на чому відплисти
+  for(let r=1;r<40;r++){ let ok=false;
+    for(const [dx,dy] of [[0,1],[1,0],[-1,0],[0,-1]]){
+      const tx=Math.floor(s.x/TILE)+dx*r, ty=Math.floor(s.y/TILE)+dy*r;
+      if(!g(tx,ty)){ boat.x=(tx+0.5)*TILE; boat.y=(ty+0.5)*TILE; ok=true; break; }
+    }
+    if(ok) break; }
+  followCam(player.x, player.y);
+}
+function admBackrooms(n){
+  if(!brOn){
+    if(mode!=="foot" || pyrOn || hallOn) admTeleport({ x:seamPos().x, y:seamPos().y+14 });
+    brReturn={ x:seamPos().x, y:seamPos().y };
+    brOn=true;
+  }
+  brEnterLevel(n);
+}
+function admNight(kind){
+  if(brOn || mode!=="foot") return;
+  if(!isNight()) dayClock=18/24;
+  const a=Math.random()*Math.PI*2;
+  const x=player.x+Math.cos(a)*90, y=player.y+Math.sin(a)*90;
+  const bio=biomeAt(Math.floor(player.y/TILE), Math.floor(player.x/TILE));
+  spawnNightFoe(kind, x, y, NIGHT_TIER[bio]||1);
+}
+function admRefresh(){
+  const m=document.getElementById("admModal"); if(!m) return;
+  const on={ god:adm.god, noclip:adm.noclip, fast:adm.fast, walls:adm.noWalls,
+             t1:adm.timeMul===1, t10:adm.timeMul===10, t0:adm.timeMul===0 };
+  for(const b of m.querySelectorAll(".admb[data-flag]")) b.classList.toggle("on", !!on[b.dataset.flag]);
+  const tx=Math.floor(player.x/TILE), ty=Math.floor(player.y/TILE);
+  const bio=["grass","desert","volcano","ice"][biomeAt(ty,tx)]||"?";
+  let alive=0; for(const o of orcs) if(o.alive) alive++;
+  document.getElementById("admInfo").textContent=
+    (brOn ? "BACKROOMS · level "+brLevel : "x "+Math.round(player.x)+"  y "+Math.round(player.y)+"  ·  "+distanceMeters()+" m  ·  "+bio)+
+    "\n"+clockText()+(isNight()?" night":" day")+"  ·  HP "+Math.round(hp)+"/"+HP_MAX+"  ·  coins "+money+"  ·  foes alive "+alive+
+    "\nnotes "+br.notes.size+"/"+BR_NOTE_IDS.length+"  ·  night foes "+nightFoes.filter(o=>o.alive).length;
+}
+function admToggle(){ admOpen ? admClose() : admOpenPanel(); }
+function admOpenPanel(){
+  const t=document.getElementById("title");
+  if(!ready || endOpen || (t && t.classList.contains("on"))) return;
+  const m=admBuild();
+  admOpen=true; m.style.display="flex"; admRefresh();
+}
+function admClose(){
+  admOpen=false;
+  const m=document.getElementById("admModal"); if(m) m.style.display="none";
+  for(const k in keys) keys[k]=false;          // щоб Хана не пішла сама
+}
+addEventListener("keydown", e=>{
+  const isKey = e.code==="F9" || e.code==="Backslash";
+  if(isKey && !e.repeat){
+    e.preventDefault(); e.stopImmediatePropagation(); admToggle(); return;
+  }
+  if(!admOpen) return;
+  if(e.code==="Escape"){ e.preventDefault(); e.stopImmediatePropagation(); admClose(); return; }
+  // поки панель відкрита, гра клавіш не чує; у полях вводу друкувати можна
+  e.stopImmediatePropagation();
+}, true);
+
+// ================= BACKROOMS: жовті кімнати й труби =================
+// Окремий світ зі своєю історією. Вхід — шов у повітрі на півночі села:
+// шматок жовтих шпалер стоїть посеред трави й піддається лише вночі.
+// Рівень 0 — жовті кімнати, записки топографа О. Ріла й двері EXIT, що
+// ведуть униз, а не назовні. Рівень 1 — бетон і труби; там живе Порожній:
+// коли гаснуть лампи, він іде на тебе, коли світло вертається — зникає.
+// Вихід — злив, звідки чути воду. Нагорода — ліхтар топографа.
+// Кімнати щоразу інші: генерується лабіринт кімнат зі стовпами по кутах.
+// Світ лежить далеко за краєм мапи (BR_OX/BR_OY), тож світові речі сюди
+// не дістають, а свій рух, колізію й малювання тут — свої.
+const BR_OX=-2000000, BR_OY=2000000;           // кратні TILE
+var brOn=false;                                // var: інші частини питають typeof
+let brLevel=0, brMap=null, brReturn=null, brNoteOpen=false;
+const br={ notes:new Set(), seen:false, done:false };
+// аркуш: tools/make_backrooms.py
+const BR_TILE={ carpetA:[0,0], carpetB:[1,0], stain:[2,0], paper:[3,0], top0:[4,0], paperWet:[5,0],
+                lamp0:[6,0], lamp0off:[7,0],
+                concA:[0,1], concB:[1,1], puddle:[2,1], pipe:[3,1], top1:[4,1], valve:[5,1],
+                bulb:[6,1], grate:[7,1],
+                note:[0,4], chair:[1,4], box:[2,4], bedroll:[3,4], shoe:[4,4] };
+const BR_LV=[
+  { name:"THE YELLOW ROOMS", sub:"Level 0", RW:7, RH:6, S:6, openP:0.22, loopP:0.3,
+    dark:[44,34,12,0.42], lampR:62, deadP:0.12, flickP:0.22, rim:"#6b5a2e",
+    floor:["carpetA","carpetA","carpetB","stain"], face:"paper", faceAlt:"paperWet", top:"top0",
+    lamp:"lamp0", lampOff:"lamp0off", props:["chair","box","shoe"] },
+  { name:"THE PIPE HALLS", sub:"Level 1", RW:6, RH:5, S:6, openP:0.06, loopP:0.18,
+    dark:[6,8,12,0.88], lampR:48, deadP:0.3, flickP:0.25, rim:"#4a5050",
+    floor:["concA","concA","concB","puddle"], face:"pipe", faceAlt:"valve", top:"top1",
+    lamp:"bulb", lampOff:"bulb", props:["box"] }
+];
+// Записки О. Ріла, топографа. Своя історія, окремо від головного сюжету.
+const BR_NOTES={
+  n1:{ lv:0, text:"Day 1.\nI was mending the village map when the corner of the paper peeled back. Behind it — this. Carpet. Hum.\nI have a pencil and forty sheets. I will measure my way out.\n— O. Reel, surveyor" },
+  n2:{ lv:0, text:"Day 2, or the same day twice.\nThe rooms do not repeat. I paced one corridor two times and wrote down two different numbers.\nIt is wider on the inside. I always suspected maps of that." },
+  n3:{ lv:0, text:"The lights are not for us.\nThey flicker when something walks under them. Count the flickers.\nIf the far ones go out first — do not go there." },
+  n4:{ lv:0, text:"Found a door marked EXIT.\nIt goes down, not out. Everything here goes down.\nI am writing this on the stairs. I am going anyway." },
+  n5:{ lv:0, text:"Found my own handwriting on the wallpaper. A note I have not written yet.\nIt says: follow the pipes.\nI do not like that it knows about pipes." },
+  n6:{ lv:1, text:"The level beneath. Concrete, pipes, and water somewhere I cannot see.\nThe hum is lower here. So is the ceiling.\nSo, I think, am I." },
+  n7:{ lv:1, text:"It has no light of its own. I call it the Hollow.\nWhen the bulbs die, it walks. When they come back, it is somewhere else.\nRun while it is dark. Do not try to fight it. I tried." },
+  n8:{ lv:1, text:"The pipes all run one way. Toward the sound of water.\nI am too tired to follow them. I leave my lantern for whoever reads this — it made the dark smaller.\nTell the village their map was wrong.\n— O.R." }
+};
+const BR_NOTE_IDS=Object.keys(BR_NOTES);
+
+// ---- шов у світі ----
+function seamPos(){
+  return { x:(VILLAGE_ORIGIN.tx+110+0.5)*TILE, y:(VILLAGE_ORIGIN.ty+16+1)*TILE };
+}
+function seamBlocked(px,py){
+  const s=seamPos();
+  return px>s.x-7 && px<s.x+7 && py>s.y-5 && py<s.y+1;
+}
+function atSeam(){
+  if(brOn || mode!=="foot") return false;
+  const s=seamPos();
+  return Math.abs(player.x-s.x)<14 && player.y>s.y-2 && player.y<s.y+16;
+}
+function seamTouch(){
+  if(!isNight()){
+    notice("Damp wallpaper, standing in the grass. It hums. It does not give — not in daylight.", 3600);
+    return;
+  }
+  fadeSwap(enterBackrooms);
+}
+function updateSeam(){
+  if(br.seen || mode!=="foot") return;
+  const s=seamPos();
+  if(Math.hypot(player.x-s.x, player.y-s.y) < 5*TILE){
+    br.seen=true;
+    notice("A strip of yellow wallpaper stands in the grass. It hums.", 3600);
+  }
+}
+function drawSeam(){
+  const im=sheets.backrooms; if(!im || !im.complete) return;
+  const s=seamPos();
+  ctx.drawImage(im, 16,32,16,32, Math.round((s.x-8-camX)*ZOOM), Math.round((s.y-31-camY)*ZOOM), 16*ZOOM, 32*ZOOM);
+}
+
+// ---- генерація рівня ----
+function brCellOf(px,py){ return [Math.floor((px-BR_OX)/TILE), Math.floor((py-BR_OY)/TILE)]; }
+function brPx(cx,cy){ return { x:BR_OX+(cx+0.5)*TILE, y:BR_OY+(cy+0.5)*TILE }; }
+function brWall(cx,cy){
+  const m=brMap; if(!m || cx<0 || cy<0 || cx>=m.W || cy>=m.H) return true;
+  return m.c[cy*m.W+cx]===1;
+}
+function brBlocked(px,py){
+  for(const [ox,oy] of [[-P_HW,0],[P_HW,0],[-P_HW,-P_H],[P_HW,-P_H]]){
+    const [cx,cy]=brCellOf(px+ox, py+oy);
+    if(brWall(cx,cy)) return true;
+  }
+  return false;
+}
+function brBuild(n){
+  const L=BR_LV[n], S=L.S, RW=L.RW, RH=L.RH, W=RW*S+1, H=RH*S+1;
+  const c=new Uint8Array(W*H);
+  const set=(x,y,v)=>{ c[y*W+x]=v; };
+  for(let y=0;y<H;y++) for(let x=0;x<W;x++) if(x%S===0 || y%S===0) set(x,y,1);
+  // прохід між сусідніми кімнатами: щілина на 2–3 клітинки або вся стіна
+  const carve=(i,j,ni,nj,open)=>{
+    if(ni!==i){                          // вертикальна стіна між (i,j) і (i+1,j)
+      const x=Math.max(i,ni)*S, y0=j*S+1;
+      if(open){ for(let y=y0;y<y0+S-1;y++) set(x,y,0); return; }
+      const gw=Math.random()<0.3?3:2, st=y0+Math.floor(Math.random()*(S-gw));
+      for(let y=st;y<st+gw;y++) set(x,y,0);
+    } else {
+      const y=Math.max(j,nj)*S, x0=i*S+1;
+      if(open){ for(let x=x0;x<x0+S-1;x++) set(x,y,0); return; }
+      const gw=Math.random()<0.3?3:2, st=x0+Math.floor(Math.random()*(S-gw));
+      for(let x=st;x<st+gw;x++) set(x,y,0);
+    }
+  };
+  // остовне дерево (пошук углиб) — щоб до кожної кімнати був шлях
+  const seen=new Uint8Array(RW*RH), linked=new Set();
+  const key=(a,b,c2,d)=>a<c2||(a===c2&&b<d) ? a+","+b+","+c2+","+d : c2+","+d+","+a+","+b;
+  const stack=[[0,RH-1]]; seen[(RH-1)*RW]=1;
+  while(stack.length){
+    const [i,j]=stack[stack.length-1];
+    const nb=[[1,0],[-1,0],[0,1],[0,-1]].map(([a,b])=>[i+a,j+b])
+      .filter(([a,b])=>a>=0&&b>=0&&a<RW&&b<RH&&!seen[b*RW+a]);
+    if(!nb.length){ stack.pop(); continue; }
+    const [a,b]=nb[Math.floor(Math.random()*nb.length)];
+    seen[b*RW+a]=1; linked.add(key(i,j,a,b));
+    carve(i,j,a,b, Math.random()<L.openP);
+    stack.push([a,b]);
+  }
+  // зайві петлі й цілі зали без стін — так Backrooms і виглядають
+  for(let j=0;j<RH;j++) for(let i=0;i<RW;i++) for(const [a,b] of [[i+1,j],[i,j+1]]){
+    if(a>=RW || b>=RH || linked.has(key(i,j,a,b))) continue;
+    const r=Math.random();
+    if(r<L.openP) carve(i,j,a,b,true);
+    else if(r<L.openP+L.loopP) carve(i,j,a,b,false);
+  }
+  // стовп посеред деяких кімнат
+  for(let j=0;j<RH;j++) for(let i=0;i<RW;i++)
+    if(Math.random()<0.14 && !(i===0&&j===RH-1)) set(i*S+3, j*S+3, 1);
+  const m={ n, L, W, H, S, c, lights:[], props:[], notes:[], items:[], exit:null,
+            start:{ cx:3, cy:(RH-1)*S+3 } };
+  brMap=m;
+  // відстань від старту — щоб поставити вихід і записки подалі
+  const dist=brDistFrom(m.start.cx, m.start.cy);
+  m.dist=dist;
+  const floors=[];
+  for(let y=1;y<H-1;y++) for(let x=1;x<W-1;x++) if(!c[y*W+x] && dist[y*W+x]>=0) floors.push([x,y]);
+  // лампи — по одній у кімнаті, деякі мертві або мерехтять
+  for(let j=0;j<RH;j++) for(let i=0;i<RW;i++){
+    const r=Math.random();
+    m.lights.push({ cx:i*S+3, cy:j*S+3, dead:r<L.deadP && !(i===0&&j===RH-1),
+                    flick:r>=L.deadP && r<L.deadP+L.flickP, ph:Math.random()*10, on:true });
+  }
+  // вихід
+  if(n===0){
+    // двері — у верхній зовнішній стіні (стіни між кімнатами тонкі, і
+    // табличці нема де висіти), якнайдалі від старту
+    let best=null, bd=-1;
+    for(let x=1;x<W-1;x++){
+      if(x%S===0 || c[W+x]) continue;                       // не на стовпі, під дверима підлога
+      const d=dist[W+x];
+      if(d>bd){ bd=d; best={ cx:x, cy:0 }; }
+    }
+    m.exit={ kind:"door", cx:best.cx, cy:best.cy };
+  } else {
+    let best=null, bd=-1;
+    for(const [x,y] of floors){ const d=dist[y*W+x]; if(d>bd){ bd=d; best={cx:x,cy:y}; } }
+    m.exit={ kind:"grate", cx:best.cx, cy:best.cy };
+    // табір топографа поруч зі стоком: лежак, записка, ліхтар
+    const near=floors.filter(([x,y])=>Math.abs(x-best.cx)+Math.abs(y-best.cy)>=1 &&
+                                         Math.abs(x-best.cx)+Math.abs(y-best.cy)<=3)
+                     .sort(()=>Math.random()-0.5);
+    if(near[0]) m.props.push({ kind:"bedroll", cx:near[0][0], cy:near[0][1] });
+    if(near[1]) m.notes.push({ id:"n8", cx:near[1][0], cy:near[1][1] });
+    if(near[2]) m.items.push({ id:hasItem("lantern")?"glowcap":"lantern", count:hasItem("lantern")?3:1,
+                               ...brPx(near[2][0], near[2][1]), taken:false });
+  }
+  // записки — по відстані від старту, рівномірно
+  const ids=BR_NOTE_IDS.filter(id=>BR_NOTES[id].lv===n && id!=="n8");
+  const pool=floors.filter(([x,y])=>dist[y*W+x]>4 && !(x===m.exit.cx && Math.abs(y-m.exit.cy)<=1))
+                   .sort((a,b)=>dist[a[1]*W+a[0]]-dist[b[1]*W+b[0]]);
+  ids.forEach((id,k)=>{
+    const q=Math.min(pool.length-1, Math.floor(pool.length*(0.12+0.8*k/Math.max(1,ids.length-1))*0.9 + Math.random()*pool.length*0.06));
+    const [x,y]=pool[q];
+    m.notes.push({ id, cx:x, cy:y });
+  });
+  // дрібниці для настрою — не заважають ходити
+  for(let k=0;k<Math.round(RW*RH*0.35);k++){
+    const [x,y]=floors[Math.floor(Math.random()*floors.length)];
+    if(m.notes.some(o=>o.cx===x&&o.cy===y)) continue;
+    m.props.push({ kind:L.props[Math.floor(Math.random()*L.props.length)], cx:x, cy:y });
+  }
+  // вигляд підлоги й стін — за хешем, щоб не мерехтіло
+  m.fv=new Uint8Array(W*H);
+  for(let i=0;i<W*H;i++) m.fv[i]=Math.floor(Math.random()*1000);
+  return m;
+}
+// хвиля від клітинки: скільки кроків до кожної (−1 — не дійти)
+function brDistFrom(sx,sy){
+  const m=brMap, W=m.W, H=m.H, d=new Int16Array(W*H).fill(-1);
+  if(brWall(sx,sy)) return d;
+  const q=[sx+sy*W]; d[q[0]]=0;
+  for(let h=0;h<q.length;h++){
+    const k=q[h], x=k%W, y=(k-x)/W;
+    for(const [a,b] of [[1,0],[-1,0],[0,1],[0,-1]]){
+      const nx=x+a, ny=y+b;
+      if(nx<0||ny<0||nx>=W||ny>=H) continue;
+      const nk=ny*W+nx;
+      if(d[nk]>=0 || m.c[nk]) continue;
+      d[nk]=d[k]+1; q.push(nk);
+    }
+  }
+  return d;
+}
+
+// ---- вхід, перехід, вихід ----
+const brState={ black:"calm", t:18, hollow:null, scare:null, flowT:0, hum:null };
+function enterBackrooms(){
+  brReturn={ x:player.x, y:player.y };
+  brOn=true;
+  if(pet) pet.sayT=0;
+  showThought("br_in", true);
+  brEnterLevel(0);
+}
+function brEnterLevel(n){
+  brLevel=n;
+  brBuild(n);
+  const p=brPx(brMap.start.cx, brMap.start.cy+1);    // під лампою, а не в ній
+  player.x=p.x; player.y=p.y+4; player.dir="up"; player.moving=false;
+  mode="foot";
+  followCam(player.x, player.y);
+  brState.black="calm"; brState.t=n===1?18:1e9; brState.hollow=null; brState.scare=null;
+  showPlace(BR_LV[n].name, BR_LV[n].sub);
+  brHum(true);
+}
+function brRespawn(){
+  // тут не тонуть і не помирають — прокидаєшся на початку рівня
+  const p=brPx(brMap.start.cx, brMap.start.cy+1);
+  player.x=p.x; player.y=p.y+4;
+  followCam(player.x, player.y);
+  brState.black="calm"; brState.t=brLevel===1?22:1e9; brState.hollow=null;
+  for(const l of brMap.lights) l.on=true;
+  notice("You wake up on the damp floor. The hum never stopped.", 3200);
+}
+function leaveBackrooms(){
+  brOn=false; brNoteOpen=false;
+  brHum(false);
+  const el=document.getElementById("brNote"); if(el) el.style.display="none";
+  if(brReturn){ player.x=brReturn.x; player.y=brReturn.y+10; }
+  player.dir="down";
+  followCam(player.x, player.y);
+  if(!br.done){ br.done=true; showThought("br_out", true); }
+  else notice("Wet grass. Real air. The wallpaper behind you is only wallpaper.", 3200);
+}
+
+// ---- записка ----
+function brNoteEl(){
+  let el=document.getElementById("brNote");
+  if(el) return el;
+  el=document.createElement("div");
+  el.id="brNote";
+  el.style.cssText="position:fixed;left:50%;top:50%;transform:translate(-50%,-50%);z-index:60;"+
+    "display:none;width:520px;max-width:calc(100vw - 32px);box-sizing:border-box;padding:30px 30px 20px;"+
+    "background:#efe6cc;color:#3a2e1c;border:4px solid #5b4a30;box-shadow:0 0 0 4px #2c2418;"+
+    "font-family:MushroomPixel,monospace;font-size:20px;line-height:30px;white-space:pre-wrap;";
+  el.innerHTML='<div class="nh" style="color:#8a6a3a;margin-bottom:10px"></div><div class="nt"></div>'+
+    '<div class="nf" style="color:#8a6a3a;margin-top:20px;text-align:right"></div>';
+  document.body.appendChild(el);
+  return el;
+}
+function brOpenNote(id){
+  const el=brNoteEl(), first=!br.notes.has(id);
+  br.notes.add(id);
+  el.querySelector(".nh").textContent="NOTE "+(BR_NOTE_IDS.indexOf(id)+1)+" OF "+BR_NOTE_IDS.length+
+    (first ? "" : "  · read before");
+  el.querySelector(".nt").textContent=BR_NOTES[id].text;
+  el.querySelector(".nf").textContent=touchOn ? "tap to put it down" : "E — put it down";
+  el.style.display="block";
+  brNoteOpen=true;
+  if(first && id==="n3") brState.pendingScare=true;
+  if(first && id==="n7" && brLevel===1 && brState.black==="calm") brState.t=Math.min(brState.t, 6);
+}
+function brCloseNote(){
+  brNoteOpen=false;
+  const el=document.getElementById("brNote"); if(el) el.style.display="none";
+  if(brState.pendingScare){ brState.pendingScare=false; brStartScare(); }
+}
+addEventListener("keydown", e=>{
+  if(!brNoteOpen) return;
+  if(["KeyE","Enter","Escape","Space"].includes(e.code)){
+    e.preventDefault(); e.stopImmediatePropagation(); if(!e.repeat) brCloseNote();
+  }
+}, true);
+addEventListener("pointerdown", e=>{
+  if(brNoteOpen){ e.preventDefault(); brCloseNote(); }
+}, true);
+
+// що поруч: записка, двері, злив
+function brNear(){
+  const m=brMap; if(!m) return null;
+  for(const o of m.notes){
+    const p=brPx(o.cx,o.cy);
+    if(Math.hypot(player.x-p.x, player.y-p.y-4) < 14) return { kind:"note", o };
+  }
+  const e=m.exit, p=brPx(e.cx,e.cy);
+  if(e.kind==="door" && Math.abs(player.x-p.x)<12 && player.y>p.y && player.y<p.y+TILE*1.4)
+    return { kind:"door" };
+  if(e.kind==="grate" && Math.hypot(player.x-p.x, player.y-p.y-4) < 14) return { kind:"grate" };
+  return null;
+}
+function brPrompt(){
+  const n=brNear(); if(!n) return "";
+  if(n.kind==="note") return br.notes.has(n.o.id) ? "E — read the note again" : "E — read the note";
+  if(n.kind==="door") return "E — open the EXIT door";
+  return "E — climb into the drain";
+}
+function brInteract(){
+  const n=brNear(); if(!n) return;
+  if(n.kind==="note"){ brOpenNote(n.o.id); return; }
+  if(n.kind==="door"){
+    fadeSwap(()=>{ showThought("br_l1", true); brEnterLevel(1); });
+    return;
+  }
+  fadeSwap(leaveBackrooms);
+}
+
+// ---- світло, мерехтіння, Порожній ----
+function brLightOn(l){
+  if(l.dead) return false;
+  const b=brState.black;
+  if(b==="dark") return false;
+  if(b==="warn") return Math.sin(animClock*31+l.ph*7) > -0.1;
+  if(l.flick){
+    // довго горить, раптом блимає двічі-тричі
+    const t=(animClock*0.7+l.ph)%6;
+    if(t>5.2) return Math.sin(animClock*40+l.ph) > 0;
+  }
+  return true;
+}
+function brStartScare(){
+  // на мить видно його під далекою лампою — і лампа гасне
+  const m=brMap, [pcx,pcy]=brCellOf(player.x,player.y);
+  let best=null, bd=1e9;
+  for(const l of m.lights){
+    const d=Math.hypot(l.cx-pcx, l.cy-pcy);
+    if(d<7 || d>13 || brWall(l.cx,l.cy+1) || brWall(l.cx,l.cy+2)) continue;
+    if(Math.abs(d-9)<bd){ bd=Math.abs(d-9); best=l; }
+  }
+  if(!best) return;
+  const p=brPx(best.cx, best.cy+2);                  // стоїть під лампою, не в ній
+  brState.scare={ x:p.x, y:p.y, t:1.8, l:best };
+}
+function brSpawnHollow(){
+  const m=brMap, [pcx,pcy]=brCellOf(player.x,player.y);
+  const d=brDistFrom(pcx,pcy);
+  const cand=[];
+  for(let k=0;k<d.length;k++) if(d[k]>=8 && d[k]<=13) cand.push(k);
+  if(!cand.length) return;
+  const k=cand[Math.floor(Math.random()*cand.length)], x=k%m.W, y=(k-x)/m.W;
+  const p=brPx(x,y);
+  brState.hollow={ x:p.x, y:p.y+6, fade:0, t:0, field:d, fieldT:0, gone:false };
+}
+function updateBackrooms(dt){
+  const m=brMap; if(!m) return;
+  const S=brState;
+  // темрява на першому рівні: блимання, потім усе гасне, і він іде
+  if(brLevel===1){
+    S.t-=dt;
+    if(S.black==="calm" && S.t<=0){ S.black="warn"; S.t=2.2; notice("The bulbs stutter.", 1800); }
+    else if(S.black==="warn" && S.t<=0){ S.black="dark"; S.t=9; brSpawnHollow(); }
+    else if(S.black==="dark" && S.t<=0){ S.black="calm"; S.t=22+Math.random()*12;
+      if(S.hollow) S.hollow.gone=true; }
+  }
+  for(const l of m.lights) l.on=brLightOn(l);
+  const h=S.hollow;
+  if(h){
+    h.t+=dt;
+    if(h.gone){ h.fade-=dt*1.6; if(h.fade<=0) S.hollow=null; }
+    else {
+      h.fade=Math.min(1, h.fade+dt*1.2);
+      // кожні чверть секунди — нова хвиля від гравця, і він іде вниз по ній
+      h.fieldT-=dt;
+      const [pcx,pcy]=brCellOf(player.x,player.y);
+      if(h.fieldT<=0){ h.field=brDistFrom(pcx,pcy); h.fieldT=0.25; }
+      const [hx,hy]=brCellOf(h.x,h.y-4);
+      let tx=player.x, ty=player.y;
+      if(hx!==pcx || hy!==pcy){
+        let bk=-1, bd=1e9;
+        for(const [a,b] of [[1,0],[-1,0],[0,1],[0,-1]]){
+          const nx=hx+a, ny=hy+b; if(brWall(nx,ny)) continue;
+          const v=h.field[ny*m.W+nx]; if(v>=0 && v<bd){ bd=v; bk=ny*m.W+nx; }
+        }
+        if(bk>=0){ const p=brPx(bk%m.W, Math.floor(bk/m.W)); tx=p.x; ty=p.y+4; }
+      }
+      const dx=tx-h.x, dy=ty-h.y, dd=Math.hypot(dx,dy)||1, sp=54*dt;
+      h.x+=dx/dd*Math.min(sp,dd); h.y+=dy/dd*Math.min(sp,dd);
+      if(Math.hypot(player.x-h.x, player.y-h.y) < 10 && hp>0){
+        hurt(22); shake(3,0.3);
+        notice("It passes through you. Cold all the way in.", 2600);
+        // торкнувся — і світло вертається: гра не загонить у кут
+        h.gone=true; S.black="calm"; S.t=24+Math.random()*10;
+      }
+    }
+  }
+  if(S.scare){
+    S.scare.t-=dt;
+    S.scare.l.dead = S.scare.t<0.4;
+    if(S.scare.t<=0) S.scare=null;
+  }
+  // підібрати ліхтар
+  for(const it of m.items){
+    if(it.taken || Math.hypot(player.x-it.x, player.y-it.y) > 12) continue;
+    if(!addItem(it.id, it.count)){ notice("No room in the bag.", 1400); continue; }
+    it.taken=true;
+    const d=ITEMS[it.id];
+    notice(d.name+(d.note ? " — "+d.note : ""), 3200);
+    playSfx("star");
+  }
+  brHumTick();
+}
+
+// ---- гул ламп (WebAudio, тихо; лише коли звук увімкнено) ----
+let brAudio=null;
+function brHum(on){
+  try{
+    if(on && sfxOn && !brAudio){
+      const ac=new (window.AudioContext||window.webkitAudioContext)();
+      const o1=ac.createOscillator(), o2=ac.createOscillator(), f=ac.createBiquadFilter(), g=ac.createGain();
+      o1.type="sawtooth"; o1.frequency.value=60; o2.type="sine"; o2.frequency.value=120;
+      f.type="lowpass"; f.frequency.value=380; g.gain.value=0.018;
+      o1.connect(f); o2.connect(f); f.connect(g); g.connect(ac.destination);
+      o1.start(); o2.start();
+      brAudio={ ac, g };
+    } else if(!on && brAudio){ brAudio.ac.close(); brAudio=null; }
+  }catch(e){ brAudio=null; }
+}
+function brHumTick(){
+  if(!brAudio) return;
+  const b=brState.black;
+  const v = b==="dark" ? 0.002 : b==="warn" ? (Math.sin(animClock*31)>0 ? 0.03 : 0.004) : (brLevel===1?0.012:0.018);
+  brAudio.g.gain.value=v;
+}
+
+// ---- малювання ----
+function brDrawTile(key, sx, sy){
+  const t=BR_TILE[key];
+  ctx.drawImage(sheets.backrooms, t[0]*16, t[1]*16, 16, 16, sx, sy, 16*ZOOM, 16*ZOOM);
+}
+function drawBackrooms(){
+  const m=brMap, im=sheets.backrooms;
+  ctx.imageSmoothingEnabled=false;
+  ctx.fillStyle="#000"; ctx.fillRect(0,0,canvas.width,canvas.height);
+  if(!m || !im || !im.complete) return;
+  const L=m.L, T=TILE*ZOOM;
+  const vw=canvas.width/ZOOM, vh=canvas.height/ZOOM;
+  const x0=Math.max(0, Math.floor((camX-BR_OX)/TILE)-1), y0=Math.max(0, Math.floor((camY-BR_OY)/TILE)-1);
+  const x1=Math.min(m.W-1, Math.ceil((camX+vw-BR_OX)/TILE)+1), y1=Math.min(m.H-1, Math.ceil((camY+vh-BR_OY)/TILE)+1);
+  const SX=cx=>Math.round((BR_OX+cx*TILE-camX)*ZOOM), SY=cy=>Math.round((BR_OY+cy*TILE-camY)*ZOOM);
+  // підлога й стіни
+  for(let y=y0;y<=y1;y++) for(let x=x0;x<=x1;x++){
+    const k=y*m.W+x, sx=SX(x), sy=SY(y), v=m.fv[k];
+    if(!m.c[k]){
+      const f=v%23===0 ? L.floor[3] : v%7===0 ? L.floor[2] : v%2 ? L.floor[0] : L.floor[1];
+      brDrawTile(f, sx, sy);
+      continue;
+    }
+    if(!brWall(x,y+1)){ brDrawTile(v%9===0 ? L.faceAlt : L.face, sx, sy); continue; }
+    brDrawTile(L.top, sx, sy);
+    // світлий обідок там, де верх стіни межує з підлогою
+    ctx.fillStyle=L.rim;
+    if(!brWall(x-1,y)) ctx.fillRect(sx, sy, ZOOM, T);
+    if(!brWall(x+1,y)) ctx.fillRect(sx+T-ZOOM, sy, ZOOM, T);
+    if(!brWall(x,y-1)) ctx.fillRect(sx, sy, T, ZOOM);
+  }
+  // вихід
+  const e=m.exit;
+  if(e.kind==="door") ctx.drawImage(im, 0,32,16,32, SX(e.cx), SY(e.cy-1), 16*ZOOM, 32*ZOOM);
+  else brDrawTile("grate", SX(e.cx), SY(e.cy));
+  // речі й записки, гравець і Порожній — за глибиною
+  const list=[];
+  for(const p of m.props) list.push({ y:BR_OY+(p.cy+0.5)*TILE, f:()=>brDrawTile(p.kind, SX(p.cx), SY(p.cy)) });
+  for(const n of m.notes){
+    const read=br.notes.has(n.id);
+    list.push({ y:BR_OY+(n.cy+0.5)*TILE, f:()=>{
+      if(read) ctx.globalAlpha=0.6;
+      brDrawTile("note", SX(n.cx), SY(n.cy));
+      ctx.globalAlpha=1;
+    }});
+  }
+  for(const it of m.items) if(!it.taken){
+    const ii=itemImg[it.id];
+    list.push({ y:it.y, f:()=>{ if(ii && ii.complete) ctx.drawImage(ii, Math.round((it.x-8-camX)*ZOOM),
+      Math.round((it.y-12-camY+Math.sin(animClock*3)*1)*ZOOM), 16*ZOOM, 16*ZOOM); } });
+  }
+  list.push({ y:player.y, f:()=>{ drawPlayer(); drawCocoon(); if(attackT>0) drawSwordSwing(); } });
+  const h=brState.hollow, sc=brState.scare;
+  const drawHollow=(x,y,a)=>{
+    const fr=Math.floor(animClock*6)%4;
+    ctx.globalAlpha=Math.max(0,Math.min(1,a));
+    ctx.drawImage(im, 32+fr*16,32,16,32, Math.round((x-8-camX)*ZOOM), Math.round((y-31-camY)*ZOOM), 16*ZOOM, 32*ZOOM);
+    ctx.globalAlpha=1;
+  };
+  if(h) list.push({ y:h.y, f:()=>drawHollow(h.x,h.y,h.fade) });
+  if(sc) list.push({ y:sc.y, f:()=>drawHollow(sc.x,sc.y,Math.min(1,sc.t*2)) });
+  list.sort((a,b)=>a.y-b.y);
+  for(const d of list) d.f();
+  drawBombs();
+  // лампи на стелі — поверх усього
+  for(const l of m.lights){
+    if(l.cx<x0-1||l.cx>x1+1||l.cy<y0-1||l.cy>y1+1) continue;
+    const key=l.on ? L.lamp : L.lampOff;
+    if(key==="bulb" && !l.on){ ctx.globalAlpha=0.45; }
+    brDrawTile(key, SX(l.cx), SY(l.cy));
+    ctx.globalAlpha=1;
+  }
+  // темрява зі світлом ламп
+  drawBrDark(m);
+  // очі видно й у темряві
+  const eyes=(x,y,a)=>{
+    if(a<=0.05) return;
+    ctx.fillStyle="rgba(242,239,224,"+Math.min(1,a).toFixed(2)+")";
+    for(const ex of [-2,1]) ctx.fillRect(Math.round((x+ex-camX)*ZOOM), Math.round((y-26-camY)*ZOOM), ZOOM, ZOOM);
+  };
+  if(h) eyes(h.x,h.y,h.fade);
+  if(sc) eyes(sc.x,sc.y,sc.t*2);
+  drawFloats();
+}
+function drawBrDark(m){
+  const L=m.L;
+  const w=Math.ceil(canvas.width/ZOOM)+2, hh=Math.ceil(canvas.height/ZOOM)+2;
+  if(nightCv.width!==w || nightCv.height!==hh){ nightCv.width=w; nightCv.height=hh; }
+  const ox=Math.floor(camX), oy=Math.floor(camY);
+  let a=L.dark[3];
+  if(brState.black==="dark") a=Math.min(0.96, a+0.1);
+  if(nightSight>0) a*=0.55;
+  nctx.globalCompositeOperation="source-over";
+  nctx.clearRect(0,0,w,hh);
+  nctx.fillStyle="rgba("+L.dark[0]+","+L.dark[1]+","+L.dark[2]+","+a.toFixed(3)+")";
+  nctx.fillRect(0,0,w,hh);
+  nctx.globalCompositeOperation="destination-out";
+  const lights=[{ x:player.x, y:player.y-8, r:playerLightR()*(brLevel===0?1.2:1) }];
+  for(const l of m.lights) if(l.on){ const p=brPx(l.cx,l.cy); lights.push({ x:p.x, y:p.y, r:L.lampR }); }
+  const e=m.exit;
+  if(e.kind==="door"){ const p=brPx(e.cx,e.cy); lights.push({ x:p.x, y:p.y-12, r:20 }); }   // табличка EXIT світить
+  for(const b of blasts) if(b.t<0.3) lights.push({ x:b.x, y:b.y, r:60 });
+  for(const l of lights){
+    const cx=Math.round(l.x-ox), cy=Math.round(l.y-oy), rr=Math.round(l.r);
+    if(cx<-rr || cy<-rr || cx>w+rr || cy>hh+rr) continue;
+    for(const [f,al] of LIGHT_STEPS) nightDisc(cx,cy,Math.round(rr*f),al);
+  }
+  nctx.globalCompositeOperation="source-over";
+  ctx.save();
+  ctx.imageSmoothingEnabled=false;
+  ctx.drawImage(nightCv, Math.round((ox-camX)*ZOOM), Math.round((oy-camY)*ZOOM), w*ZOOM, hh*ZOOM);
+  // червоний відсвіт таблички EXIT
+  if(e.kind==="door"){
+    nctx.clearRect(0,0,w,hh);
+    const p=brPx(e.cx,e.cy);
+    nctx.fillStyle="rgba(220,40,50,0.12)";
+    const cx=Math.round(p.x-ox), cy=Math.round(p.y-12-oy);
+    for(const q of [22,14]) for(let dy=-q;dy<=q;dy++){ const hw=Math.floor(Math.sqrt(q*q-dy*dy)); nctx.fillRect(cx-hw,cy+dy,hw*2+1,1); }
+    ctx.drawImage(nightCv, Math.round((ox-camX)*ZOOM), Math.round((oy-camY)*ZOOM), w*ZOOM, hh*ZOOM);
+  }
+  ctx.restore();
+}
+// збереження: які записки прочитано, чи знайдено шов, чи вибрався
+function brSave(){ return { notes:[...br.notes], seen:br.seen, done:br.done }; }
+function brLoad(x){
+  if(!x) return;
+  br.notes=new Set(x.notes||[]); br.seen=!!x.seen; br.done=!!x.done;
+}
+
 // ================= НІЧНІ: тіні й кажани =================
 // Уночі на суші поза світлом ліхтарів з'являються тіні й кажани. Чим далі
 // від дому, тим вони сильніші (nightTier). На світанку розсипаються без
@@ -5560,14 +6381,16 @@ function isNight(){ return nightK()>0.6; }
 let nightSight=0;                        // світляний гриб: секунд нічного зору
 let wasNight=false;
 function updateDay(dt){
-  dayClock=(dayClock+dt/DAY_LEN)%1;
+  dayClock=(dayClock+dt*adm.timeMul/DAY_LEN)%1;
   if(nightSight>0) nightSight-=dt;
   const n=isNight();
-  if(n && !wasNight) notice("Night falls. Things move in the dark.", 3200);
-  if(!n && wasNight) notice("Dawn. The dark things burn away.", 2800);
+  if(n && !wasNight && !inInterior()) notice("Night falls. Things move in the dark.", 3200);
+  if(!n && wasNight && !inInterior()) notice("Dawn. The dark things burn away.", 2800);
   wasNight=n;
   const el=document.getElementById("clockLbl");
-  if(el) el.textContent=(nightK()>0.6 ? "NIGHT" : nightK()>0 ? "DUSK" : "DAY")+" · "+clockText();
+  // у Backrooms годинник не знає, котра година
+  if(el) el.textContent = brOn ? "LEVEL "+brLevel+" · ??:??" :
+    (nightK()>0.6 ? "NIGHT" : nightK()>0 ? "DUSK" : "DAY")+" · "+clockText();
 }
 // що світить уночі: Хана (з ліхтарем удвічі далі), ліхтарі сіл і застави,
 // світляні гриби на землі, вогонь у повітрі
@@ -5592,6 +6415,7 @@ function lightSources(){
     L.push({ x:l.x, y:l.y, r:l.r + (Math.sin(t*4.1 + l.x*0.13) > 0.6 ? 1 : 0), warm:true });
   }
   for(const d of drops) if(d.id==="glowcap") L.push({ x:d.x, y:d.y-6, r:16 });
+  { const sp=seamPos(); L.push({ x:sp.x, y:sp.y-14, r:20+(Math.sin(t*9)>0.8?2:0), warm:true }); }
   for(const b of bombs) L.push({ x:b.x, y:b.y, r:12, warm:true });
   for(const b of bursts) if(b.t<0.5) L.push({ x:b.x, y:b.y-8, r:44, warm:true });
   for(const b of blasts) if(b.t<0.3) L.push({ x:b.x, y:b.y, r:60, warm:true });
@@ -5663,6 +6487,7 @@ function draw(){
   // тремтіння від вибуху: зсуваємо камеру тільки на час малювання
   const shk=shakeOfs();
   camX+=shk[0]; camY+=shk[1];
+  if(brOn){ drawBackrooms(); camX-=shk[0]; camY-=shk[1]; return; }
   buildGrid();
   ctx.imageSmoothingEnabled=false;
   const x0=gx0+1, y0=gy0+1, x1=gx0+gw-2, y1=gy0+gh-2;
@@ -5757,8 +6582,12 @@ function draw(){
     if(f.y+24<camY || f.y-24>camY+canvas.height/ZOOM) continue;
     drawables.push({ y:f.y, kind:"fire", f });
   }
+  { const sp=seamPos();
+    if(Math.abs(sp.x-camX-canvas.width/ZOOM/2) < canvas.width/ZOOM && Math.abs(sp.y-camY-canvas.height/ZOOM/2) < canvas.height/ZOOM)
+      drawables.push({ y:sp.y, kind:"seam" }); }
   drawables.sort((a,b)=>a.y-b.y);
   for(const d of drawables){
+    if(d.kind==="seam"){ drawSeam(); continue; }
     if(d.kind==="orc"){ drawOrc(d.o); continue; }
     if(d.kind==="crit"){ drawCritter(d.o); continue; }
     if(d.kind==="fire"){ drawFireballs1(d.f); continue; }
@@ -9639,7 +10468,8 @@ function snapshot(){
   const it=s=>s ? { id:s.id, count:s.count } : null;
   return {
     v:1, at:Date.now(), playT, seed:SEED,
-    mode, px:player.x, py:player.y, pdir:player.dir,
+    // у Backrooms зберігаємо місце біля шва: кімнати однаково щоразу інші
+    mode, px:(brOn&&brReturn)?brReturn.x:player.x, py:(brOn&&brReturn)?brReturn.y+10:player.y, pdir:player.dir,
     bx:boat.x, by:boat.y, bdir:boat.dir4,
     money, hp, hunger, stamina,
     inv:inv.map(it), backpack:backpack.map(it), invSel,
@@ -9719,7 +10549,7 @@ function tickSave(dt){
 // усе, що з'явилося разом із прогресією й північчю, — окремим шматком,
 // щоб старі збереження не ламались
 function saveExtra(){
-  return { hpMax:HP_MAX, hallSkullsPaid, dayClock, moonDropped,
+  return { hpMax:HP_MAX, hallSkullsPaid, dayClock, moonDropped, br:brSave(),
            north:(typeof northSave==="function") ? northSave() : null };
 }
 function loadExtra(x){
@@ -9727,6 +10557,7 @@ function loadExtra(x){
   if(x.hpMax) HP_MAX=x.hpMax;
   if(typeof x.dayClock==="number") dayClock=x.dayClock;
   moonDropped=!!x.moonDropped;
+  brLoad(x.br);
   hallSkullsPaid=!!x.hallSkullsPaid;
   if(x.north && typeof northLoad==="function") northLoad(x.north);
 }

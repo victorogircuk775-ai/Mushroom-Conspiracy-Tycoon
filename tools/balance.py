@@ -68,6 +68,12 @@ STAGES = [
     ("Піраміда: брат",     [("brother", 1)],                       1),
     ("Вулкан: міст",       [("cowling", 3), ("cowling_mage", 2), ("fskull", 2)], 2),
     ("Вулкан: зала",       [("fskull_big", 2)],                    2),
+    # далека північ: острівна залога льоду й король із підмогою, яку він
+    # кличе за бій (дві хвилі по двоє скелетів і воїн із половини життя)
+    ("Лід: залога",        [("frost_skelly", 2), ("frost_archer", 1),
+                            ("frost_warrior", 1), ("ice_wraith", 1)], 3),
+    ("Крижаний король",    [("frost_king", 1), ("frost_skelly", 4),
+                            ("frost_warrior", 1)], 3),
 ]
 # чаклуна в ORC_KIND немає — він окремий
 FOES.setdefault("wizard", {"hp": 600 if "--plan" in sys.argv else 900,
@@ -84,6 +90,8 @@ CURRENT = {
     "Піраміда: брат":      dict(sword=12, staff=14, df=4, hp=100),
     "Вулкан: міст":        dict(sword=12, staff=18, df=4, hp=100),
     "Вулкан: зала":        dict(sword=12, staff=18, df=4, hp=100),
+    "Лід: залога":         dict(sword=12, staff=18, df=4, hp=100),
+    "Крижаний король":     dict(sword=12, staff=18, df=4, hp=100),
 }
 
 
@@ -119,6 +127,57 @@ def fight(gear, group):
     return int(max_hits), lost, t
 
 
+def king_fight(gear, dodge=0.5, dt=0.05):
+    """Бій із крижаним королем крок за кроком, як у грі (updateNorth):
+    мерців він кличе по двоє раз на 13 с (з половини життя — троє, з
+    воїном, раз на 10 с), уламки — раз на 7.5 с (5.5 с), 12 або 16 штук.
+    Гравець спершу рубає підмогу, потім короля. dodge — яку частку
+    уламків вдається пропустити між собою (вони летять віялом із проміжками).
+    Повертає (секунд, HP втрачено, скільки зіль на повне здоров'я треба)."""
+    k = FOES["frost_king"]
+    dmg = gear["sword"]
+    hp_k = k["hp"]
+    t, lost = 0.0, 0.0
+    summon, nova = 7.0, 4.5
+    adds = []                                  # життя кожного мерця
+    swing = 0.0
+    angry = False
+    while hp_k > 0 and t < 600:
+        t += dt
+        if not angry and hp_k < k["hp"] / 2:
+            angry = True
+        summon -= dt
+        if summon <= 0:
+            summon = 10 if angry else 13
+            want = 3 if angry else 2
+            for i in range(want):
+                if len(adds) < 4:
+                    kind = "frost_warrior" if (angry and i == 0) else "frost_skelly"
+                    adds.append([kind, FOES[kind]["hp"]])
+        nova -= dt
+        if nova <= 0:
+            nova = 5.5 if angry else 7.5
+            lost += max(1, 22 - gear["df"]) * (1 - dodge) * 1.0   # у середньому один уламок
+        # удар гравця
+        swing -= dt
+        if swing <= 0:
+            swing = SWING
+            if adds:
+                adds[0][1] -= dmg
+                if adds[0][1] <= 0:
+                    adds.pop(0)
+            else:
+                hp_k -= dmg
+        # шкода по гравцю: король — половина замахів (ти б'єш його чи мерця
+        # поруч), мерці — усі
+        lost += max(1, k["dmg"] - gear["df"]) * 0.5 / k["cd"] * dt
+        for kind, _ in adds:
+            o = FOES[kind]
+            lost += max(1, o["dmg"] - gear["df"]) / o["cd"] * dt
+    pots = max(0, -(-int(lost) // gear["hp"]) - 1)
+    return t, lost, pots
+
+
 def report(gears, title):
     print("\n" + title)
     print("%-22s %-28s %7s %9s %6s" % ("етап", "спорядження", "ударів", "HP втрат", "сек"))
@@ -133,7 +192,14 @@ def report(gears, title):
 if __name__ == "__main__":
     if "--plan" in sys.argv:
         sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
-        from balance_plan import PLAN
+        from balance_plan import PLAN, PLAN_NO_FROST
         report(PLAN, "ЗАПРОПОНОВАНА ПРОГРЕСІЯ")
+        report(PLAN_NO_FROST, "БЕЗ КРИЖАНОГО СПОРЯДЖЕННЯ МЕЗИ")
+        print("\nКРИЖАНИЙ КОРОЛЬ, крок за кроком (секунд, HP втрат, зілля)")
+        for name, g in (("з крижаним мечем і бронею", PLAN["Крижаний король"]),
+                        ("лише обсидіан і залізо", PLAN_NO_FROST["Крижаний король"])):
+            for dodge in (0.3, 0.7):
+                t, lost, pots = king_fight(g, dodge)
+                print("  %-28s ухил %.0f%%: %4.0f с, %5.0f HP, зілля: %d" % (name, dodge * 100, t, lost, pots))
     else:
         report(CURRENT, "ПОТОЧНА ГРА (найкраще можливе спорядження на кожному етапі)")

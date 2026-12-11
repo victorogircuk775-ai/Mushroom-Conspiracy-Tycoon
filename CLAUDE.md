@@ -50,14 +50,16 @@ mask = NW*8 + NE*4 + SW*2 + SE
 
 ### Перевіряти очима, а не на віру
 
-У контейнері є Chromium і Playwright:
+У контейнері є Chromium і Playwright. Шлях до браузера між контейнерами
+міняється (був `chromium-1194`, став `chromium-1243`), тож його не
+вказувати — `require('playwright')` і `chromium.launch()` без параметрів
+самі знаходять встановлений. Якщо потрібен WebGL — додати аргументи
+`--use-gl=swiftshader --enable-unsafe-swiftshader`.
 
-```
-/opt/pw-browsers/chromium-1194/chrome-linux/chrome
-require('/opt/node22/lib/node_modules/playwright')
-```
-
-запускати з `--use-gl=swiftshader --enable-unsafe-swiftshader`. Кожну зміну
+Корисне в тестах: `titleChoose("new")` і `localStorage.clear()` — щоб
+пройти титульний екран; `activeWall=function(){return null;}` — щоб стіни
+не заважали телепортам; після телепорту закрити думку
+(`thought=null` і сховати `#thought`), інакше скріншот чорний. Кожну зміну
 вигляду треба знімати скріншотом і дивитися. Приклади скриптів — у
 скретчпаді сесій (`uishot.js`, `dlgshot.js` тощо).
 
@@ -72,6 +74,13 @@ require('/opt/node22/lib/node_modules/playwright')
 | `tools/editor_palette.py` | ріже паки на окремі речі для палітри редактора |
 | `tools/unity_export.py` | розкладає все з HTML у дерево файлів під Unity |
 | `tools/reconstruct/` | відновлення мап зі скріншотів (зчитування ґрунту, пошук спрайтів) |
+| `tools/pixelkit.py` | свій інструмент піксель-арту: рампи, заміна кольорів, обвідка, сніг на верхах. Стиль — `assets/STYLE.md` |
+| `tools/make_items.py`, `embed_items.py` | нові мечі, броня, серце → `ITEM_B64` |
+| `tools/make_snow.py`, `make_snow_houses.py`, `make_throne.py` | сніговий біом: реквізит, хати під снігом, крижаний трон |
+| `tools/make_frost_foes.py` | крижані вороги й король (перефарбовані з наявних аркушів) |
+| `tools/make_north_maps.py` | мапи застави й трону (`maps/frost_outpost.json`, `maps/frozen_throne.json`) |
+| `tools/embed_sheet.py` | кладе PNG у `SHEETS_B64` гри |
+| `tools/balance.py --plan` | симуляція балансу по етапах і бій із королем |
 
 ## Перенесення в Unity
 

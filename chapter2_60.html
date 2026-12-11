@@ -829,6 +829,8 @@
 
 <script>
 const SHEETS_B64 = {
+  water_ice: "iVBORw0KGgoAAAANSUhEUgAAAEUAAABFCAYAAAAcjSspAAADqElEQVR4nO2bPW4bMRCFnwGdIL1SBFKVHCCNm5Rp7AsYbl0EiS7h1pKKAD6FgRRpDNiNGrcC3ElwYfW+glPYq3Ap/swMZ5fLlV4prcjh44+GH7nAQTs6AoDji9lrSiGL68mRRhmfv/+slfHh46cscQxSCtAW1wSuXp6fSHVsTRmOR/j29Uvty/uHR2xWa/3oFEVtKEA3fWvKZrXG9O5WVEhInKAlkpQ9HI+cn1cDoDZ9mgheWqYrcK1Ru1mt8fL8VPvMjDNpTaGOAkkD7cC1OyxUHtuUP7NfOJnMowWbkjbQ9VzT0xFgmjIcj/Dj999az1OHtFZDqOWkmMcypakhbc9vDVWxSaau05SQy11ZjO0U4v7h0fmcpCOdpmgECTSb59gpRChmbnvUMlqtPKeJZIwrrymSuagRZNP/LKZ8HeA1JWVRbeNv06fzs1PytDUX42rqL64n4eljNizW0OF4tA1EmtBpaHp5xe4Qe+qT15RYRdwF1ZVqp6T21W85hkgS0b1VpyDT8cXsNbRRayuOTkEmoBugqWbKATS9qWbKATS9aWf6dGVvA+QDTclrCnWHWxJoSjalj6CJbUpKJloKaGKb4uvxnPsdn6SgyWsKFzRpGGLun6jPmynE4nrifI47db2m5ABNkv2TnUL4xGmPakbbF9AUNKUU0GTudrlydUDQlFJAk2nI+dkpAPq0tUFTFDKZPwLCDa1GVW7QNL28Itdvypz6rDUlVNHy7lYUiDkSYwffFKWMzq6lFJ1S5yATsLufovZgbyETkB807ZhSMmiiip3Rlg6aOFsF38KudpYcU1ugiTOiXaAJeDelrUSrFNA0aKIin0oBTQNAtmWXqgTQNAB0jjylATQtCWgK5ilc0LS4mYt3qwDvxkAl+8aAT5ypS751QNHJZJ6U52jcGAiJfeNaSyl5Dufqh6R8qqKmlAKaUmR3QNSUUkBTpQoyATLQBBCnD2VYuy4c5wBNFWSi1m/K+cICRb6Klu/rSG7Q1LWUoDfqJGQCZKCp15AJyAuanKbkAk1t/luxM9pcoEnrPBrgXzU1pXqWHFMboIl71OLa3G5N6QtokrTBe2xqfpFyNhtTCaBpC5mA/z1GMaTPoGkA6Bx5SgNoQ1zQFGW0bd5o4t4YqGTeGAiJOnVZtw6okuY5GjcGYmLfuNaSNM+xn8kFmkim7BtoIplSEmhyvZrLAU2A8M0wV0Pt0ZQLNHFezfVJtKa4KlomBGL3pCZoajIR3Sv9A+1Y2+T+6UKjAAAAAElFTkSuQmCC",
+  gdetail: "iVBORw0KGgoAAAANSUhEUgAAAGAAAAAgCAYAAADtwH1UAAABgUlEQVR4nO2Xv0rEQBDGN+IDHJx2dmcj2EfEwlKCD2BrkwdIIQhCegsfII2d7AMccqWVbCDlwYHsdTbCHvgGn9Uiyd2ZP2aTzd78IM0m2Zn9dmZ2ljGCGAJCKrhlaEAIqQAAxrXpzFADYp716tNOZ0DMMwip0Pcm7DSzdOGk+J6JSQHkxPI8z4gdF2hdGABIl6u1cX8ypo3YQKuCVCkTV/6J1ZsgpMLZ8UFnPtYy1LVz/+F5+p4Lhtvr81K/hVTwJ2OWLlfMunWablGFVK3NPUsXKFL1EDfZBWpfGk9g0rmYZ5VFGiI6eHUg63G70sxhisFl+1lIEARBEESX8Chwtg0lGjJPQgoKl2n1MvD99piLltHlHV02SqgskK7PN0+vG/8ppuppmJD4Fdiv8/HR4WjrOxK8GYMTjUcBtmUhY+tlkDG7S2GtDOgbHgX4KwvnSYjPD5kbsz0zjTu3KwezDo6L+5da69sz5RBjvxGpH9vF/5o+NO75y8SnSyZBEARR5AfKnOXt4BB+kAAAAABJRU5ErkJggg==",
   ice:         "iVBORw0KGgoAAAANSUhEUgAAAFAAAAAwCAYAAACG5f33AAABGUlEQVR4nO3bMU7DQBgF4d9WjgAFZQq4AU0azk5DkxskBWUKuANUsTaOjRSNlH1I81WRq6eJLTfeoRbsP95/lq739rp7G+bXvr9OXbeO8wup8aoyt138o+3A7fPL/df84fN4mH63d2LMHZgcr+pyU9KdOFblxztLjDj8l3it9nHuvXl6hHsPuUXS1qu3sG5jQMiAkAEhA0IGhAwIGRAyIGRAyICQASEDQgaEDAgZEDIgZEDIgJABIQNCBoQMCBkQMiC06T2Aenh8uvpm8J68AyEDQgaEDAgZEDIgZEDIgJABoSlg++F2uqStY3toJWnYmrUDN72M8yHJEdPiVTWPcHrExHhVs7NyVTkngNYkxataeAunDWwlbvsFvC9OX+rOvbwAAAAASUVORK5CYII=",
   iceprops:    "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",
   arrow_fly:   "iVBORw0KGgoAAAANSUhEUgAAAEAAAAAQCAYAAACm53kpAAABTUlEQVR4nNWXMY6DMBBFn9M4DTeJlJY7BOUmNCk5AOV2eww6b7cHmANstyehmi2AyEELdjZ2wn7J+kKy+d94PDNAHqiIqM+ZdII+XiLqnFNAL6eD+s/P9tE0TVB3l0HYVFWFiAAgIlRVBWAyaC1Bm6YBYOSnfvzNRMCkvzZpigCd8SPIFgHWWvU5BXYMJ4TPgTUx4qYsSwBGDm4+tClrrXZdd8MRPsKYZ2sva/86YhLLiKgQhNuTXRoicmXP58P6ZpwYsZ8B++MZgLZtp/VrBnj7+FqdZ63Vvu8NwGg4Cu+f30zrHtH/lxHgRUIS/WuWjszWsacUbQDicoBzTn1OqZ+yCvzJQAzuqAIqIno5HYKd6FQGzYyToSiKZO+a7nzo7jvn8KvQWnXL0QnC2Intj2fqul4Uz4QtdKLAfQkzqe5GOtHBzCtE2c7f6PbxAxbeM5uZw/LqAAAAAElFTkSuQmCC",
@@ -974,8 +976,11 @@ function isDesertRaw(ty,tx){
 // собою і пустелю, і вулкан. Щоб віднести його назад у далеку північ,
 // постав ICE_M = 30000, а ICE_FAR_M = Infinity — тоді смуга стане
 // відкритою, як у вулкана.
-const ICE_M     = 400;      // ближній край смуги, метрів від дому
-const ICE_FAR_M = 1500;     // дальній край
+// Лід стояв тимчасово на 400–1500 м від дому — для перевірки, і так і
+// лишився. Тепер він там, де й мав бути: за вулканом, і до самого кінця
+// мапи. Межа 30 000 м — п'ять кілометрів після вулканічного плато.
+const ICE_M     = 30000;    // ближній край, метрів від дому
+const ICE_FAR_M = Infinity; // дальнього немає: лід — останній край світу
 let ICE_TY = 0, ICE_FAR_TY = 0;
 function iceEdge(tx){
   return ICE_TY + Math.round(Math.sin(tx*0.083+2.1)*3 + Math.sin(tx*0.029+0.4)*2);
@@ -1185,7 +1190,17 @@ const [OBJ_SCAN_X, OBJ_SCAN_Y] = (()=>{
 })();
 
 // ---------------- процедурна генерація (нескінченна) ----------------
-const SEED = (Math.random()*1e9)|0;
+// Зерно світу. Раніше бралося випадкове при кожному запуску — тож після
+// перезавантаження процедурні острови були б уже інші, і збережений герой
+// опинився б посеред моря або всередині скелі. Тепер зерно пишеться в
+// збереження й береться звідти; нова гра лишається в тому самому світі.
+const SEED = (()=>{
+  try{
+    const d=JSON.parse(localStorage.getItem("mct_save_v1"));
+    if(d && Number.isFinite(d.seed)) return d.seed|0;
+  }catch(e){}
+  return (Math.random()*1e9)|0;
+})();
 
 function hash2(x,y,s){
   let h = (x|0)*374761393 + (y|0)*668265263 + (s|0)*1274126177;
@@ -5171,6 +5186,13 @@ function updatePrompt(){
   }
 }
 
+function drawGroundDetail(bio,x,y,sx,sy){
+  const h=hash2(x,y,SEED+4271);
+  if(h > (bio===3 ? 0.42 : 0.30)) return;
+  const v=Math.floor(hash2(x,y,SEED+911)*6);
+  ctx.drawImage(sheets.gdetail, v*TILE, bio===3?0:TILE, TILE, TILE,
+                sx, sy, TILE*ZOOM, TILE*ZOOM);
+}
 function draw(){
   if(!ready) return;
   // тремтіння від вибуху: зсуваємо камеру тільки на час малювання
@@ -5184,8 +5206,8 @@ function draw(){
     const sx=Math.round((x*TILE-camX)*ZOOM), sy=Math.round((y*TILE-camY)*ZOOM);
     const bio=biomeAt(y,x);
     const wf=WATER_FRAMES[waterFrame][waterVar(x,y)];
-    // свого моря в льоду ще немає — поки бере звичайне
-    ctx.drawImage(bio===2?sheets.water_volc:(bio===1?sheets.water_des:sheets.water),
+    // море льоду — своє, холодніше (tools/make_ground.py)
+    ctx.drawImage(bio===3?sheets.water_ice:bio===2?sheets.water_volc:(bio===1?sheets.water_des:sheets.water),
                   wf[0],wf[1],TILE,TILE, sx,sy,TILE*ZOOM,TILE*ZOOM);
     const key=groundTile(x,y);
     if(!key) drawFoam(x,y,sx,sy);          // на воді коло берега — піна
@@ -5195,6 +5217,10 @@ function draw(){
                 : (bio===1?sheets.desert:sheets.island);
       const t=tab[key];
       ctx.drawImage(sh, t[0],t[1],TILE,TILE, sx,sy,TILE*ZOOM,TILE*ZOOM);
+      // Сніг і пісок у паках — суцільна заливка. На траві ж по клітинці
+      // сидить по два кущики, і саме вони роблять землю живою. Тож на сніг
+      // і пісок лягають свої дрібниці, за хешем координат, щоб не було сітки.
+      if(key==="C" && (bio===3 || bio===1)) drawGroundDetail(bio,x,y,sx,sy);
       // на вулкані поверх породи лягає лава, міст і кам'яна підлога зали
       const g=volcCell(x,y);
       if(g===VG_LAVA) drawLava(x,y,sx,sy);
@@ -7662,6 +7688,11 @@ function toggleHud(){
 // Вимкнути шейдери не можна — це частина вигляду гри, а не налаштування.
 // F3 лише перемикає між м'яким і кінескопним.
 const FX_MODES=["SOFT","CRT"];
+// Чи стоїмо в льоду: дивимось на біом під тим, хто зараз рухається.
+function fxSnowy(){
+  const px=(mode==="boat"?boat.x:player.x), py=(mode==="boat"?boat.y:player.y);
+  return biomeAt(Math.floor(py/TILE), Math.floor(px/TILE))===3;
+}
 let fxMode=0;
 let fx=null, fxDead=false;
 
@@ -7838,7 +7869,12 @@ function fxBlit(){
   gl.viewport(0,0,f.a.w,f.a.h);
   gl.useProgram(f.pBright.p);
   gl.uniform1i(f.pBright.u.uTex,0);
-  gl.uniform1f(f.pBright.u.uCut, crt?0.62:0.70);
+  // На снігу цвітіння вимикається майже повністю. Сніг — це 92% яскравості,
+  // поріг був 70%: на великому полі розмите світіння підсвічувало все поле,
+  // і воно впиралось у чисто білий, а з ним зникали й тіні, й деталі. Лід
+  // виглядав пласкою білою плямою саме через це.
+  const snowy = fxSnowy();
+  gl.uniform1f(f.pBright.u.uCut, snowy ? 0.90 : (crt?0.62:0.70));
   gl.drawArrays(gl.TRIANGLES,0,3);
   // 2. розмиття a -> b -> a
   gl.useProgram(f.pBlur.p);
@@ -7861,7 +7897,7 @@ function fxBlit(){
   gl.activeTexture(gl.TEXTURE1); gl.bindTexture(gl.TEXTURE_2D,f.a.tex);
   gl.uniform1i(f.pMix.u.uBloom,1);
   gl.uniform2f(f.pMix.u.uRes,f.w,f.h);
-  gl.uniform1f(f.pMix.u.uBloomAmt, crt?0.75:0.55);
+  gl.uniform1f(f.pMix.u.uBloomAmt, snowy ? 0.12 : (crt?0.75:0.55));
   gl.uniform1f(f.pMix.u.uVig,      crt?0.55:0.32);
   gl.uniform1f(f.pMix.u.uCrt,      crt?1:0);
   gl.uniform1f(f.pMix.u.uScan,     f.h/Math.max(1,ZOOM));  // рядок на піксель гри
@@ -8809,7 +8845,7 @@ function canSave(){
 function snapshot(){
   const it=s=>s ? { id:s.id, count:s.count } : null;
   return {
-    v:1, at:Date.now(), playT,
+    v:1, at:Date.now(), playT, seed:SEED,
     mode, px:player.x, py:player.y, pdir:player.dir,
     bx:boat.x, by:boat.y, bdir:boat.dir4,
     money, hp, hunger, stamina,

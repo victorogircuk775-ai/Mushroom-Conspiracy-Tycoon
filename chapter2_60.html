@@ -829,6 +829,7 @@
 
 <script>
 const SHEETS_B64 = {
+  snowprops: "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",
   water_ice: "iVBORw0KGgoAAAANSUhEUgAAAEUAAABFCAYAAAAcjSspAAADqElEQVR4nO2bPW4bMRCFnwGdIL1SBFKVHCCNm5Rp7AsYbl0EiS7h1pKKAD6FgRRpDNiNGrcC3ElwYfW+glPYq3Ap/swMZ5fLlV4prcjh44+GH7nAQTs6AoDji9lrSiGL68mRRhmfv/+slfHh46cscQxSCtAW1wSuXp6fSHVsTRmOR/j29Uvty/uHR2xWa/3oFEVtKEA3fWvKZrXG9O5WVEhInKAlkpQ9HI+cn1cDoDZ9mgheWqYrcK1Ru1mt8fL8VPvMjDNpTaGOAkkD7cC1OyxUHtuUP7NfOJnMowWbkjbQ9VzT0xFgmjIcj/Dj999az1OHtFZDqOWkmMcypakhbc9vDVWxSaau05SQy11ZjO0U4v7h0fmcpCOdpmgECTSb59gpRChmbnvUMlqtPKeJZIwrrymSuagRZNP/LKZ8HeA1JWVRbeNv06fzs1PytDUX42rqL64n4eljNizW0OF4tA1EmtBpaHp5xe4Qe+qT15RYRdwF1ZVqp6T21W85hkgS0b1VpyDT8cXsNbRRayuOTkEmoBugqWbKATS9qWbKATS9aWf6dGVvA+QDTclrCnWHWxJoSjalj6CJbUpKJloKaGKb4uvxnPsdn6SgyWsKFzRpGGLun6jPmynE4nrifI47db2m5ABNkv2TnUL4xGmPakbbF9AUNKUU0GTudrlydUDQlFJAk2nI+dkpAPq0tUFTFDKZPwLCDa1GVW7QNL28Itdvypz6rDUlVNHy7lYUiDkSYwffFKWMzq6lFJ1S5yATsLufovZgbyETkB807ZhSMmiiip3Rlg6aOFsF38KudpYcU1ugiTOiXaAJeDelrUSrFNA0aKIin0oBTQNAtmWXqgTQNAB0jjylATQtCWgK5ilc0LS4mYt3qwDvxkAl+8aAT5ypS751QNHJZJ6U52jcGAiJfeNaSyl5Dufqh6R8qqKmlAKaUmR3QNSUUkBTpQoyATLQBBCnD2VYuy4c5wBNFWSi1m/K+cICRb6Klu/rSG7Q1LWUoDfqJGQCZKCp15AJyAuanKbkAk1t/luxM9pcoEnrPBrgXzU1pXqWHFMboIl71OLa3G5N6QtokrTBe2xqfpFyNhtTCaBpC5mA/z1GMaTPoGkA6Bx5SgNoQ1zQFGW0bd5o4t4YqGTeGAiJOnVZtw6okuY5GjcGYmLfuNaSNM+xn8kFmkim7BtoIplSEmhyvZrLAU2A8M0wV0Pt0ZQLNHFezfVJtKa4KlomBGL3pCZoajIR3Sv9A+1Y2+T+6UKjAAAAAElFTkSuQmCC",
   gdetail: "iVBORw0KGgoAAAANSUhEUgAAAGAAAAAgCAYAAADtwH1UAAABgUlEQVR4nO2Xv0rEQBDGN+IDHJx2dmcj2EfEwlKCD2BrkwdIIQhCegsfII2d7AMccqWVbCDlwYHsdTbCHvgGn9Uiyd2ZP2aTzd78IM0m2Zn9dmZ2ljGCGAJCKrhlaEAIqQAAxrXpzFADYp716tNOZ0DMMwip0Pcm7DSzdOGk+J6JSQHkxPI8z4gdF2hdGABIl6u1cX8ypo3YQKuCVCkTV/6J1ZsgpMLZ8UFnPtYy1LVz/+F5+p4Lhtvr81K/hVTwJ2OWLlfMunWablGFVK3NPUsXKFL1EDfZBWpfGk9g0rmYZ5VFGiI6eHUg63G70sxhisFl+1lIEARBEESX8Chwtg0lGjJPQgoKl2n1MvD99piLltHlHV02SqgskK7PN0+vG/8ppuppmJD4Fdiv8/HR4WjrOxK8GYMTjUcBtmUhY+tlkDG7S2GtDOgbHgX4KwvnSYjPD5kbsz0zjTu3KwezDo6L+5da69sz5RBjvxGpH9vF/5o+NO75y8SnSyZBEARR5AfKnOXt4BB+kAAAAABJRU5ErkJggg==",
   ice:         "iVBORw0KGgoAAAANSUhEUgAAAFAAAAAwCAYAAACG5f33AAABGUlEQVR4nO3bMU7DQBgF4d9WjgAFZQq4AU0azk5DkxskBWUKuANUsTaOjRSNlH1I81WRq6eJLTfeoRbsP95/lq739rp7G+bXvr9OXbeO8wup8aoyt138o+3A7fPL/df84fN4mH63d2LMHZgcr+pyU9KdOFblxztLjDj8l3it9nHuvXl6hHsPuUXS1qu3sG5jQMiAkAEhA0IGhAwIGRAyIGRAyICQASEDQgaEDAgZEDIgZEDIgJABIQNCBoQMCBkQMiC06T2Aenh8uvpm8J68AyEDQgaEDAgZEDIgZEDIgJABoSlg++F2uqStY3toJWnYmrUDN72M8yHJEdPiVTWPcHrExHhVs7NyVTkngNYkxataeAunDWwlbvsFvC9OX+rOvbwAAAAASUVORK5CYII=",
@@ -1151,6 +1152,18 @@ const OBJECTS = {
   // мапа, коли буде крижане село.
   i_berg:     { sheet:"iceprops", fr:[0,33], w:58, h:34, solid:[28,34] },
   tree_big:   { sheet:"trees",   fr:[36,3],  w:34, h:61, solid:[12,5] },
+  // Сніговий біом. Старі асети льоду (бірюзове кругле дерево, кущ, синя
+  // квітка) замінено: засніжені ялини з авторських, голе дерево з пустелі
+  // під снігом, камені з шапкою, зимовий кущ, крижані кристали, сніговик.
+  // Усе — tools/make_snow.py, тим самим методом заміни рампи.
+  s_pine_big:   { sheet:"snowprops", fr:[0,0],   w:34, h:61, solid:[12,5] },
+  s_pine_small: { sheet:"snowprops", fr:[35,0],  w:22, h:32, solid:[10,5] },
+  s_dead_tree:  { sheet:"snowprops", fr:[58,0],  w:36, h:57, solid:[7,6] },
+  s_rock_big:   { sheet:"snowprops", fr:[95,0],  w:17, h:14, solid:[14,6] },
+  s_rock_small: { sheet:"snowprops", fr:[113,0], w:12, h:9,  solid:[8,4] },
+  s_bush:       { sheet:"snowprops", fr:[126,0], w:30, h:28, solid:[12,6] },
+  s_crystal:    { sheet:"snowprops", fr:[157,0], w:32, h:30, solid:[11,6] },
+  s_snowman:    { sheet:"snowprops", fr:[190,0], w:16, h:16, solid:[6,4] },
   tree_small: { sheet:"trees",   fr:[5,16],  w:22, h:32, solid:[10,5] },
   rock_big:   { sheet:"details", fr:[9,13],  w:17, h:14, solid:[14,6] },
   bush:       { sheet:"details", fr:[88,13], w:13, h:16, solid:[11,5] },
@@ -2002,9 +2015,14 @@ function objAt(tx,ty){
   // пустелі, тож інакше на сніг сипались би пальми й кактуси.
   // Поки є лише дерево й кущ — щільність тримаємо скромну.
   if(isIce(ty,tx)){
-    if(r<0.024) return "i_tree";
-    if(r<0.052) return "i_bush";
-    if(r<0.082) return "i_flower";
+    if(r<0.020) return "s_pine_big";
+    if(r<0.046) return "s_pine_small";
+    if(r<0.054) return "s_dead_tree";
+    if(r<0.068) return "s_bush";
+    if(r<0.077) return "s_rock_big";
+    if(r<0.090) return "s_rock_small";
+    if(r<0.096) return "s_crystal";
+    if(r<0.0968) return "s_snowman";       // рідко: хтось тут таки живе
     return null;
   }
   // Вулкан: свої шпилі, кристали й вогняні дерева. Раніше тут падав
@@ -5660,7 +5678,9 @@ function drawFoam(x,y,sx,sy){
 // Один список на двох: у вулкані з лави встають жарини, у пустелі вітер
 // несе пил. І те, і те живе кілька секунд і ні на що не впливає.
 const motes=[];
-const MOTE_MAX=40;
+// Стеля частинок. Пил і жарина й так не набирають і сорока, а снігопад
+// із сорока пластівців на весь екран виглядав би як поодинокі мухи.
+const MOTE_MAX=140;
 let moteT=0;
 function spawnMotes(dt){
   for(let i=motes.length-1;i>=0;i--){
@@ -5691,6 +5711,16 @@ function spawnMotes(dt){
                    col:Math.random()<0.45 ? "#fff6d0" : "#ffd98a" });
       return;
     }
+  } else if(bio===3){
+    // Снігопад: пластівці падають згори через увесь екран і трохи зносяться
+    // вітром. Дві-три за тік — сніг має відчуватись, а не заступати гру.
+    for(let k=0;k<3;k++)
+      motes.push({ x:(x0-2+Math.random()*(w+4))*TILE, y:camY-4-Math.random()*20,
+                   vx:-6+Math.random()*10, vy:16+Math.random()*12,
+                   t:0, life:2.8+Math.random()*2.6, r:1, snow:true,
+                   // частина сіро-блакитна: білий пластівець на білому снігу
+                   // не видно зовсім, а так снігопад читається і над землею
+                   col:Math.random()<0.6 ? "#ffffff" : "#c3d4e2" });
   } else if(bio===1){
     // пил летить збоку через увесь екран — звідки дме, звідти й з'являється
     motes.push({ x:camX-4, y:(y0+Math.random()*h)*TILE,
@@ -5703,7 +5733,8 @@ function drawMotes(){
   ctx.save();
   for(const m of motes){
     const k=m.t/m.life;
-    ctx.globalAlpha=(m.col==="#e8d6ac" ? 0.34 : 0.9) * (1-k*k);
+    // сніжинка тане лише наприкінці; пил ледь видно
+    ctx.globalAlpha=m.snow ? 0.85*(1-k*k*k) : (m.col==="#e8d6ac" ? 0.34 : 0.9) * (1-k*k);
     ctx.fillStyle=m.col;
     ctx.fillRect(Math.round((m.x-camX)*ZOOM), Math.round((m.y-camY)*ZOOM),
                  m.r*ZOOM, m.r*ZOOM);

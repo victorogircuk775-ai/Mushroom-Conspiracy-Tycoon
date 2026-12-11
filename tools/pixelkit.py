@@ -285,3 +285,33 @@ if __name__ == "__main__":
         print("->", dst)
     else:
         print(__doc__)
+
+
+# ── сніг ─────────────────────────────────────────────────────────────────
+def snowcap(img, top="#ffffff", under="#dbe7f1", depth=2, only=None):
+    """Сніг на всьому, що дивиться вгору.
+
+    Піксель, над яким порожньо, — верхня поверхня: туди лягає білий, а
+    під ним (depth-1 рядків) світло-блакитний. only(r,g,b) обмежує, куди
+    сніг сідає (наприклад, лише на гілки, а не на стовбур).
+    """
+    out = img.copy()
+    src = img.load()
+    px = out.load()
+    W, H = img.size
+    t, u = hex2rgb(top), hex2rgb(under)
+    for x in range(W):
+        for y in range(H):
+            r, g, b, a = src[x, y]
+            if not a:
+                continue
+            above = src[x, y - 1][3] if y > 0 else 0
+            if above:
+                continue
+            if only and not only(r, g, b):
+                continue
+            px[x, y] = t + (a,)
+            for k in range(1, depth):
+                if y + k < H and src[x, y + k][3]:
+                    px[x, y + k] = u + (src[x, y + k][3],)
+    return out

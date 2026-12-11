@@ -51,7 +51,7 @@ def outpost():
     carve_path(path, W, [(36, 46), (36, 30), (36, 24)], width=1)
     carve_path(path, W, [(16, 24), (56, 24)], width=1)
     # хати рядом над вулицею (якір — нижній край по центру)
-    for x, h in ((19, "vb_stone1"), (29, "vb_long1"), (43, "vb_stone2"), (53, "vb_house8")):
+    for x, h in ((19, "vbs_stone1"), (29, "vbs_long1"), (43, "vbs_stone2"), (53, "vbs_house8")):
         obj["%d,22" % x] = h
     # люди перед хатами
     obj["21,25"] = "npc_meza"
@@ -96,22 +96,27 @@ def throne():
     W, H = 64, 56
     g = blob(W, H, 32, 28, 25, 22, seed=36, rough=0.12)
     obj = {}
-    # коло з кристалів довкола арени, з проходом на півдні
-    for i in range(18):
-        a = i / 18 * 2 * math.pi
-        if abs(math.sin(a) - 1) < 0.08:       # південь — вхід
+    # трон просто за спиною короля (король стоїть у 32,28)
+    obj["32,27"] = "s_throne"
+    # щільне коло з кристалів довкола арени, з проходом на півдні
+    N = 30
+    for i in range(N):
+        a = i / N * 2 * math.pi
+        if math.sin(a) > 0.96:                # південь — вхід завширшки в три кроки
             continue
         x = round(32 + math.cos(a) * 15)
         y = round(28 + math.sin(a) * 12)
-        obj["%d,%d" % (x, y)] = "s_crystal" if i % 3 else "s_rock_big"
-    # голі дерева й каміння за колом
+        obj["%d,%d" % (x, y)] = "s_rock_big" if i % 4 == 2 else "s_crystal"
+    # голі дерева й каміння за колом, але не на стежці до входу
     random.seed(11)
-    for _ in range(60):
+    for _ in range(70):
         x, y = random.randrange(W), random.randrange(H)
         if not g[y * W + x]:
             continue
         dx, dy = (x - 32) / 15, (y - 28) / 12
-        if dx * dx + dy * dy < 1.6:
+        if dx * dx + dy * dy < 1.5:
+            continue
+        if 27 <= x <= 37 and y >= 38:
             continue
         if not all(g[(y + ddy) * W + (x + ddx)] for ddy in (-2, 0, 2) for ddx in (-2, 0, 2)
                    if 0 <= x + ddx < W and 0 <= y + ddy < H):
@@ -119,7 +124,7 @@ def throne():
         if any(abs(x - int(o.split(",")[0])) < 3 and abs(y - int(o.split(",")[1])) < 3 for o in obj):
             continue
         obj["%d,%d" % (x, y)] = random.choice(["s_dead_tree", "s_rock_big", "s_rock_small",
-                                               "s_crystal", "s_dead_tree"])
+                                               "s_crystal", "s_dead_tree", "s_pine_small"])
     return {"version": 1, "game": "mushroom-conspiracy-tycoon", "w": W, "h": H,
             "ground": g, "path": [0] * (W * H), "wall": [0] * (W * H), "wallh": [0] * (W * H),
             "objects": obj}

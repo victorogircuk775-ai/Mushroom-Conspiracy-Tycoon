@@ -809,7 +809,7 @@
 <div id="ending"><div class="uip lit" id="endPanel">
   <div id="endHead">CHAPTER 2</div>
   <div id="endName">THE END</div>
-  <div id="endText">Every wall faced south.<br>Something in the north is awake now.</div>
+  <div id="endText">Every wall faced north.<br>Something up there is awake now.</div>
   <div id="endRows"></div>
   <div id="endNext">TO BE CONTINUED</div>
   <button class="tbtn" id="btnEndGo">KEEP SAILING</button>
@@ -3252,7 +3252,22 @@ const THOUGHTS = {
   ],
   hall_out: [
     "Both skulls are ash. The door gave way.",
-    "The staff burns warm in my hand.\nWhatever it is, it is mine now."
+    "The staff burns warm in my hand.\nWhatever it is, it is mine now.",
+    "The fire wall is down too.\nIts runes faced north, like all the others."
+  ],
+  // Після кожної впалої стіни Хана помічає те саме: руни вирізані з
+  // північного боку. Сама вона висновку не робить — його зробить трон.
+  wall1_out: [
+    "The wall of light is gone, and the wizard with it.",
+    "Just before it fell I saw its runes.\nThey were cut on the far side. Facing north."
+  ],
+  wall2_out: [
+    "The orcs are done. Their wall went out like a candle.",
+    "Same runes as the wizard's. Same side.\nWho writes a wall for the people behind it?"
+  ],
+  wall3_out: [
+    "The dead lie down again.",
+    "A wizard, an orc chief, a tomb full of the dead.\nAll of them holding the same sea. For whom?"
   ],
   ice_in: [
     "Snow. On the sea, on the rocks, on me.",
@@ -3266,13 +3281,23 @@ const THOUGHTS = {
   ],
   north_out: [
     "He is down. The crown is only ice now.",
-    "Every wall I broke was facing south.\nThe wizard's. The orcs'. The fire.",
+    "Every wall I broke was facing north.\nThe wizard's. The orcs'. The dead. The fire.",
     "They were not keeping me out of the north.\nThey were keeping something in.",
     "And he was the last wall.",
     "Far to the north, something heard him fall."
   ]
 };
 const THOUGHT_CPS = 34;              // літер на секунду
+// Думка після перемоги приходить не на тому ж кадрі, а за мить: інакше
+// чорний екран падає посеред смерті боса й з'їдає саму перемогу.
+let thoughtQ=null;
+function queueThought(key, t){ if(!thoughtSeen[key]) thoughtQ={ key, t }; }
+function updateThoughtQueue(dt){
+  if(!thoughtQ) return;
+  thoughtQ.t-=dt;
+  if(thoughtQ.t>0) return;
+  const k=thoughtQ.key; thoughtQ=null; showThought(k);
+}
 let thought=null, thoughtSeen={};
 // звук на чорному екрані поки не граємо — музику сюди додасть автор
 function thinking(){ return !!thought; }
@@ -3996,7 +4021,9 @@ const quest = { given:false, done:false };
 function kingLines(){
   if(kingQuest.done)
     return ["Blue suits it better than green.",
-            "My brother is under his own pyramid now. Let him keep it."];
+            "My brother is under his own pyramid now. Let him keep it.",
+            "You are going north? Through the fire? Hm.",
+            "Then you will see what all our walls were for."];
   if(kingQuest.cleared)
     return ["You came back up. Nobody comes back up.",
             "Then it is done, and he stays down there.",
@@ -4922,6 +4949,7 @@ function loop(t){
     updateHall(dt);
     updateVolcano(dt);
     updateNorth(dt);
+    updateThoughtQueue(dt);
     updateCocoon(dt);
     updateDrops(dt);
     checkBossFight();
@@ -6240,6 +6268,7 @@ function orcDamage(o,n){
   if(o.shore && !orcWallDown && orcFightOn && orcsLeft()===0){
     orcWallDown=true;
     notice("The wall of light fades. The way north is open.", 3000);
+    queueThought("wall2_out", 2.4);
   }
 }
 // ================= ПІРАМІДА: п'ять поверхів =================
@@ -6836,6 +6865,7 @@ function updateTomb(dt){
     tombDone=true;
     notice("The last of them falls. The wall of light fades.", 3600);
     dropItem("heart_crystal", player.x, player.y-12);
+    queueThought("wall3_out", 2.6);
     return;
   }
   startWave(waveNo+1);
@@ -7725,6 +7755,7 @@ function bossDamage(n){
     // і серце (+20 HP) та гаманець: перший бос має відчуватись як перемога
     dropItem("heart_crystal", boss.x, boss.y+10);
     addMoney(60);
+    queueThought("wall1_out", 2.6);
   } else if(boss.busy<=0) bossAnimSet("hurt");
 }
 // бос ходить лише по суші арени й не залазить у власні надгробки

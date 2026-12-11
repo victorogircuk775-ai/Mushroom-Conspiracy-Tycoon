@@ -6055,19 +6055,23 @@ const ORC_ANIM = { idle:{row:0,fps:5}, walk:{row:4,fps:9}, hit:{row:8,fps:11} };
 // рівні ворогів: у пустелі трапляються всі, на острові квесту — тільки перші два
 // Монети з ворогів підняті разом із прогресією: ціни нових мечів і броні
 // мають бути досяжні тим, хто б'ється, а не тим, хто фармить акул годину.
+// scale — у скільки разів більший за кадр. На екрані піксель спрайта займає
+// scale*ZOOM пікселів, і це має бути ціле число (або 1 — як увесь світ):
+// 0.8 -> 2, 1.2 -> 3, 1.6 -> 4, 2 -> 5. Раніше стояли 0.9, 1.1, 1.5, 1.7, і
+// пікселі в ворогів виходили різної ширини — смугасто.
 const ORC_KIND = {
-  goblin:  { hp:26,  dmg:5,  speed:46, reach:16, cd:1.0,  coins:[4,7],   scale:0.9, lvl:1 },
-  slinger: { hp:34,  dmg:7,  speed:42, reach:18, cd:1.1,  coins:[5,9],   scale:0.9, lvl:1 },
+  goblin:  { hp:26,  dmg:5,  speed:46, reach:16, cd:1.0,  coins:[4,7],   scale:0.8, lvl:1 },
+  slinger: { hp:34,  dmg:7,  speed:42, reach:18, cd:1.1,  coins:[5,9],   scale:0.8, lvl:1 },
   orc:     { hp:46,  dmg:8,  speed:36, reach:20, cd:1.25, coins:[6,10],   scale:1,   lvl:2 },
-  soldier: { hp:82,  dmg:12, speed:34, reach:21, cd:1.3,  coins:[10,15],  scale:1.1, lvl:3 },
+  soldier: { hp:82,  dmg:12, speed:34, reach:21, cd:1.3,  coins:[10,15],  scale:1.2, lvl:3 },
   archer:  { hp:64,  dmg:10, speed:40, reach:20, cd:1.15, coins:[10,16],  scale:1,   lvl:3 },
-  chief:   { hp:170, dmg:14, speed:30, reach:24, cd:1.55, coins:[30,40], scale:1.5, lvl:4 },
-  warlord: { hp:240, dmg:20, speed:32, reach:26, cd:1.5,  coins:[24,34], scale:1.7, lvl:5 },
+  chief:   { hp:170, dmg:14, speed:30, reach:24, cd:1.55, coins:[30,40], scale:1.6, lvl:4 },
+  warlord: { hp:240, dmg:20, speed:32, reach:26, cd:1.5,  coins:[24,34], scale:1.6, lvl:5 },
   // нежить гробниці: мумія плутає в кокон, скелет-лучник б'є здалеку
   mummy:         { hp:70,  dmg:10, speed:34, reach:20, cd:1.3,  coins:[8,13],  scale:1,   lvl:3, cocoon:true },
   skelly:        { hp:44,  dmg:8,  speed:46, reach:18, cd:1.0,  coins:[6,10],   scale:1,   lvl:2 },
   skelly_archer: { hp:50,  dmg:11, speed:40, reach:20, cd:1.4,  coins:[10,15],  scale:1,   lvl:3 },
-  skelly_warrior:{ hp:100, dmg:14, speed:36, reach:22, cd:1.35, coins:[13,20], scale:1.1, lvl:4 },
+  skelly_warrior:{ hp:100, dmg:14, speed:36, reach:22, cd:1.35, coins:[13,20], scale:1.2, lvl:4 },
   wraith:        { hp:140, dmg:18, speed:44, reach:22, cd:1.4,  coins:[20,30], scale:1.2, lvl:5 },
   zombie:        { hp:90,  dmg:12, speed:26, reach:20, cd:1.5,  coins:[9,14],  scale:1,   lvl:3 },
   // злий брат: той самий чаклун, бо вони брати, тільки міцніший
@@ -6102,7 +6106,7 @@ const ORC_KIND = {
   // замерзлий король: брат із піраміди, лише старший і з півночі
   frost_king:    { hp:2400, dmg:36, speed:38, reach:26, cd:1.3, coins:[300,400], scale:2,   lvl:10, noKb:true },
   // двоє великих у залі замку: стріли їх не беруть, тільки меч і посох
-  fskull_big:    { hp:520, dmg:22, speed:44, reach:26, cd:2.2,  coins:[60,90], scale:2.4, lvl:9, noKb:true,
+  fskull_big:    { hp:520, dmg:22, speed:44, reach:26, cd:2.2,  coins:[60,90], scale:8/3, lvl:9, noKb:true,
                    volc:true, fly:true, arrowProof:true }
 };
 const FOE_SHEET_OF = { goblin:"goblin", slinger:"slinger", orc:"orc",
@@ -7031,18 +7035,22 @@ for(const [k,b] of [["camel1","iVBORw0KGgoAAAANSUhEUgAAAeAAAAEgCAYAAABsPKAhAAAAA
   const im=new Image(); im.src="data:image/png;base64,"+b; CRITTER_SHEETS[k]=im;
 }
 // [рядок, кадрів, кадрів на секунду]; foot — де в кадрі закінчується малюнок
+// draw — ширина на екрані в пікселях світу. draw/fw*ZOOM має бути цілим:
+// верблюд 32/20*2.5 = 4, гриф 38.4/48*2.5 = 2, скарабей 16/16 — як увесь світ.
+// Було 30, 26 і 14: пікселі різної ширини, а гриф узагалі менший за свій
+// кадр, тож частина його пікселів просто випадала.
 const CRITTERS = {
-  camel: { skins:["camel1","camel2","camel3"], fw:20, fh:21, foot:31/32, draw:30,
+  camel: { skins:["camel1","camel2","camel3"], fw:20, fh:21, foot:31/32, draw:32,
            idle:[0,2,2], walk:[1,6,7], hurt:[8,4,12],
            // ряд 6 — верблюд опускає голову до самої землі; на цьому й
            // тримається пиття: програли раз і лишили голову внизу
            drink:[6,5,5],
            hp:80, speed:13, calm:true, coins:[3,7], drop:"meat", box:[11,17] },
-  vulture:{ skins:["vult1","vult2","vult3","vult4"], fw:48, fh:48, foot:35/48, draw:26,
+  vulture:{ skins:["vult1","vult2","vult3","vult4"], fw:48, fh:48, foot:35/48, draw:38.4,
            idle:[0,6,5], walk:[3,7,11], hurt:[6,4,12],
            hp:46, speed:54, calm:false, dmg:8, reach:18, cd:1.15,
            coins:[5,10], drop:"raw_guts", box:[8,14] },
-  scarab:{ skins:["scarab1","scarab2","scarab3","scarab4"], fw:16, fh:16, foot:13/16, draw:14,
+  scarab:{ skins:["scarab1","scarab2","scarab3","scarab4"], fw:16, fh:16, foot:13/16, draw:16,
            idle:[0,4,5], walk:[1,4,10], hurt:[2,4,12],
            hp:16, speed:36, calm:true, coins:[1,3], box:[5,6] }
 };
@@ -7534,7 +7542,7 @@ function drawCowling(o){
   if(!sheet || !sheet.complete || !sheet.width) return;
   // у кадрі 48x48 сам демон займає лише 15x20, тому кадр малюємо
   // з запасом — інакше на екрані з нього виходить фігурка 11 px
-  const k=ORC_KIND[o.kind], sc=k.scale, dw=COW_FW*sc*1.15;
+  const k=ORC_KIND[o.kind], sc=k.scale, dw=COW_FW*sc*1.2;   // 1.2*2.5 = рівно 3 px на піксель
   const rows=COW_ROWS[o.anim] || COW_ROWS.idle;
   // dir: 0 вниз, 1 вліво, 2 вправо, 3 вгору -> ряд і дзеркало
   const row = o.dir===3 ? rows[2] : (o.dir===0 ? rows[0] : rows[1]);
@@ -7560,7 +7568,7 @@ function drawSkull(o){
   const sheet=FOE_SHEETS[FOE_SHEET_OF[o.kind]];
   if(!sheet || !sheet.complete || !sheet.width) return;
   // у кадрі 32x32 череп займає 9x18 — те саме, малюємо з запасом
-  const k=ORC_KIND[o.kind], sc=k.scale, dw=SKULL_FW*sc*1.3;
+  const k=ORC_KIND[o.kind], sc=k.scale, dw=SKULL_FW*sc*1.2;   // ціле число px на піксель
   const dead=!o.alive;
   const anim = dead ? "dead" : (o.anim==="hit" ? "hit" : "idle");
   const n=SKULL_FRAMES[anim];
@@ -7591,7 +7599,7 @@ function drawDesertMan(o){
   if(!sheet || !sheet.complete || !sheet.width) return;
   // 0.62 давало чоловічка дрібнішого за самого гравця — у кадрі 64 px він
   // займає лише 20x29, тож малюємо кадр із більшим запасом.
-  const k=ORC_KIND[o.kind], sc=k.scale, dw=DW_FW*sc*0.86;
+  const k=ORC_KIND[o.kind], sc=k.scale, dw=DW_FW*sc*0.8;    // 0.8*2.5 = рівно 2 px на піксель
   const rows=DW_ROWS[o.anim] || DW_ROWS.idle;
   // dir: 0 вниз, 1 вліво, 2 вправо, 3 вгору
   const row = o.dir===3 ? rows[1] : (o.dir===0 ? rows[0] : rows[2]);
